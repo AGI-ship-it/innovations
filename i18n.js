@@ -5,8 +5,11 @@
 (() => {
   'use strict';
   const KEY = 'atlas-lang';
+  // Arabic is hidden for now (1 Dec 2026): everyone sees English and no language switch shows. Set to true to bring it back.
+  const ARABIC_ON = false;
+  window.ATLAS_ARABIC_ON = ARABIC_ON;
   let lang = 'en';
-  try { lang = localStorage.getItem(KEY) === 'ar' ? 'ar' : 'en'; } catch { /* storage unavailable */ }
+  try { lang = ARABIC_ON && localStorage.getItem(KEY) === 'ar' ? 'ar' : 'en'; } catch { /* storage unavailable */ }
   const root = document.documentElement;
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   window.ATLAS_LANG = lang;
@@ -165,7 +168,7 @@
   // Language switch: a two-option pill (EN | ع) like the header's other switches; the active language is highlighted.
   function addToggle() {
     const actions = document.querySelector('.command-actions');
-    if (!actions || document.getElementById('lang-toggle')) return;
+    if (!ARABIC_ON || !actions || document.getElementById('lang-toggle')) return;
     const group = document.createElement('div');
     group.id = 'lang-toggle'; group.className = 'lang-switch'; group.setAttribute('role', 'group'); group.setAttribute('data-no-i18n', '');
     group.setAttribute('aria-label', lang === 'ar' ? 'اللغة' : 'Language');

@@ -20,12 +20,8 @@
     { id: 'contact', label: 'Contact us' },
   ];
   const tabHref = id => { const u = new URLSearchParams(location.search); if (id === 'discover') u.delete('tab'); else u.set('tab', id); const q = u.toString(); return q ? `?${q}` : './'; };
-  // Hub figures (last updated 18 Nov 2026). Use cases come from the Atlas data, so they stay in step with the Hub.
-  const useCases = () => window.RADAR_DATA?.useCases?.length || 68;
-  const KPIS = {
-    public: () => [['Use cases', useCases()], ['Prototypes', 3], ['Tech domains', 17], ['Businesses', 1]],
-    teams: () => [['Discovering', 77], ['Validations', useCases()], ['Prototype', 3], ['Handovers', 10]], // Handovers: placeholder (was Quick wins), to confirm
-  };
+  // Hub figures (last updated 1 Dec 2026, from the content review): [label, number, suffix]. They will change over time.
+  const KPIS = [['Use cases identified', 60, '+'], ['Quick wins prioritised', 20, '+'], ['Prototypes in progress', 2, '']];
   /* Where we look: read from the use cases. The best-ranked use case in each service line, then the top four of
      those, so the band follows the Hub's own prioritisation. Each has a photo in assets/landing/usecases/<id>.jpg. */
   const FOCUS_PHOTOS = ['uc-40', 'uc-34', 'uc-14', 'uc-03'];
@@ -51,33 +47,39 @@
     { n: '01', name: 'Discovery', objective: 'Identify opportunities', description: 'Scan the market and the business to find problems worth solving.',
       capabilities: ['Foresight & trend scanning', 'Market research', 'Problem & opportunity framing'], outcome: 'A ranked list of opportunities' },
     { n: '02', name: 'Validation', objective: 'Prioritise what matters', description: 'Test each idea against the business case before any build starts.',
-      capabilities: ['Idea design', 'Co-creation workshop', 'Idea validation & feasibility assessment'], outcome: 'Validated ideas with a clear case' },
-    { n: '03', name: 'Prototyping', objective: 'Build and test', description: 'Design the future service and prove it works with real users.',
-      capabilities: ['Concept & service design', 'Rapid prototyping', 'Implementation assessment'], outcome: 'A tested, scalable prototype' },
-    { n: '04', name: 'Handover', objective: 'Prepare for scale', description: 'Define what delivery teams need to build it at scale.',
-      capabilities: ['Business requirements definition', 'Product requirements definition', 'Delivery readiness review'], outcome: 'Requirements, ready to build at scale' },
+      capabilities: ['Idea design', 'Idea validation & feasibility assessment'], outcome: 'Validated ideas with a clear case' },
+    { n: '03', name: 'Prototyping', objective: 'Build & test', description: 'Design the future service and prove it works with real users.',
+      capabilities: ['Concept & service design', 'Rapid prototyping', 'Implementation assessment'], outcome: 'A tested, high value prototype' },
+    { n: '04', name: 'Handover', objective: 'Prepare for implementation', description: 'Define what delivery teams need to implement it.',
+      capabilities: ['Business requirements definition', 'Delivery readiness review'], outcome: 'Requirements, ready for implementation' },
   ];
   const CAPABILITIES = [
     ['Foresight & trend scanning', 'Discovery', 'You sense change in your market but can’t yet name the opportunity.', ['Trend brief', 'Opportunity map'], 'We scan 17 technology domains and map them to your business priorities.'],
     ['Market research', 'Discovery', 'You need evidence on customers, vendors or competitors before deciding.', ['Research report', 'Vendor landscape'], 'Desk research and interviews, summarised into decisions you can act on.'],
-    ['Problem & opportunity framing', 'Discovery', 'A pain point is clear, but the problem behind it isn’t.', ['Problem statement', 'Opportunity canvas'], 'Short working sessions that turn symptoms into a problem worth solving.'],
-    ['Idea design', 'Validation', 'You have a problem and want strong options to solve it.', ['Idea cards', 'Concept sketches'], 'Structured ideation with your team, then shortlisting against criteria.'],
-    ['Co-creation workshop', 'Validation', 'Several teams are affected and need to agree on the way forward.', ['Workshop output', 'Shared priorities'], 'A facilitated session with the people who own and use the process.'],
+    ['Problem & opportunity framing', 'Discovery', 'A pain point is clear but the problem behind it isn’t, or the pain points and their root causes still need to be found.', ['Problem statement', 'Opportunity canvas'], 'Short working sessions that turn symptoms into a problem worth solving.'],
+    ['Idea design', 'Validation', 'You have a problem and want strong options to solve it.', ['Idea cards', 'Concept sketches'], 'Structured ideation with your team through co-creation workshops, to define the future state or solution.'],
     ['Idea validation & feasibility', 'Validation', 'An idea looks promising and you need to know if it will pay off.', ['Feasibility assessment', 'Business case outline'], 'We test value, viability and technical fit before any build.'],
     ['Concept & service design', 'Prototyping', 'The idea is validated and needs a clear shape.', ['Service blueprint', 'User journeys'], 'We design the end-to-end experience with real users in the loop.'],
     ['Rapid prototyping', 'Prototyping', 'You want to see it working before committing budget.', ['Working prototype', 'Test findings'], 'Short build cycles, tested with users each week.'],
     ['Implementation assessment', 'Prototyping', 'The prototype works and you need to know what scaling involves.', ['Implementation options', 'Risk register'], 'We review integration, data and operating-model needs with IT.'],
     ['Business requirements', 'Handover', 'The decision to scale is made and delivery needs a clear brief.', ['Business requirements document'], 'We translate prototype learnings into requirements the business signs off.'],
-    ['Product requirements', 'Handover', 'Delivery teams are ready to plan the build.', ['Product requirements', 'Prioritised backlog'], 'We define features, acceptance criteria and release scope with delivery.'],
   ];
-  const BENEFITS = [['Saves time', 'clock'], ['Cuts cost', 'coins'], ['Safer work', 'shield-check'], ['Happier customers', 'smile'], ['Lower emissions', 'leaf']];
+  // Type of value: AGI's five value drivers (from the operating model rubric, 1 Dec 2026)
+  const BENEFITS = [
+    ['P01', 'Expand Revenue & Unlock New Value Streams', 'trending-up', 'Revenue'],
+    ['P02', 'Optimise Cost & Operational Efficiency', 'piggy-bank', 'Cost & efficiency'],
+    ['P03', 'Strengthen Resilience & Strategic Agility', 'shield-half', 'Resilience'],
+    ['P04', 'Elevate Workforce Capability & Culture', 'users-round', 'Workforce'],
+    ['P05', 'Accelerate Digital, Data & AI Transformation', 'brain-circuit', 'Digital & AI'],
+  ];
 
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('stars-paused');
   const ic = name => `<i data-lucide="${name}"></i>`;
   const paintIcons = root => window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true', focusable: 'false' }, root });
 
-  let view = 'public', intent = 'question', capIndex = 0;
-  try { const v = localStorage.getItem(VIEW_KEY); if (v === 'public' || v === 'teams') view = v; } catch {}
+  /* Internal product for now (content review, 1 Dec 2026): the page always shows the Teams view and the Public / Teams
+     switch is hidden. The Public view and its form stay in the code for a later public launch. */
+  let view = 'teams', intent = 'question', capIndex = 0;
   // Teams start on Share an idea; Public visitors start on a question.
   const defaultIntent = () => view === 'teams' ? 'idea' : 'question';
   intent = defaultIntent();
@@ -87,14 +89,14 @@
     <div class="hl-seg" role="radiogroup" aria-label="${label}" data-seg="${name}">
       ${options.map(([v, l]) => `<button type="button" role="radio" data-value="${v}" aria-checked="${v === value}" tabindex="${v === value ? 0 : -1}">${l}</button>`).join('')}
     </div>`;
-  const viewSwitch = () => segmented('Audience view', view, [['public', 'Public'], ['teams', 'Teams']], 'view');
+  const viewSwitch = () => ''; // hidden while the Hub is internal; was segmented('Audience view', view, [['public', 'Public'], ['teams', 'Teams']], 'view')
 
   const kpis = () => `
     <p class="hl-mono hl-dim hl-kpi-label">Highlights</p>
     <dl class="hl-kpis">
-      ${KPIS[view]().map(([l, v]) => `<div><dt>${l}</dt><dd><span class="hl-count" data-to="${v}" aria-label="${v}">${reduced() ? String(v).padStart(2, '0') : '00'}</span></dd></div>`).join('')}
+      ${KPIS.map(([l, v, plus]) => `<div><dt>${l}</dt><dd><span class="hl-count" data-to="${v}" aria-label="${v}${plus}">${reduced() ? String(v).padStart(2, '0') : '00'}</span>${plus ? `<span aria-hidden="true">${plus}</span>` : ''}</dd></div>`).join('')}
     </dl>
-    <p class="hl-mono hl-dim hl-kpi-note">T+ <time datetime="2026-11-18">18 Nov 2026</time> · last updated</p>`;
+    <p class="hl-mono hl-dim hl-kpi-note">T+ <time datetime="2026-12-01">1 Dec 2026</time> · last updated</p>`;
 
   const hero = () => `
     <section id="discover" class="hl-hero" aria-labelledby="hl-hero-title">
@@ -107,8 +109,8 @@
       <div class="hl-wrap hl-hero-inner">
         <div class="hl-hero-copy">
           <p class="hl-mono hl-kicker">Tech Incubation Hub</p>
-          <h1 id="hl-hero-title" class="hl-display"><span class="hl-line">Turning innovative ideas</span> <span class="hl-line"><em>into</em> scalable solutions</span></h1>
-          <p class="hl-lede">We discover, validate and prototype new technology across Al Ghurair’s businesses.</p>
+          <h1 id="hl-hero-title" class="hl-display"><span class="hl-line">Turning innovative ideas</span> <span class="hl-line"><em>into</em> high value prototypes</span></h1>
+          <p class="hl-lede">We discover, validate & prototype ideas for business problems by applying proven & emerging technologies across Al Ghurair businesses through a rapid tech incubation cycle.</p>
           <div class="hl-actions">
             <a href="#about" class="lp-primary hl-btn" data-to="about">Our services ${ic('arrow-down')}</a>
             <a href="#team" class="lp-ghost hl-btn" data-to="team">Our team ${ic('arrow-down')}</a>
@@ -191,28 +193,12 @@
       <div class="hl-wrap">
         <div class="hl-head">
           <h2 id="hl-radar-title" class="hl-h2">Emerging Tech Radar</h2>
-          <p class="hl-sub">The new technology we track for Al Ghurair’s businesses: what it is, how ready it is, and where it can help.</p>
-        </div>
-        <div class="hl-block">
-          <div class="hl-sub-head"><h3 class="hl-h3">Technology trends</h3><p class="hl-body">What we found across ${DOMAINS.length} technology domains.</p></div>
-          <div class="hl-trends">
-            <div class="hl-brief">
-              <p class="hl-mono hl-dim">Trend brief · 2026</p>
-              <p class="hl-brief-title">Proven tech today. Bold bets tomorrow.</p>
-              <p class="hl-body">We scanned 17 technology domains on the Gartner Hype Cycles. Most of what we found is ready to scale now. Newer areas, such as generative AI and energy optimisation, start with careful pilots.</p>
-            </div>
-            <ul>
-              ${TRENDS.map(([d, h, pilot]) => `<li><span class="hl-dim">${d}</span><strong>${h}</strong><span class="hl-tag ${pilot ? 'hl-tag-in-flight' : 'hl-tag-plain'}">${pilot ? 'Pilot first' : 'Scale now'}</span></li>`).join('')}
-            </ul>
-          </div>
-          <div class="hl-domains">
-            <button type="button" aria-expanded="false" aria-controls="hl-domain-list" data-act="domains">All ${DOMAINS.length} technology domains we scan ${ic('chevron-down')}</button>
-            <ul id="hl-domain-list" hidden>${DOMAINS.map(d => `<li>${d}</li>`).join('')}</ul>
-          </div>
+          <p class="hl-sub">The Emerging Tech Radar maps the proven & emerging technologies we track for Al Ghurair businesses: what each one is, how ready it is today & the use cases where it can help.</p>
+          <p class="hl-radar-go"><button type="button" class="hl-link" data-act="hub-dissolve">Open the Tech Radar ${ic('arrow-up-right')}</button></p>
         </div>
         <div class="hl-block hl-rd2">${radarVisual()}</div>
       </div>
-      ${useCaseHighlights()}
+      ${'' /* Use case highlights hidden for now (1 Dec 2026); render useCaseHighlights() here to show them again */}
     </section>`;
 
   /* ---------- Foresight Reports: one card per report, each opens a flipbook. Start with one; add more over time. ---------- */
@@ -257,7 +243,7 @@
       <div class="hl-wrap">
         <div class="hl-head">
           <h2 id="hl-fs-title" class="hl-h2">Foresight Reports</h2>
-          <p class="hl-sub">What’s coming next, sector by sector. Each report looks at the emerging technology for one sector: the trends, the use cases that matter most and the views of the people who lead it. Open one to read it as a flipbook.</p>
+          <p class="hl-sub">Sector-specific reports on the key trends & use cases in each sector, with views from its leaders on how these trends will shape their business.</p>
         </div>
         <ul class="hl-reps">${REPORTS.map(reportCard).join('')}</ul>
       </div>
@@ -301,7 +287,7 @@
       `<div class="hl-fb-cover2">
         <div class="hl-fb-cover2-top">
           <p class="hl-fb-cover2-kick">Foresight Report · Edition 01 · November 2026</p>
-          <h2><em>Facility Management:</em> the emerging tech that is ready now, and what to watch next</h2>
+          <h2><em>Facility Management:</em> the emerging tech that is ready now & what to watch next</h2>
           <i class="hl-fb-cover2-bar" aria-hidden="true"></i>
           <p class="hl-fb-cover2-brand"><img src="assets/mark-white.svg?v=2" alt="">Tech Incubation Hub<span>Al Ghurair</span></p>
         </div>
@@ -377,11 +363,20 @@
   /* ---------- Our team (Discover). PROTOTYPE: names from the team; roles and photos to be confirmed. ---------- */
   /* Team: the lead first, as a feature; the rest as matching compact cards. PROTOTYPE: Saad's title is confirmed;
      the intro and the other roles are placeholders (marked) until the team supplies them. */
+  /* Team photo placeholder: a branded astronaut (assets/landing/astronauts, transparent PNGs) in front of a dark
+     planet whose rim glows in the same colour, until real photos arrive. */
+  // Each card's colour comes from a class (.hl-c-blue and so on in hub-landing.css): the page's CSP blocks inline style attributes.
+  const PERSON_PH = astro => `<span class="hl-tm-planet"></span><img class="hl-tm-astro-img" src="assets/landing/astronauts/branded-astronaut-${astro}.png" alt="" loading="lazy">`;
   const TEAM = [
-    { name: 'Saad Farooq', initials: 'SF', photo: 'sample-1', lead: true, role: 'SVP, Software Engineering' },
-    { name: 'Ayesha', initials: 'A', photo: 'sample-2' },
-    { name: 'Rehan', initials: 'R', photo: 'sample-3' },
-    { name: 'Amir Barsoum', initials: 'AB', photo: 'sample-4' },
+    // Team from the content review (1 Dec 2026). Photos are placeholders until each person sends theirs.
+    // Names and titles as in Teams (1 Dec 2026), most senior first.
+    { name: 'Faisal Khaliq', astro: 'blue', initials: 'FK', role: 'Chief Digital, Technology & Global Services Officer' },
+    // Rehan Zubair hidden for now (1 Dec 2026): { name: 'Rehan Zubair', initials: 'RZ', role: 'EVP - IT' },
+    { name: 'Khawaja Saad Farooq', astro: 'orange', initials: 'SF', role: 'Head of Incubation Hub' },
+    { name: 'Ayesha Shamim', astro: 'teal', initials: 'AS', role: 'Incubation Hub Lead' },
+    { name: 'Syeda Saad', astro: 'yellow', initials: 'SS', role: 'Business Analyst' },
+    { name: 'Matar Almazrooei', astro: 'pink', initials: 'MA', role: 'Power BI Developer' },
+    { name: 'Priyamvada Khanolkar', astro: 'purple', initials: 'PK', role: 'Experienced Design Specialist' },
   ];
   // "Have an idea?" closes Discover, after the team: a card for Al Ghurair teams, a line for everyone else
   const ideaCta = () => view === 'teams' ? `
@@ -391,6 +386,7 @@
           </div>`
         : `<p class="hl-body hl-more">Want to work with the Hub? <a href="#contact" class="hl-link" data-to="contact">Contact us ${ic('arrow-right')}</a></p>`;
   const team = () => `
+    <span class="hl-team-earth" aria-hidden="true"></span>
     <div class="hl-wrap">
       <div class="hl-head">
         <p class="hl-mono hl-kicker">About the Hub</p>
@@ -398,15 +394,15 @@
         <p class="hl-sub">The people behind the Hub. Talk to any of us about an idea.</p>
       </div>
       <ul class="hl-team2">
-        ${TEAM.map(m => `<li class="hl-tm${m.lead ? ' is-lead' : ''}">
-          <span class="hl-tm-photo" aria-hidden="true">${m.photo ? `<img src="assets/landing/people/${m.photo}.jpg" alt="" loading="lazy"><small>Sample photo</small>` : `<b>${m.initials}</b><small>Photo to come</small>`}</span>
+        ${TEAM.map(m => `<li class="hl-tm${m.lead ? ' is-lead' : ''}${m.astro ? ` hl-c-${m.astro}` : ''}">
+          <span class="hl-tm-photo" aria-hidden="true">${m.photo ? `<img src="assets/landing/people/${m.photo}.jpg" alt="" loading="lazy"><small>Sample photo</small>` : `<span class="hl-tm-ph">${PERSON_PH(m.astro)}</span><small>Photo to come</small>`}</span>
           <div class="hl-tm-body">
             <strong>${m.name}</strong>
             <span class="hl-tm-role">${m.role || 'Placeholder'}</span>
           </div>
         </li>`).join('')}
       </ul>
-      <div class="hl-team-cta" data-slot="idea-cta">${ideaCta()}</div>
+      ${'' /* "Have an idea?" card hidden for now (1 Dec 2026): <div class="hl-team-cta" data-slot="idea-cta">${ideaCta()}</div> */}
     </div>`;
 
   const about = () => {
@@ -416,7 +412,7 @@
         <div class="hl-head">
           <p class="hl-mono hl-kicker">About the Hub</p>
           <h2 id="hl-about-title" class="hl-h2">Our services</h2>
-          <p class="hl-sub">A structured, four-stage process takes every idea from insight to a scalable prototype, ready for delivery.</p>
+          <p class="hl-sub">A structured, four-stage process takes every idea from insight to a high value prototype, ready for implementation.</p>
         </div>
         <ol class="hl-stages">
           ${STAGES.map((s, i) => `<li>
@@ -525,7 +521,7 @@
           ${question(4, 'What would change if it works?', 'e.g. Approvals take 4 hours instead of 2 days.', 'value', 'Say what would change if it works.')}
         </div>
         <fieldset class="hl-benefits"><legend>Type of value <span class="hl-dim">optional · choose any that apply</span></legend>
-          <div class="hl-tiles">${BENEFITS.map(([b, icon]) => `<label class="hl-tile-opt"><input type="checkbox" name="benefit" value="${b}"><span class="hl-tile-box"><span class="hl-tile-tick">${ic('check')}</span>${ic(icon)}<span class="hl-tile-label">${b}</span></span></label>`).join('')}</div>
+          <div class="hl-tiles">${BENEFITS.map(([code, b, icon, short]) => `<label class="hl-tile-opt" title="${b}"><input type="checkbox" name="benefit" value="${code} - ${b}" aria-label="${b}"><span class="hl-tile-box"><span class="hl-tile-tick">${ic('check')}</span>${ic(icon)}<span class="hl-tile-label">${short}</span></span></label>`).join('')}</div>
         </fieldset>
         ${field('Attachment', 'file', `<label class="hl-file" for="hl-file">${ic('paperclip')} <span data-file-label>Add a file <span class="hl-dim">· up to 10 MB</span></span><input id="hl-file" name="file" type="file"></label>`, { optional: true })}`}`;
   };
@@ -600,9 +596,9 @@
     return `
       <div class="hl-wrap hl-contact">
         <div>
-          <p class="hl-mono hl-kicker">${teams ? 'For Al Ghurair teams' : 'For partners, startups and media'}</p>
+          <p class="hl-mono hl-kicker">${teams ? 'For Al Ghurair teams' : 'For partners, startups & media'}</p>
           <h2 id="hl-contact-title" class="hl-h2">${teams ? 'Bring us a question or an idea.' : 'Have a question or an idea?'}</h2>
-          <p class="hl-lede">${teams ? 'Tell us what you’re seeing, and we’ll reply within five working days.'
+          <p class="hl-lede">${teams ? 'Tell us what you’re seeing & we’ll reply within five working days.'
             : 'Share your enquiry below and the Hub team will respond. Technology partners, startups and researchers welcome.'}</p>
           ${teams ? `<p class="hl-eval-line is-aside">${ic('scan-search')}<span>Every idea is reviewed from seven perspectives and scored on five factors.</span>
             <button type="button" class="hl-eval-link" data-act="eval-open" aria-haspopup="dialog">How we evaluate ideas ${ic('arrow-up-right')}</button></p>` : ''}
@@ -667,17 +663,17 @@
         <div class="hl-bar-inner">
           <a href="#discover" class="hl-brand" data-to="discover" aria-label="Al Ghurair Tech Incubation Hub, top of page">
             <span class="hl-tile"><img src="assets/mark-white.svg?v=2" alt="" width="26" height="26"></span>
-            <span class="hl-brand-words"><strong>Al Ghurair<span class="hl-sep" aria-hidden="true"> · </span>Tech Incubation Hub</strong><span>Emerging Tech Radar</span></span>
+            <span class="hl-brand-words"><strong>Al Ghurair<span class="hl-sep" aria-hidden="true"> · </span>Tech Incubation Hub</strong></span>
           </a>
           <nav class="hl-nav" aria-label="Sections">
             ${TABS.map(t => `<a href="${tabHref(t.id)}" data-tab="${t.id}"${t.id === tab ? ' aria-current="page"' : ''}>${t.label}</a>`).join('')}
             <a ${ext}>Newsroom ${ic('arrow-up-right')}</a>
           </nav>
           <div class="hl-bar-end">
-            <div class="lang-switch hl-lang" role="group" aria-label="${window.ATLAS_LANG === 'ar' ? 'اللغة' : 'Language'}" data-no-i18n data-active="${window.ATLAS_LANG === 'ar' ? 'ar' : 'en'}">
+            ${window.ATLAS_ARABIC_ON === false ? '' : `            <div class="lang-switch hl-lang" role="group" aria-label="${window.ATLAS_LANG === 'ar' ? 'اللغة' : 'Language'}" data-no-i18n data-active="${window.ATLAS_LANG === 'ar' ? 'ar' : 'en'}">
               <button type="button" class="lang-option is-en" lang="en" aria-label="English" data-tooltip="English" aria-pressed="${window.ATLAS_LANG !== 'ar'}" data-lang="en">EN</button>
               <button type="button" class="lang-option is-ar" lang="ar" aria-label="العربية" data-tooltip="العربية" aria-pressed="${window.ATLAS_LANG === 'ar'}" data-lang="ar">ع</button>
-            </div>
+            </div>`}
             <div class="hl-view-wide" data-slot="view">${viewSwitch()}</div>
             <button type="button" class="lp-primary hl-btn hl-radar-cta" data-act="hub-dissolve">Open Tech Radar ${ic('arrow-up-right')}</button>
             <button type="button" class="hl-square hl-menu-btn" aria-label="Open menu" data-tooltip="Menu" aria-expanded="false" aria-controls="hl-menu" data-act="menu">${ic('menu')}</button>
@@ -749,6 +745,11 @@
     }), { root: page, rootMargin: '-40px' });
     const watchCounts = () => $$('.hl-count').forEach(n => countIO.observe(n));
 
+    /* Bring the corner planet in each time the team section scrolls into view. */
+    const teamSec = page.querySelector('#team');
+    if (teamSec) new IntersectionObserver(([e]) => teamSec.classList.toggle('is-in', e.isIntersecting),
+      { root: page, threshold: 0.25 }).observe(teamSec);
+
     /* Re-render the parts that depend on the audience view. */
     function setView(v, focusSeg) {
       if (v === view) return;
@@ -796,8 +797,6 @@
       else if (act === 'idea') goToIdea();
       else if (act === 'menu') toggleMenu();
       else if (act === 'report') openBook(e.target.closest('[data-act]'));
-      else if (act === 'domains') { const b = e.target.closest('button'), list = $('#hl-domain-list'), open = b.getAttribute('aria-expanded') !== 'true';
-        b.setAttribute('aria-expanded', open); list.hidden = !open; }
       else if (act === 'again') { $('[data-slot="form"]').innerHTML = form(); paintIcons(page); $('[data-slot="form"] input, [data-slot="form"] select')?.focus(); }
     });
     /* Keyboard: arrows move within radio groups; up and down move between accordion headers */

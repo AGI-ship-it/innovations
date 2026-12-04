@@ -61,7 +61,7 @@
     'Prioritise what matters': 'ترتيب الأولويات', 'Test each idea against the business case before any build starts.': 'اختبار كل فكرة مقابل جدواها التجارية قبل بدء أي بناء.',
     'Idea design': 'تصميم الأفكار', 'Co-creation workshop': 'ورشة ابتكار مشترك', 'Idea validation & feasibility assessment': 'التحقّق من الفكرة وتقييم الجدوى',
     'Validated ideas with a clear case': 'أفكار متحقَّق منها بجدوى واضحة',
-    'Build and test': 'البناء والاختبار', 'Design the future service and prove it works with real users.': 'تصميم الخدمة المستقبلية وإثبات نجاحها مع مستخدمين حقيقيين.',
+    'Build & test': 'البناء والاختبار', 'Design the future service and prove it works with real users.': 'تصميم الخدمة المستقبلية وإثبات نجاحها مع مستخدمين حقيقيين.',
     'Concept & service design': 'تصميم المفهوم والخدمة', 'Rapid prototyping': 'النمذجة السريعة', 'Implementation assessment': 'تقييم التنفيذ',
     'A tested, scalable prototype': 'نموذج أولي مختبَر وقابل للتوسّع',
     'Prepare for scale': 'الاستعداد للتوسّع', 'Define what delivery teams need to build it at scale.': 'تحديد ما تحتاجه فرق التنفيذ للبناء على نطاق واسع.',
@@ -93,10 +93,10 @@
     'Prioritised backlog': 'قائمة أعمال مرتّبة', 'We define features, acceptance criteria and release scope with delivery.': 'نحدّد الميزات ومعايير القبول ونطاق الإصدار مع فرق التنفيذ.',
     'Have an idea?': 'لديك فكرة؟', 'Tell us the problem. We’ll take it from Discovery.': 'أخبرنا بالمشكلة، وسنبدأ من مرحلة الاكتشاف.', 'Share your idea': 'شارك فكرتك',
     // contact
-    'For partners, startups and media': 'للشركاء والشركات الناشئة والإعلام', 'For Al Ghurair teams': 'لفرق الغرير',
+    'For partners, startups & media': 'للشركاء والشركات الناشئة والإعلام', 'For Al Ghurair teams': 'لفرق الغرير',
     'Have a question or an idea?': 'لديك سؤال أو فكرة؟', 'Bring us a question or an idea.': 'شاركنا سؤالًا أو فكرة.',
     'Share your enquiry below and the Hub team will respond. Technology partners, startups and researchers welcome.': 'شارك استفسارك أدناه وسيردّ فريق المركز. نرحّب بشركاء التقنية والشركات الناشئة والباحثين.',
-    'Tell us what you’re seeing, and we’ll reply within five working days.': 'أخبرنا بما تلاحظه، وسنردّ خلال خمسة أيام عمل.',
+    'Tell us what you’re seeing & we’ll reply within five working days.': 'أخبرنا بما تلاحظه، وسنردّ خلال خمسة أيام عمل.',
     'Some required fields are empty. Fill in the fields marked below, then send again.': 'بعض الحقول المطلوبة فارغة. املأ الحقول المحدّدة أدناه ثم أرسل مجددًا.',
     'I am a': 'أنا', 'Choose one': 'اختر واحدًا', 'Technology vendor': 'مورّد تقنية', 'Startup': 'شركة ناشئة', 'Partner': 'شريك', 'Researcher': 'باحث',
     'Investor': 'مستثمر', 'Media': 'إعلام', 'Choose who you are.': 'اختر صفتك.',
@@ -265,3 +265,28 @@ window.atlasAddDictionary?.({ 'Leadership': 'القيادة', 'Leads software en
 window.atlasAddDictionary?.({ 'Amir Barsoum': 'أمير برسوم', 'SVP, Software Engineering': 'نائب أول للرئيس، هندسة البرمجيات' });
 window.atlasAddDictionary?.({ 'Placeholder': 'نص مؤقت' });
 window.atlasAddDictionary?.({ 'Open Tech Radar': 'افتح رادار التقنية' });
+// Content review (1 Dec 2026): new hero copy, highlights, services, team, Foresight and Tech Radar text
+window.atlasAddDictionary?.({
+  'high value prototypes': 'نماذج أولية عالية القيمة',
+  'We discover, validate & prototype ideas for business problems by applying proven & emerging technologies across Al Ghurair businesses through a rapid tech incubation cycle.':
+    'نكتشف الأفكار لمشكلات الأعمال ونتحقّق منها ونبني نماذجها الأولية، بتطبيق التقنيات المثبتة والناشئة في أعمال الغرير عبر دورة سريعة لاحتضان التقنيات.',
+  'Use cases identified': 'حالات استخدام تم تحديدها', 'Quick wins prioritised': 'مكاسب سريعة ذات أولوية', 'Prototypes in progress': 'نماذج أولية قيد التنفيذ',
+  '1 Dec 2026': '1 ديسمبر 2026',
+  'A structured, four-stage process takes every idea from insight to a high value prototype, ready for implementation.': 'عملية منظّمة من أربع مراحل تأخذ كل فكرة من الرؤية إلى نموذج أولي عالي القيمة وجاهز للتطبيق.',
+  'A tested, high value prototype': 'نموذج أولي مختبَر وعالي القيمة',
+  'Prepare for implementation': 'الاستعداد للتطبيق', 'Define what delivery teams need to implement it.': 'تحديد ما تحتاجه فرق التنفيذ لتطبيقه.',
+  'Requirements, ready for implementation': 'متطلبات جاهزة للتطبيق',
+  'A pain point is clear but the problem behind it isn’t, or the pain points and their root causes still need to be found.': 'نقطة الألم واضحة لكن المشكلة وراءها غير واضحة، أو ما زالت نقاط الألم وأسبابها الجذرية بحاجة إلى تحديد.',
+  'Structured ideation with your team through co-creation workshops, to define the future state or solution.': 'توليد أفكار منظّم مع فريقك عبر ورش الابتكار المشترك، لتحديد الوضع المستقبلي أو الحل.',
+  'Faisal Khaliq': 'فيصل خالق', 'Chief Digital, Technology & Global Services Officer': 'الرئيس التنفيذي للشؤون الرقمية والتقنية والخدمات العالمية', 'Matar': 'مطر',
+  'Sector-specific reports on the key trends & use cases in each sector, with views from its leaders on how these trends will shape their business.': 'تقارير خاصة بكل قطاع عن أبرز الاتجاهات وحالات الاستخدام فيه، مع آراء قادته حول كيف ستشكّل هذه الاتجاهات أعمالهم.',
+  'The Emerging Tech Radar maps the proven & emerging technologies we track for Al Ghurair businesses: what each one is, how ready it is today & the use cases where it can help.': 'يرسم رادار التقنيات الناشئة خريطة التقنيات المثبتة والناشئة التي نتابعها لأعمال الغرير: ما هي كل تقنية، ومدى جاهزيتها اليوم، وحالات الاستخدام التي يمكن أن تساعد فيها.',
+});
+// Team names and titles as in Teams (1 Dec 2026)
+window.atlasAddDictionary?.({
+  'Rehan Zubair': 'ريحان زبير', 'EVP - IT': 'نائب الرئيس التنفيذي - تقنية المعلومات',
+  'Khawaja Saad Farooq': 'خواجة سعد فاروق', 'Senior Vice President - Software Engineering': 'نائب أول للرئيس - هندسة البرمجيات',
+  'Ayesha Shamim': 'عائشة شميم', 'Senior Manager - Digital & Agile Portfolio': 'مدير أول - المحفظة الرقمية والرشيقة',
+  'Syeda Saad': 'سيدة سعد', 'Senior Specialist - Business Analysis': 'أخصائي أول - تحليل الأعمال',
+  'Matar Almazrooei': 'مطر المزروعي', 'Junior Power BI Developer': 'مطوّر Power BI مبتدئ',
+});
