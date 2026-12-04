@@ -3728,3 +3728,64 @@ aside.planet-preview:has(.pc-hint) { cursor: pointer; }
 :root:root .card-planet-orb .spin-globe { background-image: var(--strip) !important; background-size: 200% 100% !important; background-repeat: repeat-x !important;
   animation: planet-spin var(--spin, 40s) linear infinite !important; }
 @media (prefers-reduced-motion: reduce) { :root:root .card-planet-orb .spin-globe { animation: none !important; } }
+/* use case hover card facts wrap on small phones */
+@media (max-width: 400px) { aside.planet-preview.is-case .pc-facts { grid-template-columns: 1fr 1fr; } }
+/* ===== Phones (4 Dec 2026): header and business-area labels ===== */
+@media (max-width: 600px) {
+  /* header: brand tile, a one-line title, then icon buttons; search becomes an icon */
+  :root:root .command-bar { gap: 8px !important; }
+  :root:root .command-bar .command-title { flex: 1 1 auto; min-width: 0; margin: 0 4px !important; padding: 0 !important; border: 0 !important; }
+  :root:root .command-bar .command-title::before { display: none !important; }
+  :root:root .command-bar .command-title h1 { font-size: 15px !important; line-height: 1.2 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 !important; }
+  :root:root .command-bar .command-title h1 > span:first-child, :root:root .command-bar .command-title .brand-sep, :root:root .command-bar .command-sub { display: none !important; }
+  :root:root .command-bar #overview-all { width: 42px !important; height: 42px !important; min-width: 0 !important; padding: 0 !important; flex: none; display: grid !important; place-items: center; }
+  :root:root .command-bar #overview-all > span, :root:root .command-bar #overview-all kbd { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root:root .command-bar .command-actions .icon-button { width: 42px !important; height: 42px !important; }
+  /* business-area planets: smaller labels that wrap onto two lines, so neighbours don't run into each other */
+  :root:root .universe-map .family-name { font-size: 12px !important; line-height: 1.2 !important; max-width: 11ch; white-space: normal !important; text-align: center; margin-inline: auto; }
+  :root:root .universe-map .family-count { font-size: 10px !important; padding: 2px 7px !important; }
+}
+/* phones: the business areas are a list too, like the inner pages */
+@media (max-width: 760px) {
+  :root:root .universe-map.is-list { padding: 8px 16px 32px; max-width: 560px; margin: 0 auto !important; }
+  :root:root .universe-map.is-list .planet-body { width: 52px !important; height: 52px !important; grid-row: 1 / span 2; margin: 0 !important; }
+  :root:root .universe-map.is-list .planet-body .spin-globe { width: 100% !important; }
+  :root:root .universe-map.is-list .family-name { font-size: 15px !important; max-width: none; text-align: start; margin: 0 !important; }
+  :root:root .universe-map.is-list .family-count { justify-self: start; font-size: 11.5px !important; padding: 2px 9px !important; }
+  :root:root .universe-map.is-list .universe-world.is-soon { opacity: .75 !important; }
+  :root:root .universe-map.is-list .universe-world.is-soon::after { display: none; }
+}
+/* ===== Phones (≤760px): the same clean one-line header as wider screens, in a compact size.
+   Logo tile, title, then square icon buttons (search, pause, info); no box behind it.
+   On inner pages the Service / Internal switch drops to its own row underneath. ===== */
+@media (max-width: 760px) {
+  :root:root .command-bar { position: relative; display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important;
+    max-width: none !important; width: 100% !important; margin: 0 !important; padding: 12px 16px !important;
+    background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root:root .command-bar > * { grid-area: auto !important; }
+  :root:root .command-bar .brand { order: 1; display: flex; align-items: center; flex: none; padding: 0 !important; margin: 0 !important; height: auto !important; }
+  :root:root .command-bar .brand-tile { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: #ffffff0a; border: 1px solid #ffffff1f; }
+  :root:root .command-bar .brand-tile img { width: 24px; height: 24px; }
+  :root:root .command-bar .command-title { order: 2; flex: 1 1 0 !important; min-width: 0; display: flex !important; align-items: center; margin: 0 0 0 4px !important; padding: 0 !important; border: 0 !important; text-align: start !important; }
+  :root:root .command-bar .command-title h1 { font-size: 16px !important; font-weight: 600 !important; text-align: start !important; }
+  :root:root .command-bar #overview-all { order: 3; margin: 0 !important; border-radius: 13px !important; background: #ffffff08 !important; border: 1px solid #ffffff1f !important; box-shadow: none !important; color: #fff !important; }
+  :root:root .command-bar .command-actions { order: 4; display: flex !important; align-items: center; gap: 8px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  :root:root .command-bar .command-actions::before, :root:root .command-bar .command-actions > .divider { display: none !important; }
+  :root:root .command-bar .command-actions .icon-button { border-radius: 13px !important; background: #ffffff08 !important; border: 1px solid #ffffff1f !important; box-shadow: none !important; }
+  :root:root .command-bar .collection-switch { order: 5; position: static !important; translate: none !important; flex: 1 0 100%; justify-content: center; margin: 4px 0 0 !important; }
+}
+/* phones: the business-area list uses the full screen width */
+@media (max-width: 760px) {
+  :root:root .universe-map.is-list { width: 100% !important; max-width: none !important; align-self: stretch !important; box-sizing: border-box; padding: 8px 16px 32px !important; margin: 0 !important; }
+  :root:root .universe-map.is-list .family-world { width: 100% !important; box-sizing: border-box; padding: 14px 16px !important; }
+  :root:root .universe-map.is-list .planet-body { width: 60px !important; height: 60px !important; }
+}
+@media (max-width: 760px) { :root:root #universe-view { display: block; width: 100% !important; max-width: none !important; padding: 0 !important; } :root:root #universe-view[hidden] { display: none !important; } }
+/* phones: title sits left next to the logo; the list starts clearly below the header */
+@media (max-width: 760px) {
+  :root:root .command-bar .command-title { justify-content: flex-start !important; }
+  :root:root .command-bar .command-title h1 { display: block !important; width: 100%; text-align: left !important; justify-content: flex-start !important; }
+  :root:root .command-bar .command-title h1 > span:last-child { display: inline !important; }
+  :root:root #universe-view { margin-top: 20px !important; }
+  :root:root .universe-map.is-list { padding-top: 12px !important; gap: 10px !important; }
+}

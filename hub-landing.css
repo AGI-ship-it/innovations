@@ -3010,3 +3010,55 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-sv-soon { display: grid; justify-items: start; gap: 12px; margin-top: 40px; padding: 32px 30px; border-radius: 20px; background: #ffffff06; box-shadow: inset 0 0 0 1px #ffffff14; max-width: 560px; }
 .hl-sv-soon h3 { margin: 4px 0 0; font: 600 24px/1.2 var(--title); color: #fff; }
 .hl-sv-soon p { margin: 0; font-size: 14px; color: #b9b2c6; }
+/* ===== Phone and tablet fixes (4 Dec 2026 mobile review) ===== */
+/* story pop-up: one column on phones and tablets, with a compact planet strip on top */
+@media (max-width: 900px) {
+  .hl-sv { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .hl-sv-side { display: flex; align-items: center; gap: 14px; padding: 18px 72px 8px 20px; }
+  .hl-sv-ring { width: 72px; flex: none; }
+  .hl-sv-ring::before { border-width: 3px; }
+  .hl-sv-side-title { display: none; }
+  .hl-sv-h { flex-wrap: wrap; row-gap: 8px; }
+  .hl-sv-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* team: one card per row with a smaller picture, so names and roles have room */
+@media (max-width: 900px) {
+  .hl-team-section { --tm-h: 140px; }
+  .hl-team-section .hl-team2 { grid-template-columns: 1fr; gap: 12px; }
+  .hl-team-section .hl-tm, .hl-team-section .hl-tm.is-lead { grid-template-columns: 40% minmax(0, 1fr); }
+  .hl-team-section .hl-tm-ph { width: 40%; }
+  .hl-team-section .hl-tm .hl-tm-role { font-size: 13px; }
+}
+@media (max-width: 640px) { .hl-team-earth { width: 90vw; right: -55vw; top: -10vw; } }
+/* use case highlight rows on phones */
+@media (max-width: 640px) { .hl-ul-row { grid-template-columns: 52px minmax(0, 1fr) 20px; } }
+/* live radar card keeps a 4:3 shape on phones instead of a heavy zoomed crop */
+@media (max-width: 900px) {
+  #tech-radar .hl-rd2-scope.hl-rd2-view { min-height: 0; height: auto; }
+  #tech-radar .hl-rd2-shot { flex: none; height: auto; aspect-ratio: 4 / 3; }
+}
+/* scroll cue fits a phone; no mouse icon on touch screens */
+@media (max-width: 640px) { .hl-scroll { width: auto; max-width: 100%; } .hl-scroll-text > span { font-size: 15px; } }
+@media (hover: none) { .hl-mouse { display: none; } }
+/* Type of value tiles: two per row on phones, the last one full width */
+@media (max-width: 640px) {
+  .hl-benefits .hl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hl-benefits .hl-tile-opt:last-child { grid-column: 1 / -1; }
+}
+/* evaluation pop-up outcomes on tablets */
+@media (max-width: 900px) { .hl-evd .hl-eval-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phones: the menu button always stays on screen. The brand name shrinks (and its small line hides on narrow phones),
+   and the Open Tech Radar button gets compact, so everything fits in one row. */
+@media (max-width: 1199px) {
+  .hl-bar-inner { min-width: 0; }
+  .hl-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+  .hl-brand-words { min-width: 0; }
+  .hl-brand-words strong, .hl-brand-words > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .hl-bar-end { flex: none; }
+  .hl-page .hl-bar-end .hl-menu-btn { display: grid !important; width: 40px; height: 40px; }
+}
+@media (max-width: 480px) {
+  .hl-brand-words > span { display: none; }
+  .hl-page .hl-bar-end .hl-radar-cta { height: 36px; padding: 0 10px; font-size: 12.5px; }
+  .hl-page .hl-bar-end { gap: 8px; }
+}

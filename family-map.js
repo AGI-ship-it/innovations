@@ -334,7 +334,7 @@
       });
     }
     // Phones: inner pages become a simple list (no orbits); the home page keeps its compact solar system.
-    const phoneList = () => !universe && window.innerWidth <= 760;
+    const phoneList = () => window.innerWidth <= 760; // the business areas (universe) become a list on phones too (4 Dec 2026)
     function measure() {
       if (!(universe ? container.clientWidth : container.parentElement?.clientWidth) || !current.length) return;
       const list = phoneList();
