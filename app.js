@@ -1084,7 +1084,9 @@
     const image = source.cloneNode(); image.className = 'card-planet-image'; image.removeAttribute('style');
     const stage = (button?.dataset.maturity || '').toLowerCase();
     // The planet turns horizontally (right to left); Emerging keeps its ring from the still image.
-    const turning = stage ? [window.FamilyAtlas.spinGlobe(`assets/planets/natural/${({ established: 'contour-white', scaling: 'zebra', emerging: 'charcoal' })[stage] || 'ash'}.jpg`, 60)] : [];
+    // Same surface as the planet that was clicked in the galaxy (falls back to a texture per maturity).
+    const mapGlobe = button?.querySelector('.spin-globe'), mapStrip = mapGlobe?.style.getPropertyValue('--strip').match(/url\("?([^")]+)"?\)/)?.[1];
+    const turning = stage ? [window.FamilyAtlas.spinGlobe(mapStrip || `assets/planets/natural/${({ established: 'contour-white', scaling: 'zebra', emerging: 'charcoal' })[stage] || 'ash'}.jpg`, 40)] : [];
     if (stage === 'emerging') orb.append(image, el('span', 'planet-ring is-back'), ...turning, el('span', 'orb-shade'), el('span', 'planet-ring is-front'));
     else orb.append(image, ...turning, el('span', 'orb-shade'));
     orb.classList.toggle('is-emerging', stage === 'emerging');

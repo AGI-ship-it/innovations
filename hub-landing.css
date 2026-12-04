@@ -2409,3 +2409,604 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-tile-code { margin: 0; font-size: 10px; }
 .hl-benefits .hl-tile-tick { top: 6px; margin-top: 0; inset-inline-end: 6px; }
 @media (max-width: 640px) { .hl-benefits .hl-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ---- Humza review, 4 Dec ---- */
+/* From concept to production: five steps, the first two loop with feedback */
+.hl-path { margin-top: 48px; }
+.hl-path-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.hl-path-steps li { display: grid; align-content: start; gap: 6px; padding: 16px; border-radius: 16px; background: #ffffff06; box-shadow: inset 0 0 0 1px #ffffff14; }
+.hl-path-steps li.is-loop { box-shadow: inset 0 0 0 1px #de009059; background: #de00900d; }
+.hl-path-steps strong { font: 600 16px/1.25 var(--title); color: #fff; }
+.hl-path-steps p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #b9b2c6; }
+.hl-path-when { margin-top: 4px; font-size: 12px; color: #ff9fdc; }
+.hl-path-loop { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; font-size: 14px; color: #c9c2d4; }
+.hl-path-loop svg { flex: none; width: 18px; height: 18px; color: #ff7ccf; margin-top: 1px; }
+.hl-path-loop b { color: #fff; font-weight: 600; }
+.hl-path-eg { margin: 8px 0 0; font-size: 13.5px; color: #b9b2c6; } .hl-path-eg .hl-mono { margin-inline-end: 8px; }
+@media (max-width: 900px) { .hl-path-steps { grid-template-columns: 1fr; } }
+
+/* Use case highlights: three story cards */
+.hl-story-cards { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hl-story-card { display: grid; grid-template-rows: auto 1fr; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: pointer;
+  text-align: start; color: inherit; font: inherit; background: #ffffff06; box-shadow: inset 0 0 0 1px #ffffff17; transition: transform .3s var(--ease), box-shadow .3s; }
+.hl-story-card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #ffffff33, 0 20px 50px -20px #de009059; }
+.hl-story-card:focus-visible { outline: 2px solid #de0090; outline-offset: 3px; }
+.hl-story-art { display: grid; place-items: center; height: 120px; background: radial-gradient(60% 90% at 50% 100%, #de009033, transparent 70%), #ffffff05; }
+.hl-story-art svg { width: 38px; height: 38px; color: #ff9fdc; stroke-width: 1.5; }
+.hl-story-body { display: grid; align-content: start; gap: 8px; padding: 18px 20px 20px; }
+.hl-story-tag { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; color: #8ee6b0; box-shadow: inset 0 0 0 1px #8ee6b066; }
+.hl-story-tag.is-discovery { color: #6fc6ff; box-shadow: inset 0 0 0 1px #6fc6ff66; }
+.hl-story-body strong { font: 600 18px/1.25 var(--title); color: #fff; }
+.hl-story-teaser { font-size: 14px; line-height: 1.5; color: #b9b2c6; }
+.hl-story-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: #ff9fdc; }
+.hl-story-go svg { width: 15px; height: 15px; }
+@media (max-width: 900px) { .hl-story-cards { grid-template-columns: 1fr; } }
+.hl-story .hl-story-h { margin: 18px 0 6px; font: 600 16px var(--title); color: #fff; }
+.hl-story .hl-body { margin: 0; }
+.hl-story-draft { margin: 0; font-size: 13px; color: #b9b2c6; }
+.hl-story-value { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hl-story-value li { display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 12px; background: #ffffff07; font-size: 14px; }
+.hl-story-value .hl-mono { flex: none; font-size: 11px; color: #ff9fdc; }
+
+/* Idea evaluation: triage path, two scores, five outcomes */
+.hl-triage { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hl-triage li { position: relative; padding: 7px 12px; border-radius: 999px; font-size: 12.5px; background: #ffffff0a; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.hl-triage li:nth-child(3) { box-shadow: inset 0 0 0 1px #de0090; color: #fff; }
+.hl-triage li + li::before { content: '→'; margin-inline-end: 6px; color: #8f889d; }
+.hl-triage-note { margin: -4px 0 0; font-size: 13.5px; } .hl-triage-note b { color: #fff; }
+.hl-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hl-scores .hl-body { font-size: 13.5px; margin: 2px 0 8px; }
+.hl-score-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hl-score-list li { display: flex; gap: 8px; font-size: 13.5px; } .hl-score-list .hl-mono { font-size: 11px; color: #ff9fdc; width: 26px; flex: none; }
+.hl-evd .hl-eval-outcomes, .hl-eval-outcomes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.hl-eval-outcomes .is-discovery { --o: #6fc6ff; } .hl-eval-outcomes .is-bau { --o: #a78bfa; } .hl-eval-outcomes .is-prototype { --o: #4ade80; }
+.hl-evd .hl-eval-outcomes li { padding: 12px 12px; } .hl-evd .hl-eval-outcomes p { font-size: 12.5px; }
+.hl-eval-more summary { cursor: pointer; font-size: 13.5px; color: #c9c2d4; } .hl-eval-more[open] summary { margin-bottom: 10px; }
+@media (max-width: 760px) { .hl-scores, .hl-evd .hl-eval-outcomes, .hl-eval-outcomes { grid-template-columns: 1fr; } }
+/* Capabilities in detail: no divider line under the heading */
+.hl-about .hl-block-head { border-bottom: 0; }
+/* Tech Radar teaser: a picture of the real radar view instead of the dot radar; clicking it opens the radar */
+#tech-radar .hl-rd2-panel { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+#tech-radar .hl-rd2-scope.hl-rd2-view { max-width: none; min-width: 0; width: 100%; justify-self: stretch; }
+.hl-rd2-shot { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 20px; overflow: hidden; cursor: pointer; background: #07060f;
+  box-shadow: inset 0 0 0 1px #ffffff1a, 0 24px 60px -24px #000; }
+.hl-rd2-shot img { display: block; width: 100%; height: auto; max-height: calc(100svh - 72px - 300px); object-fit: cover; transition: transform .6s var(--ease); }
+.hl-rd2-shot:hover img { transform: scale(1.03); }
+.hl-rd2-shot:focus-visible { outline: 2px solid #de0090; outline-offset: 3px; }
+.hl-rd2-shot-go { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #fff; background: #0a0812b3; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px #ffffff26; }
+.hl-rd2-shot-go svg { width: 14px; height: 14px; }
+@media (max-width: 900px) { #tech-radar .hl-rd2-panel { grid-template-columns: 1fr; } }
+/* Tech Radar teaser: the live radar in a frame; the frame ignores clicks so the whole card opens the full radar */
+.hl-rd2-shot { aspect-ratio: 2 / 1; max-height: calc(100svh - 72px - 300px); }
+.hl-rd2-live { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; background: #07060f; }
+.hl-rd2-shot { max-height: none; }
+.hl-rd2-live { position: absolute; top: 0; left: 0; width: 1400px; height: 700px; transform-origin: 0 0; }
+/* Tech Radar: the live radar card matches the height of the text beside it, and the section fits in one screen */
+#tech-radar .hl-rd2-panel { align-items: stretch; padding-block: 0; }
+#tech-radar .hl-rd2-scope.hl-rd2-view { display: flex; height: 100%; min-height: 320px; }
+#tech-radar .hl-rd2-shot { aspect-ratio: auto; height: 100%; flex: 1; }
+.hl-rd2-live { width: 1440px; height: 900px; }
+#tech-radar .hl-rd2-copy { align-content: center; }
+#tech-radar .hl-head { gap: 6px; } #tech-radar .hl-radar-go { margin-top: 6px; }
+#tech-radar .hl-rd2 { margin-top: clamp(16px, 3vh, 32px); }
+@media (max-width: 900px) { #tech-radar .hl-rd2-shot { aspect-ratio: 16 / 10; height: auto; } }
+/* Tech Radar, balanced: more room under the heading, the radar's own maturity colours and three-dot marker in the legend */
+#tech-radar .hl-rd2 { margin-top: clamp(28px, 5vh, 56px); }
+#tech-radar .hl-rd2-panel { gap: clamp(32px, 4vw, 64px); }
+#tech-radar .hl-rd2-copy { gap: 12px; align-content: space-between; }
+#tech-radar .hl-rd2-title { font-size: clamp(22px, 2vw, 28px); }
+#tech-radar .hl-rd2 .is-established { --m: #6ee7a8; } #tech-radar .hl-rd2 .is-scaling { --m: #f2b84b; } #tech-radar .hl-rd2 .is-emerging { --m: #3fd6c4; }
+#tech-radar .hl-rd2-legend li { grid-template-columns: 40px 40px 1fr; gap: 14px; padding: 11px 0; }
+#tech-radar .hl-rd2-legend strong { font-size: 20px; }
+#tech-radar .hl-rd2-legend span { font-size: 14px; }
+.hl-rd2-stage { display: inline-flex; gap: 4px; align-self: center; }
+.hl-rd2-stage i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--m); box-sizing: border-box; }
+.hl-rd2-stage i.is-on { background: var(--m); box-shadow: 0 0 6px color-mix(in srgb, var(--m) 60%, transparent); }
+#tech-radar .hl-rd2-note { margin-top: 4px; }
+#tech-radar .hl-rd2-shot { border-radius: 22px; box-shadow: inset 0 0 0 1px #ffffff14, 0 30px 70px -30px #000; }
+/* Tech Radar: a cue at the bottom of the screen that leads down to Use case highlights */
+.hl-next { display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; margin: clamp(20px, 4vh, 40px) auto 0;
+  font-size: 13.5px; color: #b9b2c6; text-decoration: none; }
+.hl-next b { color: #fff; font-weight: 600; }
+.hl-next-arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff33; color: #ff9fdc;
+  animation: hl-next-bob 2.2s ease-in-out infinite; transition: background .2s, box-shadow .2s; }
+.hl-next-arrow svg { width: 16px; height: 16px; }
+.hl-next:hover { color: #fff; } .hl-next:hover .hl-next-arrow { background: #de009026; box-shadow: inset 0 0 0 1px #de0090; }
+.hl-next:focus-visible { outline: 2px solid #de0090; outline-offset: 4px; border-radius: 8px; }
+@keyframes hl-next-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
+@media (prefers-reduced-motion: reduce) { .hl-next-arrow { animation: none; } }
+
+/* ---- Use case highlights in the radar's style ---- */
+/* textured, slowly turning planets (the radar's textures) */
+.hl-pl { position: relative; display: block; aspect-ratio: 1; border-radius: 50%; background-repeat: repeat-x; background-size: 200% 100%;
+  box-shadow: inset -10px -6px 18px #000c, inset 4px 3px 8px #ffffff26, 0 0 24px -4px var(--pg, #fff3); animation: hl-pl-turn 60s linear infinite; }
+.hl-pl::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffffff2e, transparent 45%), radial-gradient(circle at 70% 75%, #0009, transparent 60%); }
+.hl-pl.is-mars { background-image: url('assets/planets/solar/2k_mars.jpg'); --pg: #e0794f80; }
+.hl-pl.is-neptune { background-image: url('assets/planets/solar/2k_neptune.jpg'); --pg: #5a8cff80; }
+.hl-pl.is-jupiter { background-image: url('assets/planets/solar/2k_jupiter.jpg'); --pg: #d9a06680; }
+@keyframes hl-pl-turn { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .hl-pl { animation: none; } }
+
+/* section: three stories, each a planet + glowing node + connector into a hover-style card */
+.hl-stories { min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(28px, 4vh, 48px); }
+.hl-hc-list { list-style: none; margin: clamp(28px, 5vh, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.hl-hc { --c: #3fd6c4; display: grid; grid-template-columns: 64px 26px minmax(0, 1fr); align-items: center; width: 100%; height: 100%; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.hl-hc-planet { position: relative; display: grid; place-items: center; width: 64px; }
+.hl-hc-planet .hl-pl { width: 56px; transition: scale .35s var(--ease); }
+.hl-hc-node { position: absolute; right: -9px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #f4fffd;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), 0 0 0 9px color-mix(in srgb, var(--c) 14%, transparent), 0 0 14px var(--c); }
+.hl-hc-link { position: relative; align-self: stretch; }
+.hl-hc-link::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--c); opacity: .8; }
+.hl-hc-link::after { content: ''; position: absolute; right: 0; top: 22%; bottom: 22%; width: 12px; border: 1.5px solid var(--c); border-right: 0; border-radius: 12px 0 0 12px; opacity: .8; }
+.hl-hc-card { display: grid; align-content: start; gap: 10px; height: 100%; padding: 20px 22px 16px; border-radius: 22px; background: #16141ce6;
+  box-shadow: inset 0 0 0 1px #ffffff1f, 0 20px 50px -24px #000; transition: box-shadow .3s, translate .3s var(--ease); }
+.hl-hc-meta { font-size: 13px; color: #a7a1b2; }
+.hl-hc-card strong { font: 600 19px/1.25 var(--title); color: #fff; }
+.hl-hc-points { display: grid; gap: 6px; }
+.hl-hc-points span { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.5; color: #d4cfdc; }
+.hl-hc-points span::before { content: ''; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #ffffff80; }
+.hl-hc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid #ffffff14; font-size: 13.5px; color: #8f889d; }
+.hl-hc-foot svg { width: 15px; height: 15px; }
+.hl-hc:hover .hl-hc-card, .hl-hc:focus-visible .hl-hc-card { translate: 0 -3px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent), 0 24px 60px -24px #000; }
+.hl-hc:hover .hl-hc-foot, .hl-hc:focus-visible .hl-hc-foot { color: #fff; }
+.hl-hc:hover .hl-pl { scale: 1.08; }
+.hl-hc:focus-visible { outline: none; }
+@media (max-width: 1100px) { .hl-hc-list { grid-template-columns: 1fr; max-width: 680px; } .hl-stories { min-height: 0; } }
+
+/* story, opened like a use case in the radar: planet in a ring on the left, connector, content on the right */
+.hl-sv { --c: #e24bc0; position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: #f2edf8;
+  background: radial-gradient(30% 50% at 14% 50%, #e24bc01f, transparent 70%), #0a080f; display: none; grid-template-columns: minmax(280px, 28%) 40px minmax(0, 1fr); overflow: hidden; }
+.hl-sv[open] { display: grid; }
+.hl-sv::backdrop { background: #0a080f; }
+.hl-sv-close { position: absolute; top: 18px; right: 18px; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%;
+  background: #ffffff0d; color: #fff; cursor: pointer; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.hl-sv-close:hover { background: #ffffff1a; } .hl-sv-close svg { width: 20px; height: 20px; }
+.hl-sv-side { display: grid; align-content: center; justify-items: center; gap: 22px; padding: 40px 24px; text-align: center; }
+.hl-sv-ring { position: relative; display: grid; place-items: center; width: min(22vw, 300px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+  box-shadow: 0 0 40px -10px var(--c), inset 0 0 40px -16px var(--c); }
+.hl-sv-ring .hl-pl { width: 70%; box-shadow: inset -30px -20px 50px #000d, inset 8px 6px 18px #ffffff1f, 0 0 60px -10px var(--pg); }
+.hl-sv-ring i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #ffd6f1; box-shadow: 0 0 10px var(--c); }
+.hl-sv-ring i:nth-of-type(1) { left: 12%; top: 13%; } .hl-sv-ring i:nth-of-type(2) { left: 5%; top: 74%; } .hl-sv-ring i:nth-of-type(3) { left: 74%; top: 92%; }
+.hl-sv-node { position: absolute; right: -11px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 35%, transparent), 0 0 0 13px color-mix(in srgb, var(--c) 14%, transparent), 0 0 20px var(--c); }
+.hl-sv-side-title { max-width: 18ch; font: 600 clamp(22px, 2vw, 30px)/1.2 var(--title); color: #fff; }
+.hl-sv-side-tag { padding: 5px 14px; border-radius: 999px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #ffd6f1;
+  background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 70%, transparent); }
+.hl-sv-link { position: relative; }
+.hl-sv-link::before { content: ''; position: absolute; left: 0; top: 50%; width: 50%; height: 1.5px; background: var(--c); }
+.hl-sv-link::after { content: ''; position: absolute; left: 50%; top: 8%; bottom: 8%; width: 20px; border: 1.5px solid var(--c); border-right: 0; border-radius: 22px 0 0 22px; }
+.hl-sv-main { display: flex; flex-direction: column; min-height: 0; }
+.hl-sv-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 64px clamp(24px, 5vw, 80px) 24px 24px; scrollbar-width: thin; }
+.hl-sv-scroll h2 { margin: 0; font: 600 clamp(26px, 2.6vw, 38px)/1.15 var(--title); color: #fff; }
+.hl-sv-sub { margin: 8px 0 0; font-size: 15px; letter-spacing: .3px; color: #b9b2c6; }
+.hl-sv-tabs { display: flex; gap: 6px; margin: 28px 0 8px; }
+.hl-sv-tabs button { padding: 9px 18px; border: 0; border-radius: 999px; background: none; color: #c9c2d4; font: inherit; font-size: 15px; cursor: pointer; }
+.hl-sv-tabs button:hover { color: #fff; } .hl-sv-tabs button[aria-current] { background: color-mix(in srgb, var(--c) 22%, #17121c); color: #fff; }
+.hl-sv-scroll .hl-story-draft { margin: 6px 0 0; font-size: 13px; color: #8f889d; }
+.hl-sv-scroll section { margin-top: 34px; scroll-margin-top: 24px; }
+.hl-sv-h { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #e9e3f1; }
+.hl-sv-h::after { content: ''; order: 1; flex: 1; height: 1px; background: #ffffff14; }
+.hl-sv-h-aside { order: 2; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #8f889d; }
+.hl-sv-lead { margin: 0; font-size: 16px; line-height: 1.6; color: #d4cfdc; max-width: 75ch; }
+.hl-sv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hl-sv-steps li { position: relative; display: grid; gap: 12px; align-content: start; }
+.hl-sv-steps li:not(:last-child)::after { content: ''; position: absolute; left: 96px; right: 12px; top: 14px; border-top: 1.5px dashed color-mix(in srgb, var(--c) 45%, transparent); }
+.hl-sv-step { justify-self: start; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: #ffd6f1;
+  background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent); }
+.hl-sv-step b { margin-left: 4px; font-size: 13px; }
+.hl-sv-steps p { margin: 0; font-size: 15px; line-height: 1.55; color: #d4cfdc; }
+.hl-sv-co { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 26px; }
+.hl-sv-ch, .hl-sv-out { height: 100%; padding: 20px 22px; border-radius: 18px; }
+.hl-sv-ch { background: linear-gradient(135deg, #3a2410, #1c1512); box-shadow: inset 0 0 0 1px #f5a5242e; }
+.hl-sv-out { background: linear-gradient(135deg, #12301f, #121a16); box-shadow: inset 0 0 0 1px #4ade802e; }
+.hl-sv-co-h { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.hl-sv-ch .hl-sv-co-h { color: #f5b54a; } .hl-sv-out .hl-sv-co-h { color: #6ee7a8; }
+.hl-sv-co-h svg { width: 20px; height: 20px; }
+.hl-sv-ch p:last-child, .hl-sv-out p:last-child { margin: 0; font-size: 15px; line-height: 1.55; color: #ece7f2; }
+.hl-sv-co-arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffffff0d; color: #c9c2d4; }
+.hl-sv-co-arrow svg { width: 16px; height: 16px; }
+.hl-sv-value { list-style: none; margin: 0; padding: 16px 22px; display: grid; gap: 10px; border-radius: 16px; background: linear-gradient(90deg, #241a46, #17132a); }
+.hl-sv-value li { display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.5; color: #f2edf8; }
+.hl-sv-value .hl-mono { flex: none; font-size: 11.5px; color: #c4b5fd; }
+.hl-sv-pager { display: flex; align-items: center; gap: 18px; align-self: center; margin: 8px 0 22px; padding: 6px 10px; border-radius: 999px; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff1f; font-size: 15px; }
+.hl-sv-pager button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.hl-sv-pager button:hover { background: #ffffff14; } .hl-sv-pager svg { width: 18px; height: 18px; }
+.hl-sv :is(button):focus-visible { outline: 2px solid #de0090; outline-offset: 2px; }
+/* open and close */
+.hl-sv[open] .hl-sv-ring { animation: hl-sv-in-l .6s cubic-bezier(.22,1,.36,1) both; }
+.hl-sv[open] .hl-sv-main { animation: hl-sv-in-r .5s cubic-bezier(.22,1,.36,1) both; }
+.hl-sv[open] { animation: hl-sv-fade .3s ease-out both; }
+.hl-sv.is-closing { animation: hl-sv-fade .26s ease-in reverse both; }
+@keyframes hl-sv-in-l { from { opacity: 0; scale: .7; } }
+@keyframes hl-sv-in-r { from { opacity: 0; translate: 40px 0; } }
+@keyframes hl-sv-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hl-sv, .hl-sv * { animation: none !important; } }
+@media (max-width: 900px) {
+  .hl-sv { grid-template-columns: 1fr; overflow-y: auto; } .hl-sv-link { display: none; }
+  .hl-sv-side { grid-auto-flow: column; justify-content: start; padding: 20px; gap: 16px; text-align: start; } .hl-sv-ring { width: 84px; } .hl-sv-node, .hl-sv-ring i { display: none; }
+  .hl-sv-scroll { padding: 8px 20px 24px; } .hl-sv-steps, .hl-sv-co { grid-template-columns: 1fr; } .hl-sv-steps li::after, .hl-sv-co-arrow { display: none; } }
+
+/* Use case highlight cards: the radar's own hover card (aside.planet-preview from styles.css), placed in the page instead of floating,
+   with the radar's connector: a glowing node on the planet, a level line, and the card's left edge lit in the same colour */
+.hl-hc { --page-primary-button: #3fd6c4; --c: #3fd6c4; grid-template-columns: 64px 30px minmax(0, 1fr); align-items: center; }
+.hl-hc aside.planet-preview.hl-hc-card { position: relative; inset: auto; z-index: auto; width: auto; max-height: none; overflow: visible; height: 100%;
+  display: flex; flex-direction: column; animation: none; translate: none; cursor: pointer;
+  border-left: 1.5px solid color-mix(in srgb, var(--c) 80%, transparent); transition: box-shadow .3s, border-color .3s; }
+.hl-hc aside.planet-preview .preview-cases { margin: 0; }
+.hl-hc aside.planet-preview .pc-hint { margin-top: auto; padding-top: 12px; }
+.hl-hc aside.planet-preview .preview-cases { margin-bottom: 14px; }
+.hl-hc-link::after { display: none; }
+.hl-hc-link::before { left: -4px; right: 0; opacity: .85; box-shadow: 0 0 6px var(--c); }
+.hl-hc-node { right: -8px; width: 11px; height: 11px; margin-top: -5.5px; }
+.hl-hc:hover aside.planet-preview.hl-hc-card, .hl-hc:focus-visible aside.planet-preview.hl-hc-card { translate: none;
+  border-left-color: var(--c); box-shadow: inset 0 1px 0 #ffffff2e, inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 24px 60px #000c, 0 0 40px color-mix(in srgb, var(--c) 18%, transparent); }
+.hl-hc:hover .pc-hint { color: #fff; }
+.hl-hc-list { align-items: stretch; }
+
+/* ---- Radar connector, copied: a level line from a glowing node that forks into two curves, which turn into a line
+   running along the card's edge and fading out ---- */
+.hl-fork { position: absolute; inset: 0; pointer-events: none; }
+.hl-fork::before, .hl-fork::after { content: ''; position: absolute; left: 0; right: 0; border: 1.5px solid var(--c); border-left: 0; }
+.hl-fork::before { top: calc(50% - var(--fr, 22px)); height: var(--fr, 22px); border-top: 0; border-bottom-right-radius: var(--fr, 22px); }
+.hl-fork::after { top: 50%; height: var(--fr, 22px); border-bottom: 0; border-top-right-radius: var(--fr, 22px); margin-top: -1.5px; }
+/* section cards */
+.hl-hc { --c: #a78bfa; --page-primary-button: #a78bfa; grid-template-columns: 64px 34px minmax(0, 1fr); }
+.hl-hc.is-discovery { --c: #3fd6c4; --page-primary-button: #3fd6c4; }
+.hl-hc-link { align-self: stretch; } .hl-hc-link::before { display: none; } .hl-hc-link::after { display: block; content: ''; position: absolute; right: 0; top: 14%; bottom: 14%; width: 0; border: 0;
+  border-right: 1.5px solid var(--c); border-radius: 0; opacity: 1; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+.hl-hc-link .hl-fork { --fr: 18px; left: 0; right: 0; }
+.hl-hc-node { right: -10px; width: 12px; height: 12px; margin-top: -6px; background: #f6f0ff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 40%, transparent), 0 0 0 11px color-mix(in srgb, var(--c) 16%, transparent), 0 0 0 17px color-mix(in srgb, var(--c) 7%, transparent), 0 0 16px var(--c); }
+.hl-hc aside.planet-preview.hl-hc-card { border-left: 0; border-radius: 26px; }
+.hl-hc aside.planet-preview .preview-status.is-discovery::before { background: #6fc6ff; animation: none; }
+.hl-hc aside.planet-preview .preview-description { margin: 0 0 4px; font-size: 15px; -webkit-line-clamp: 2 !important; line-clamp: 2 !important; }
+.hl-hc aside.planet-preview h3 { margin: 6px 0 8px; font-size: 22px; font-weight: 600; }
+.hl-hc aside.planet-preview .pc-hint { font-size: 14px; }
+.hl-hc:hover aside.planet-preview.hl-hc-card, .hl-hc:focus-visible aside.planet-preview.hl-hc-card { box-shadow: inset 0 1px 1px #ffffff59, inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 20px 50px #0009, 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
+
+/* ---- story view, adapted from the radar's use case screen ---- */
+.hl-sv { --c: #e24bc0; grid-template-columns: minmax(300px, 30%) 64px minmax(0, 1fr);
+  background: radial-gradient(28% 45% at 15% 52%, color-mix(in srgb, var(--c) 14%, #0a0810), #08070e 70%); }
+.hl-sv.is-discovery { --c: #3fd6c4; }
+.hl-sv-side { overflow-x: clip; padding-right: 0; justify-items: center; }
+.hl-sv-ring { width: min(21vw, 280px); border: 1px solid color-mix(in srgb, var(--c) 60%, #ffd1ee); box-shadow: 0 0 50px -12px var(--c); }
+.hl-sv-ring .hl-pl { width: 72%; box-shadow: inset -30px -20px 50px #000d, inset 8px 6px 18px #ffffff1f, 0 0 34px -4px color-mix(in srgb, var(--c) 70%, transparent); }
+.hl-sv-ring i { width: 7px; height: 7px; background: #e9fffb; box-shadow: 0 0 8px var(--c), 0 0 16px var(--c); }
+.hl-sv-ring i:nth-of-type(1) { left: 13%; top: 13%; } .hl-sv-ring i:nth-of-type(2) { left: 6%; top: 72%; } .hl-sv-ring i:nth-of-type(3) { left: 72%; top: 94%; }
+.hl-sv-node { right: -12px; width: 22px; height: 22px; margin-top: -11px; background: #fff;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 40%, transparent), 0 0 0 13px color-mix(in srgb, var(--c) 15%, transparent), 0 0 24px var(--c); }
+.hl-sv-node::after { content: ''; position: absolute; left: 100%; top: 50%; width: 60vw; height: 1.5px; margin-top: -.75px; background: var(--c); }
+.hl-sv-side-title { font-weight: 600; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.25; text-wrap: balance; max-width: 20ch; }
+.hl-sv-side-tag { letter-spacing: 1.8px; padding: 5px 16px; }
+.hl-sv-link { position: relative; }
+.hl-sv-link::before { display: none; }
+.hl-sv-link::after { content: ''; position: absolute; top: 6%; bottom: 6%; left: auto; right: 0; width: 0; border: 0; border-right: 1.5px solid var(--c); border-radius: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.hl-sv-link .hl-fork { --fr: 44px; top: 0; bottom: 0; }
+.hl-sv-scroll { padding-left: 40px; padding-top: 72px; }
+.hl-sv-scroll h2 { font-size: clamp(28px, 2.4vw, 40px); }
+.hl-sv-sub { font-size: 16px; }
+.hl-sv-scroll section { margin-top: 30px; }
+.hl-sv-h { font-size: 12.5px; letter-spacing: 2.2px; } .hl-sv-h::after { background: linear-gradient(90deg, #ffffff1c, transparent); }
+.hl-sv-lead { font-weight: 300; font-size: 17px; }
+.hl-sv-steps p { font-weight: 300; font-size: 16px; }
+.hl-sv-step { color: #fff; background: color-mix(in srgb, var(--c) 22%, transparent); }
+.hl-sv-co-h { gap: 14px; margin-bottom: 14px; }
+.hl-sv-badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+.hl-sv-ch .hl-sv-badge { background: #f5a52429; } .hl-sv-out .hl-sv-badge { background: #4ade8026; }
+.hl-sv-ch, .hl-sv-out { padding: 18px 24px 22px; }
+.hl-sv-ch p:last-child, .hl-sv-out p:last-child { font-weight: 300; font-size: 16px; }
+.hl-sv-value { background: linear-gradient(90deg, #8b5cf633 0%, #8b5cf614 45%, #8b5cf605 100%); }
+.hl-sv-value li { font-weight: 300; }
+@media (max-width: 900px) { .hl-sv-node::after, .hl-sv-link { display: none; } .hl-sv-scroll { padding-left: 20px; padding-top: 8px; } }
+
+/* story view: the connector is now the radar's own animated SVG curve (drawn by drawStoryCurve), so the CSS version is off */
+.hl-sv { --page-primary-button: var(--c); }
+.hl-sv-link::after, .hl-sv-link .hl-fork, .hl-sv-node, .hl-sv-node::after { display: none; }
+.hl-sv .hl-sv-curve { z-index: 1; }
+.hl-sv-close { z-index: 3; }
+/* section cards: the node sits on top, so no line runs through the dot */
+.hl-hc-planet { z-index: 2; } .hl-hc-node { z-index: 2; } .hl-hc-link { z-index: 1; }
+.hl-hc-link .hl-fork { left: 4px; }
+/* planets: in shadow like the radar (lit from the top left, dark side to the bottom right), turning and drifting */
+.hl-pl::after { background: radial-gradient(105% 105% at 22% 20%, transparent 0%, transparent 40%, #00000080 56%, #000000db 70%, #000000f2 84%), radial-gradient(circle at 30% 26%, #ffffff26, transparent 40%); }
+.hl-pl { animation: hl-pl-turn 24s linear infinite; }
+.hl-hc-planet .hl-pl { animation: hl-pl-turn 24s linear infinite, hl-pl-drift 6s ease-in-out infinite; }
+.hl-hc:nth-child(1) .hl-pl, li:nth-child(2) .hl-hc .hl-pl { animation-delay: 0s, -2s; } li:nth-child(3) .hl-hc .hl-pl { animation-delay: 0s, -4s; }
+@keyframes hl-pl-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .hl-pl, .hl-hc-planet .hl-pl { animation: none; } }
+/* the two curves start right at the node: no straight line between them */
+.hl-hc-link .hl-fork { --fr: 30px; left: 4px; right: 0; }
+/* planets turn around their own axis (no up-and-down drift) */
+.hl-pl, .hl-hc-planet .hl-pl { animation: hl-pl-turn 16s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hl-pl, .hl-hc-planet .hl-pl { animation: none; } }
+/* section cards, matched to the radar: bigger planet half in shadow, a node with thin rings, a short line, two tight curves,
+   and short lines along the card edge that fade out (none between the curves) */
+.hl-hc { grid-template-columns: 84px 30px minmax(0, 1fr); }
+.hl-hc-planet { width: 84px; }
+.hl-hc-planet .hl-pl { width: 76px; box-shadow: 0 0 34px -6px var(--pg), 0 0 70px -20px var(--pg); }
+.hl-hc-planet .hl-pl::after { background: radial-gradient(120% 120% at 18% 45%, transparent 0%, transparent 42%, #000000a6 54%, #000000eb 66%, #000 80%), radial-gradient(circle at 28% 34%, #ffffff1f, transparent 40%); }
+.hl-hc-node { right: -6px; width: 10px; height: 10px; margin-top: -5px; background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 55%, transparent), 0 0 12px 2px var(--c); }
+.hl-hc-node::before, .hl-hc-node::after { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.hl-hc-node::before { width: 22px; height: 22px; border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.hl-hc-node::after { width: 36px; height: 36px; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); background: color-mix(in srgb, var(--c) 6%, transparent); }
+.hl-hc-link .hl-fork { --fr: 14px; left: 0; right: 0; }
+.hl-hc-link::after { top: calc(50% - 96px); bottom: calc(50% - 96px);
+  -webkit-mask-image: linear-gradient(transparent 0, #000 50px, #000 calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), #000 calc(50% + 14px), #000 calc(100% - 50px), transparent 100%);
+          mask-image: linear-gradient(transparent 0, #000 50px, #000 calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), #000 calc(50% + 14px), #000 calc(100% - 50px), transparent 100%); }
+/* section card connector as one SVG path (like the radar): short line from the node, two curves, edge lines that fade out */
+.hl-hc { grid-template-columns: 84px 34px minmax(0, 1fr); }
+.hl-hc-link::after, .hl-hc-link .hl-fork { display: none !important; }
+.hl-hc-link svg { position: absolute; left: 0; top: 50%; width: 34px; height: 220px; translate: 0 -50%; overflow: visible; color: var(--c);
+  -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 66%, transparent); mask-image: linear-gradient(transparent, #000 34%, #000 66%, transparent); }
+.hl-hc-link path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c) 60%, transparent)); }
+.hl-hc-node { right: -5px; }
+.hl-hc-read { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hl-hc-read span:last-child { display: inline-flex; align-items: center; gap: 6px; } .hl-hc-read svg { width: 14px; height: 14px; }
+/* Use case highlights: a galaxy behind the stories (soft band of light, coloured nebula glows, fine stars, a twinkling layer) */
+#highlights { position: relative; isolation: isolate; overflow: hidden; }
+#highlights::before, #highlights::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+#highlights::before {
+  background:
+    radial-gradient(ellipse 60% 16% at 50% 58%, #c9b8ff24, transparent 70%),
+    radial-gradient(ellipse 36% 9% at 46% 60%, #ffe2f41f, transparent 70%),
+    radial-gradient(ellipse 30% 24% at 16% 70%, #a78bfa1f, transparent 70%),
+    radial-gradient(ellipse 30% 24% at 86% 40%, #3fd6c41a, transparent 70%),
+    radial-gradient(ellipse 22% 18% at 60% 85%, #de009014, transparent 70%),
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 140px 90px, #ffffffb3, transparent),
+    radial-gradient(1.5px 1.5px at 260px 40px, #fff, transparent), radial-gradient(1px 1px at 330px 170px, #ffffff99, transparent),
+    radial-gradient(1px 1px at 80px 200px, #ffffffcc, transparent), radial-gradient(1.5px 1.5px at 210px 250px, #ffffffd9, transparent),
+    radial-gradient(1px 1px at 300px 120px, #e6dcffcc, transparent), radial-gradient(1px 1px at 40px 140px, #ffffff8c, transparent);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 360px 280px, 360px 280px, 360px 280px, 360px 280px, 360px 280px, 360px 280px, 360px 280px, 360px 280px;
+  rotate: 8deg; scale: 1.25; opacity: .9; }
+#highlights::after {
+  background-image:
+    radial-gradient(1px 1px at 60px 110px, #cfe0ff, transparent), radial-gradient(1px 1px at 300px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 420px 220px, #ffffffe6, transparent), radial-gradient(1px 1px at 180px 330px, #e9d6ffb3, transparent),
+    radial-gradient(1.5px 1.5px at 490px 30px, #ffffffcc, transparent), radial-gradient(1px 1px at 110px 380px, #ffffffa6, transparent);
+  background-size: 520px 400px; opacity: .6; animation: hl-twinkle 6s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 60%, #000 40%, #0006 100%); mask-image: radial-gradient(ellipse 75% 65% at 50% 60%, #000 40%, #0006 100%); }
+@media (prefers-reduced-motion: reduce) { #highlights::after { animation: none; } }
+/* compact footer: one line, no wrapping */
+.hl-hc aside.planet-preview .hl-hc-read { font-size: 13px; white-space: nowrap; gap: 10px; }
+.hl-hc-read span:last-child { gap: 5px; color: #ffffff73; } .hl-hc-read svg { width: 13px; height: 13px; }
+/* Use case highlights: description on one line on wide screens */
+#highlights .hl-head { max-width: none; }
+#highlights .hl-sub { max-width: none; }
+@media (min-width: 1000px) { #highlights .hl-sub { white-space: nowrap; } }
+.hl-hc aside.planet-preview h3 { font-size: 18px; line-height: 1.3; }
+.hl-hc aside.planet-preview .hl-hc-read { font-size: 11.5px; gap: 8px; } .hl-hc-read svg { width: 12px; height: 12px; }
+.hl-hc-read svg { width: 15px; height: 15px; } .hl-hc:hover .hl-hc-read svg { translate: 2px -2px; } .hl-hc-read svg { transition: translate .2s; }
+
+/* story: source line and workshop photos */
+.hl-sv-source { display: inline-flex; align-items: center; gap: 8px; color: #b9b2c6 !important; }
+.hl-sv-source svg { width: 15px; height: 15px; color: var(--c); }
+.hl-sv-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.hl-sv-photos figure { margin: 0; display: grid; gap: 8px; }
+.hl-sv-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; box-shadow: inset 0 0 0 1px #ffffff14, 0 12px 30px -16px #000; }
+.hl-sv-photos figcaption { font-size: 12.5px; line-height: 1.45; color: #a7a1b2; }
+@media (max-width: 1200px) { .hl-sv-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Use case highlights fold: bigger planets, roomier cards with the full description and a key figure */
+.hl-hc-list { gap: clamp(20px, 2.4vw, 40px); margin-top: clamp(32px, 6vh, 64px); }
+.hl-hc { grid-template-columns: 112px 34px minmax(0, 1fr); }
+.hl-hc-planet { width: 112px; }
+.hl-hc-planet .hl-pl { width: 104px; }
+.hl-hc aside.planet-preview.hl-hc-card { padding: 22px 24px 18px; min-height: 290px; }
+.hl-hc aside.planet-preview h3 { font-size: 20px; margin: 10px 0 10px; }
+.hl-hc aside.planet-preview .preview-description { font-size: 14.5px; line-height: 1.55; -webkit-line-clamp: 4 !important; line-clamp: 4 !important; margin-bottom: 0; }
+.hl-hc-metric { display: grid; gap: 2px; margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--c) 10%, #ffffff05);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); }
+.hl-hc-metric strong { font: 600 20px/1.1 var(--title); color: #fff; }
+.hl-hc-metric span { font-size: 12.5px; color: #c9c2d4; }
+.hl-hc-link svg { height: 260px; }
+@media (max-width: 1300px) { .hl-hc { grid-template-columns: 84px 34px minmax(0, 1fr); } .hl-hc-planet { width: 84px; } .hl-hc-planet .hl-pl { width: 76px; } }
+/* same content as before (no key figure); just more padding and size */
+.hl-hc-metric { display: none; }
+.hl-hc aside.planet-preview.hl-hc-card { min-height: 0; padding: 24px 26px 18px; }
+.hl-hc aside.planet-preview .preview-description { -webkit-line-clamp: 2 !important; line-clamp: 2 !important; font-size: 15px; margin-bottom: 6px; }
+.hl-hc-link svg { height: 220px; }
+/* rectangle cards: the three stories stacked as wide, short cards, each with its planet and connector on the left */
+@media (min-width: 900px) {
+  .hl-hc-list { grid-template-columns: 1fr; max-width: 980px; gap: 18px; margin-top: clamp(24px, 4vh, 44px); }
+  .hl-hc { grid-template-columns: 96px 34px minmax(0, 1fr); }
+  .hl-hc-planet { width: 96px; } .hl-hc-planet .hl-pl { width: 84px; }
+  .hl-hc aside.planet-preview.hl-hc-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto auto 1fr auto;
+    column-gap: 32px; padding: 18px 24px 14px; }
+  .hl-hc aside.planet-preview .preview-meta { grid-column: 1; grid-row: 1; margin: 0; }
+  .hl-hc aside.planet-preview h3 { grid-column: 1; grid-row: 2; margin: 8px 0 0; }
+  .hl-hc aside.planet-preview .preview-description { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; -webkit-line-clamp: 3 !important; line-clamp: 3 !important; }
+  .hl-hc aside.planet-preview .hl-hc-read { grid-column: 1 / -1; grid-row: 4; margin-top: 14px; padding-top: 10px; }
+  .hl-hc-link svg { height: 170px; }
+}
+/* status colours: Concept prototype in lilac, In discovery in teal (pill, dot, card connector and story view) */
+.hl-hc aside.planet-preview .preview-status { color: #ddd0ff; background: #a78bfa1f; border: 1px solid #a78bfa66; box-shadow: none; }
+.hl-hc aside.planet-preview .preview-status::before { background: #a78bfa; box-shadow: 0 0 8px #a78bfa; animation: none; }
+.hl-hc aside.planet-preview .preview-status.is-discovery { color: #b8f3ea; background: #3fd6c41a; border-color: #3fd6c466; }
+.hl-hc aside.planet-preview .preview-status.is-discovery::before { background: #3fd6c4; box-shadow: 0 0 8px #3fd6c4; }
+.hl-story-tag { color: #ddd0ff; box-shadow: inset 0 0 0 1px #a78bfa80; }
+.hl-story-tag.is-discovery { color: #b8f3ea; box-shadow: inset 0 0 0 1px #3fd6c480; }
+.hl-sv { --c: #a78bfa; } .hl-sv.is-discovery { --c: #3fd6c4; }
+/* story section badges */
+.hl-sv-h-aside { display: inline-flex; gap: 8px; }
+.hl-sv-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: .2px;
+  text-transform: none; color: #e9e3f1; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff26; white-space: nowrap; }
+.hl-sv-pill svg { width: 13px; height: 13px; color: var(--c); }
+.hl-sv-pill.is-status { color: #fff; background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); }
+.hl-sv-pill.is-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+/* badges sit right after the section title, before the line */
+.hl-sv-h-aside { order: 0; margin-left: 4px; }
+
+/* ---- Use case highlights as an editorial list: heading on the left, three rows on the right ---- */
+.hl-ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.hl-ul-head { display: grid; gap: 16px; padding-top: 12px; }
+.hl-ul-head .hl-h2 { margin: 0; }
+.hl-ul-head .hl-sub { margin: 0; max-width: 34ch; white-space: normal !important; }
+.hl-ul-count { margin: 12px 0 0; font-size: 12px; letter-spacing: .5px; color: #8f889d; }
+.hl-ul-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ffffff17; }
+.hl-ul-list li { border-bottom: 1px solid #ffffff17; }
+.hl-ul-row { --c: #a78bfa; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto 24px; gap: 28px; align-items: start; width: 100%; padding: 32px 20px 32px 16px;
+  border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; transition: background .25s; }
+.hl-ul-row.is-discovery { --c: #3fd6c4; }
+.hl-ul-row:hover, .hl-ul-row:focus-visible { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 8%, transparent), transparent 70%); }
+.hl-ul-row:focus-visible { outline: 2px solid #de0090; outline-offset: -2px; }
+.hl-ul-planet { display: grid; place-items: center; padding-top: 4px; }
+.hl-ul-planet .hl-pl { width: 58px; box-shadow: 0 0 26px -6px var(--pg); transition: scale .35s var(--ease); }
+.hl-ul-row:hover .hl-ul-planet .hl-pl { scale: 1.08; }
+.hl-ul-body { display: grid; gap: 8px; }
+.hl-ul-status { display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono, ui-monospace, monospace); letter-spacing: .3px; color: var(--c); }
+.hl-ul-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.hl-ul-body strong { font: 600 clamp(20px, 1.7vw, 26px)/1.2 var(--title); color: #fff; }
+.hl-ul-text { max-width: 52ch; font-size: 15px; line-height: 1.6; color: #b9b2c6; }
+.hl-ul-read { display: grid; justify-items: end; gap: 2px; padding-top: 30px; text-align: end; }
+.hl-ul-read b { font: 600 22px/1 var(--title); color: #fff; }
+.hl-ul-read span { font-size: 12.5px; color: #8f889d; }
+.hl-ul-go { padding-top: 28px; color: #8f889d; transition: color .2s, translate .2s; } .hl-ul-go svg { width: 18px; height: 18px; }
+.hl-ul-row:hover .hl-ul-go { color: #fff; translate: 2px -2px; }
+@media (max-width: 1000px) { .hl-ul { grid-template-columns: 1fr; gap: 28px; } .hl-ul-head .hl-sub { max-width: none; } }
+@media (max-width: 640px) { .hl-ul-row { grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 16px; padding: 24px 8px; } .hl-ul-read { display: none; } .hl-ul-planet .hl-pl { width: 46px; } }
+/* Use case highlights background, as in the reference: a diagonal Milky Way band of dense tiny stars and haze,
+   plus scattered bright stars with soft halos across the whole section */
+#highlights { background: radial-gradient(70% 60% at 40% 45%, #141a1f, #08090c 75%); }
+#highlights::before { rotate: 0deg; scale: 1; opacity: 1; inset: -10%;
+  background:
+    linear-gradient(#a9b2c41c, #a9b2c41c),
+    radial-gradient(.7px .7px at 6px 9px, #ffffffd9, transparent), radial-gradient(.6px .6px at 22px 27px, #ffffffa6, transparent),
+    radial-gradient(.8px .8px at 33px 6px, #ffffffbf, transparent), radial-gradient(.5px .5px at 15px 33px, #ffffff8c, transparent),
+    radial-gradient(.7px .7px at 11px 48px, #e6ecffb3, transparent), radial-gradient(.9px .9px at 52px 21px, #ffffffcc, transparent),
+    radial-gradient(.6px .6px at 64px 52px, #ffffff99, transparent), radial-gradient(.5px .5px at 40px 40px, #ffffff80, transparent);
+  background-size: 100% 100%, 41px 37px, 41px 37px, 41px 37px, 41px 37px, 73px 61px, 73px 61px, 73px 61px, 73px 61px;
+  -webkit-mask-image: linear-gradient(22deg, transparent 30%, #0008 40%, #000 47%, #000 53%, #0008 60%, transparent 70%);
+          mask-image: linear-gradient(22deg, transparent 30%, #0008 40%, #000 47%, #000 53%, #0008 60%, transparent 70%); }
+#highlights::after { opacity: .9; -webkit-mask-image: none; mask-image: none; animation: hl-twinkle 7s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.4px 1.4px at 40px 60px, #fff, transparent), radial-gradient(7px 7px at 40px 60px, #ffffff1f, transparent),
+    radial-gradient(1px 1px at 190px 30px, #ffffffd9, transparent), radial-gradient(1.2px 1.2px at 330px 140px, #fff, transparent),
+    radial-gradient(9px 9px at 330px 140px, #cfe3ff1a, transparent), radial-gradient(1px 1px at 120px 210px, #ffffffbf, transparent),
+    radial-gradient(1.6px 1.6px at 260px 260px, #fff, transparent), radial-gradient(10px 10px at 260px 260px, #ffffff1a, transparent),
+    radial-gradient(.9px .9px at 400px 60px, #ffffffb3, transparent), radial-gradient(1px 1px at 70px 330px, #ffffffa6, transparent),
+    radial-gradient(14px 14px at 450px 300px, #b8f3ea14, transparent), radial-gradient(1.2px 1.2px at 450px 300px, #e9fffb, transparent);
+  background-size: 480px 360px; }
+/* story view planet, as in the reference: no orbit ring; a big planet tinted in the story's colour, lit from the right with a
+   soft terminator, and a thin translucent atmosphere arc around its lit edge */
+.hl-sv-ring { width: min(24vw, 330px); border: 0; box-shadow: none; }
+.hl-sv-ring i { display: none; }
+.hl-sv-ring .hl-pl { width: 100%; animation: hl-pl-turn 40s linear infinite;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 0 80px -20px color-mix(in srgb, var(--c) 60%, transparent); }
+.hl-sv-ring .hl-pl::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--c); mix-blend-mode: color; opacity: .8; pointer-events: none; }
+.hl-sv-ring .hl-pl::after { background:
+    linear-gradient(90deg, #000000e6 0%, #000000b3 22%, #0006 34%, transparent 44%),
+    radial-gradient(70% 80% at 78% 40%, #ffffff33, transparent 60%); }
+.hl-sv-ring::before { content: ''; position: absolute; inset: -4% -6% -4% -2%; border-radius: 50%; pointer-events: none;
+  border: 8px solid color-mix(in srgb, var(--c) 45%, #ffffff1a); opacity: .7; rotate: -8deg;
+  -webkit-mask-image: linear-gradient(90deg, transparent 52%, #000 64%); mask-image: linear-gradient(90deg, transparent 52%, #000 64%); }
+/* story planets use the radar's textures (soft clouds, wavy bands, fine veins), tinted by status the same way the radar tints
+   by maturity, so the planet on the card and in the story view is the same: lilac for Concept prototype, teal for In discovery */
+.hl-pl.is-clouds { background-image: url('assets/planets/surfaces/amethyst.jpg'); }
+.hl-pl.is-bands { background-image: url('assets/planets/natural/zebra.jpg'); }
+.hl-pl.is-veins { background-image: url('assets/planets/natural/contour-white.jpg'); }
+.hl-pl.is-clouds, .hl-pl.is-bands, .hl-pl.is-veins { --pg: color-mix(in srgb, var(--c, #a78bfa) 60%, transparent); filter: sepia(1) saturate(2.4) hue-rotate(222deg) brightness(1.08); }
+.is-discovery .hl-pl, .hl-sv.is-discovery .hl-pl { filter: sepia(1) saturate(2.2) hue-rotate(128deg) brightness(1.05); }
+.hl-sv-ring .hl-pl::before { display: none; }
+/* the three stories linked by one line: it runs through the planets, each planet sits on it as a node with a thin ring */
+.hl-ul-list li { position: relative; }
+.hl-ul-list li::before { content: ''; position: absolute; left: 52px; top: 0; bottom: 0; width: 1.5px; margin-left: -.75px; pointer-events: none; z-index: 0;
+  background: linear-gradient(#a78bfa, #a78bfa); opacity: .55; box-shadow: 0 0 6px #a78bfa; }
+.hl-ul-list li:first-child::before { top: 69px; }
+.hl-ul-list li:last-child::before { bottom: auto; height: 69px; background: linear-gradient(#a78bfa, #3fd6c4); box-shadow: 0 0 6px #3fd6c4; }
+.hl-ul-list li:nth-child(2)::before { background: linear-gradient(#a78bfa, #a78bfa 60%, #a78bfa); }
+.hl-ul-row { position: relative; z-index: 1; }
+.hl-ul-planet { position: relative; }
+.hl-ul-planet::before { content: ''; position: absolute; left: 50%; top: calc(50% + 2px); width: 74px; height: 74px; translate: -50% -50%; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: #0a0b10; box-shadow: 0 0 18px -4px var(--c); }
+.hl-ul-planet .hl-pl { position: relative; }
+@media (max-width: 640px) { .hl-ul-list li::before { left: 34px; } .hl-ul-list li:first-child::before { top: 54px; } .hl-ul-list li:last-child::before { height: 54px; } .hl-ul-planet::before { width: 58px; height: 58px; } }
+
+/* curved node lines from the title to each story (replaces the vertical line) */
+.hl-ul-list li::before { display: none; }
+.hl-ul { position: relative; }
+.hl-ul-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.hl-ul-head, .hl-ul-list { position: relative; z-index: 1; }
+.hl-ul-line { fill: none; stroke: var(--c); stroke-width: 1.4; stroke-opacity: .6; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--c));
+  stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+.hl-ul-links.is-live .hl-ul-line { animation: hl-ul-draw 1.1s cubic-bezier(.65,0,.35,1) calc(var(--k) * .18s) forwards; }
+.hl-ul-pulse { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 60 1000; stroke-dashoffset: 60; opacity: 0; filter: drop-shadow(0 0 6px var(--c)); }
+.hl-ul-links.is-live .hl-ul-pulse { animation: hl-ul-pulse 1.8s cubic-bezier(.45,0,.55,1) calc(1.1s + var(--k) * .18s) both; }
+.hl-ul-node { fill: var(--c); opacity: 0; filter: drop-shadow(0 0 6px var(--c)); }
+.hl-ul-links.is-live .hl-ul-node { animation: hl-ul-fade .4s ease-out calc(1s + var(--k) * .18s) forwards; }
+.hl-ul-origin { fill: #fff; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #a78bfa); }
+.hl-ul-ripple { fill: none; stroke: #c9b8ff; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: hl-ul-ripple 2.4s ease-out infinite; }
+@keyframes hl-ul-draw { to { stroke-dashoffset: 0; } }
+@keyframes hl-ul-pulse { 0% { opacity: 0; stroke-dashoffset: 60; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -940; } }
+@keyframes hl-ul-fade { to { opacity: 1; } }
+@keyframes hl-ul-ripple { 0% { scale: 1; opacity: .8; } 100% { scale: 3.6; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hl-ul-line { stroke-dashoffset: 0; animation: none !important; } .hl-ul-node { opacity: 1; animation: none !important; } .hl-ul-pulse, .hl-ul-ripple { display: none; } }
+/* no line above the first story */
+.hl-ul-list { border-top: 0; }
+/* heading block sits level with the middle of the three stories */
+@media (min-width: 1001px) { .hl-ul { align-items: center; } .hl-ul-head { padding-top: 0; } }
+/* more room between the branch point and the three planets, so the curves have space to sweep */
+@media (min-width: 1001px) { .hl-ul { grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: clamp(96px, 11vw, 200px); } }
+
+/* shared stem: soft white-to-lilac, drawn first; branches follow it */
+.hl-ul-line.is-stem { stroke: url(#hl-ul-stem); stroke-opacity: 1; filter: drop-shadow(0 0 4px #c9b8ff); }
+.hl-ul-links.is-live .hl-ul-line.is-stem { animation-duration: .5s; }
+.hl-ul-links.is-live .hl-ul-line:not(.is-stem) { animation-delay: calc(.45s + (var(--k) - 1) * .15s); }
+.hl-ul-line { stroke-opacity: .7; stroke-width: 1.5; }
+/* no divider lines between the stories */
+.hl-ul-list li { border-bottom: 0; }
+.hl-ul-body strong { font-size: clamp(18px, 1.35vw, 21px); }
+/* consistent rows: every title 24px on one line; descriptions the same width */
+.hl-ul-body strong { font-size: 24px; line-height: 1.2; white-space: nowrap; }
+@media (min-width: 1001px) { .hl-ul { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(80px, 8vw, 150px); } }
+.hl-ul-row { grid-template-columns: 72px minmax(0, 1fr) auto 24px; }
+.hl-ul-text { max-width: 46ch; }
+@media (max-width: 640px) { .hl-ul-body strong { font-size: 20px; white-space: normal; } }
+/* no glow around the story planets in the list */
+.hl-ul-planet .hl-pl { box-shadow: none !important; }
+.hl-ul-planet::before { box-shadow: none; }
+/* scroll cue: clearer, a chevron instead of an arrow, no circle */
+.hl-next { font-size: 15px; color: #e3dcec; gap: 4px; }
+.hl-next b { color: #fff; }
+.hl-next-arrow { width: auto; height: auto; box-shadow: none; background: none !important; color: #ff9fdc; }
+.hl-next-arrow svg { width: 30px; height: 30px; stroke-width: 2.2; filter: drop-shadow(0 0 8px #de009099); }
+.hl-next:hover .hl-next-arrow { box-shadow: none; color: #fff; }
+/* modern scroll cue: a mouse outline with a scrolling dot, the label, and three chevrons that light up in sequence */
+.hl-scroll { display: grid; justify-items: center; gap: 12px; margin-top: clamp(28px, 5vh, 56px); padding: 8px 16px; text-decoration: none; }
+.hl-mouse { position: relative; width: 28px; height: 44px; border-radius: 16px; border: 2px solid #ffffffb3; box-shadow: 0 0 16px -4px #de0090; transition: border-color .2s; }
+.hl-mouse i { position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: #ff9fdc; animation: hl-wheel 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+.hl-scroll-text { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.hl-scroll-text small { font: 500 11px var(--mono, ui-monospace, monospace); letter-spacing: 2.4px; text-transform: uppercase; color: #ff9fdc; }
+.hl-scroll-text > span { font-size: 17px; color: #e3dcec; } .hl-scroll-text b { color: #fff; font-weight: 600; }
+.hl-chevs { display: grid; justify-items: center; margin-top: -2px; }
+.hl-chevs i { width: 14px; height: 14px; margin-top: -6px; border-right: 2.5px solid #ff9fdc; border-bottom: 2.5px solid #ff9fdc; rotate: 45deg; opacity: .15; animation: hl-chev 1.6s ease-in-out infinite; }
+.hl-chevs i:nth-child(2) { animation-delay: .2s; } .hl-chevs i:nth-child(3) { animation-delay: .4s; }
+.hl-scroll:hover .hl-mouse { border-color: #fff; } .hl-scroll:hover .hl-chevs i { border-color: #fff; }
+@keyframes hl-wheel { 0% { opacity: 0; translate: 0 -4px; } 30% { opacity: 1; } 70% { opacity: 1; translate: 0 12px; } 100% { opacity: 0; translate: 0 14px; } }
+@keyframes hl-chev { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hl-mouse i, .hl-chevs i { animation: none; opacity: 1; } }
+/* story view title: 24px bold */
+.hl-sv-scroll h2 { font-size: 24px; font-weight: 700; line-height: 1.25; }
+/* story view body text: 14px */
+.hl-sv-lead, .hl-sv-steps p, .hl-sv-ch p:last-child, .hl-sv-out p:last-child, .hl-sv-value li, .hl-sv-sub { font-size: 14px; line-height: 1.6; }
+.hl-sv-ch, .hl-sv-out { box-shadow: none; border: 0; }
+/* Concept prototype: warm amber instead of lilac (less purple next to the purple workshop photos); In discovery stays teal */
+.hl-ul-row, .hl-hc, .hl-sv { --c: #f5b54a; --page-primary-button: #f5b54a; }
+.hl-ul-row.is-discovery, .hl-hc.is-discovery, .hl-sv.is-discovery { --c: #3fd6c4; --page-primary-button: #3fd6c4; }
+.hl-hc aside.planet-preview .preview-status { color: #ffe2b0; background: #f5b54a1f; border-color: #f5b54a66; }
+.hl-hc aside.planet-preview .preview-status::before { background: #f5b54a; box-shadow: 0 0 8px #f5b54a; }
+.hl-story-tag { color: #ffe2b0; box-shadow: inset 0 0 0 1px #f5b54a80; }
+.hl-sv-side-tag { color: #ffe2b0; }
+.hl-sv.is-discovery .hl-sv-side-tag { color: #d8fff8; }
+.hl-ul-origin { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #f5b54a); }
+.hl-ul-ripple { stroke: #ffd89a; }
+.hl-ul-line.is-stem { filter: drop-shadow(0 0 4px #ffd89a); }
+/* planets for Concept prototype: the radar's warm gold tint */
+.hl-pl.is-clouds, .hl-pl.is-bands, .hl-pl.is-veins { filter: sepia(.85) saturate(1.9) brightness(1.04); }
+.is-discovery .hl-pl, .hl-sv.is-discovery .hl-pl { filter: sepia(1) saturate(2.2) hue-rotate(128deg) brightness(1.05); }
+/* stories not written yet: just "Coming soon" */
+.hl-sv-soon { display: grid; justify-items: start; gap: 12px; margin-top: 40px; padding: 32px 30px; border-radius: 20px; background: #ffffff06; box-shadow: inset 0 0 0 1px #ffffff14; max-width: 560px; }
+.hl-sv-soon h3 { margin: 4px 0 0; font: 600 24px/1.2 var(--title); color: #fff; }
+.hl-sv-soon p { margin: 0; font-size: 14px; color: #b9b2c6; }

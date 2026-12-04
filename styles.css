@@ -3707,3 +3707,24 @@ aside.planet-preview:has(.pc-hint) { cursor: pointer; }
 .lang-switch .lang-option { position: relative; transition: color .2s, background-color .2s; }
 .lang-switch .lang-option[aria-pressed="false"]:hover { color: #fff; background: #ffffff12; }
 .lang-switch .lang-option[data-tooltip]::after { font-family: 'Inter', 'Almarai', system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+/* ?embed: the live radar inside the launch page's Tech Radar section. Only the planets show; no header, toolbars or captions. */
+.atlas-embed .skip-link, .atlas-embed .command-bar, .atlas-embed .family-bar, .atlas-embed .scene-toolbar,
+.atlas-embed .solar-caption, .atlas-embed .hl-return { display: none !important; }
+.atlas-embed body { overflow: hidden; }
+/* ===== Use case screen planet (4 Dec 2026): no orbit ring or dots. The planet grows to where the ring was (so the connector
+   still starts on its edge), takes the maturity colour, is lit from the right with a soft terminator, and has a thin
+   atmosphere arc around its lit edge. Same treatment as the Use case highlight stories on the launch page. ===== */
+:root:root .card-planet-orb::after { display: none !important; }
+:root:root .card-planet-orb .spin-globe, :root:root .card-planet-orb.is-emerging .spin-globe { width: 74% !important; }
+:root:root .card-planet-orb[data-maturity="established"] .spin-globe { filter: sepia(.85) saturate(1.9) brightness(1.04) drop-shadow(0 0 40px #ffb54a40) !important; }
+:root:root .card-planet-orb[data-maturity="scaling"] .spin-globe { filter: sepia(1) saturate(2.6) hue-rotate(272deg) brightness(1.02) drop-shadow(0 0 40px #e24bc04d) !important; }
+:root:root .card-planet-orb[data-maturity="emerging"] .spin-globe { filter: sepia(1) saturate(2.2) hue-rotate(128deg) brightness(1.05) drop-shadow(0 0 40px #3fd6c440) !important; }
+:root:root .card-planet-orb .orb-shade, :root:root .card-planet-orb.is-emerging .orb-shade { width: 74% !important; z-index: 1;
+  background: linear-gradient(90deg, #000000e6 0%, #000000b3 22%, #0006 34%, transparent 44%), radial-gradient(70% 80% at 78% 40%, #ffffff33, transparent 60%) !important; }
+:root:root .card-planet-orb::before { inset: 10% 9% 11% 15% !important; border: 7px solid color-mix(in srgb, var(--glow, var(--page-primary-button)) 45%, #ffffff1a) !important;
+  box-shadow: none !important; opacity: .7 !important; rotate: -8deg;
+  -webkit-mask: linear-gradient(90deg, transparent 52%, #000 64%) !important; mask: linear-gradient(90deg, transparent 52%, #000 64%) !important; }
+/* use case screen planet turns around its own axis, like the planets in the galaxy */
+:root:root .card-planet-orb .spin-globe { background-image: var(--strip) !important; background-size: 200% 100% !important; background-repeat: repeat-x !important;
+  animation: planet-spin var(--spin, 40s) linear infinite !important; }
+@media (prefers-reduced-motion: reduce) { :root:root .card-planet-orb .spin-globe { animation: none !important; } }

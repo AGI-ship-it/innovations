@@ -51,7 +51,7 @@
     { n: '03', name: 'Prototyping', objective: 'Build & test', description: 'Design the future service and prove it works with real users.',
       capabilities: ['Concept & service design', 'Rapid prototyping', 'Implementation assessment'], outcome: 'A tested, high value prototype' },
     { n: '04', name: 'Handover', objective: 'Prepare for implementation', description: 'Define what delivery teams need to implement it.',
-      capabilities: ['Business requirements definition', 'Delivery readiness review'], outcome: 'Requirements, ready for implementation' },
+      capabilities: ['Business requirements definition', 'Delivery readiness review'], outcome: 'Concept prototype, handover pack and filled demand template' },
   ];
   const CAPABILITIES = [
     ['Foresight & trend scanning', 'Discovery', 'You sense change in your market but can’t yet name the opportunity.', ['Trend brief', 'Opportunity map'], 'We scan 17 technology domains and map them to your business priorities.'],
@@ -59,10 +59,10 @@
     ['Problem & opportunity framing', 'Discovery', 'A pain point is clear but the problem behind it isn’t, or the pain points and their root causes still need to be found.', ['Problem statement', 'Opportunity canvas'], 'Short working sessions that turn symptoms into a problem worth solving.'],
     ['Idea design', 'Validation', 'You have a problem and want strong options to solve it.', ['Idea cards', 'Concept sketches'], 'Structured ideation with your team through co-creation workshops, to define the future state or solution.'],
     ['Idea validation & feasibility', 'Validation', 'An idea looks promising and you need to know if it will pay off.', ['Feasibility assessment', 'Business case outline'], 'We test value, viability and technical fit before any build.'],
-    ['Concept & service design', 'Prototyping', 'The idea is validated and needs a clear shape.', ['Service blueprint', 'User journeys'], 'We design the end-to-end experience with real users in the loop.'],
+    ['Concept & service design', 'Prototyping', 'The idea is validated and needs a clear shape.', ['Service blueprint', 'User journeys'], 'We design the target end-to-end experience with business users in the room.'],
     ['Rapid prototyping', 'Prototyping', 'You want to see it working before committing budget.', ['Working prototype', 'Test findings'], 'Short build cycles, tested with users each week.'],
     ['Implementation assessment', 'Prototyping', 'The prototype works and you need to know what scaling involves.', ['Implementation options', 'Risk register'], 'We review integration, data and operating-model needs with IT.'],
-    ['Business requirements', 'Handover', 'The decision to scale is made and delivery needs a clear brief.', ['Business requirements document'], 'We translate prototype learnings into requirements the business signs off.'],
+    ['Business requirements', 'Handover', 'The decision to scale is made and delivery needs a clear brief.', ['Concept prototype', 'Handover pack', 'Filled demand template'], 'We translate prototype learnings into requirements the business signs off.'],
   ];
   // Type of value: AGI's five value drivers (from the operating model rubric, 1 Dec 2026)
   const BENEFITS = [
@@ -159,12 +159,12 @@
     const st = radarStats();
     return `
       <div class="hl-rd2-panel">
-        <figure class="hl-rd2-scope" aria-label="${st.cases} use cases plotted by maturity: ${st.by('Established')} established, ${st.by('Scaling')} scaling, ${st.by('Emerging')} emerging">${radarSvg()}</figure>
+        <figure class="hl-rd2-scope hl-rd2-view"><button type="button" class="hl-rd2-shot" data-act="hub-dissolve" aria-label="Open the Emerging Tech Radar"><iframe class="hl-rd2-live" src="./?hub&embed" title="The Emerging Tech Radar, live" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span class="sr-only">The Emerging Tech Radar: business areas as planets around the Hub. Facilities is live with ${st.cases} use cases.</span><span class="hl-rd2-shot-go">Open the radar ${ic('arrow-up-right')}</span></button></figure>
         <div class="hl-rd2-copy">
           <p class="hl-mono hl-kicker">Edition 01 · Facilities</p>
           <h3 class="hl-rd2-title">Every use case we track, on one map.</h3>
-          <p class="hl-body">Each dot is a use case. The closer to the centre, the more ready it is to use today.</p>
-          <ul class="hl-rd2-legend">${MATURITY.map(([m, , t]) => `<li class="is-${m.toLowerCase()}"><span class="hl-rd2-swatch" aria-hidden="true"></span><strong>${st.by(m)}</strong><span><b>${m}</b> ${t}</span></li>`).join('')}</ul>
+          <p class="hl-body">Each planet is a business area. Open Facilities to see its use cases, grouped by how ready each one is today.</p>
+          <ul class="hl-rd2-legend">${MATURITY.map(([m, n, t]) => `<li class="is-${m.toLowerCase()}"><span class="hl-rd2-stage" aria-hidden="true">${[1, 2, 3].map(k => `<i${k <= n ? ' class="is-on"' : ''}></i>`).join('')}</span><strong>${st.by(m)}</strong><span><b>${m}</b> ${t}</span></li>`).join('')}</ul>
           <p class="hl-dim hl-rd2-note">${st.domains} tech domains · 1 of 4 business areas live</p>
         </div>
       </div>`;
@@ -188,6 +188,96 @@
         </a></li>`).join('')}
       </ul>
     </div>`;
+  /* Use case highlights: what the Hub does today (the Foresight Report covers what is next). Each card opens a ~2-minute
+     story. PROTOTYPE: draft copy from the workshop decks; Humza is sending the prospect-to-lead article. */
+  const STORIES = [
+    { id: 'prospect-to-lead', status: 'Concept prototype', planet: 'clouds', title: 'Prospect to Lead Automation', sub: 'Commercial & Bidding · Dynamics 365 + AI',
+      source: 'Built from the AGFS and Tech Incubation Hub co-creation workshop, November 2026.',
+      teaser: 'Tenders found and turned into Dynamics leads the same day, instead of a manual daily search.',
+      points: ['Co-designed with business development, commercial and operations', 'AI turns every tender into a Dynamics lead the same day'],
+      what: 'Every new AGFS contract starts as a tender. Today one bid analyst finds them by hand: 11 key portals are checked from a diary each day at 3 pm, and about 40% of prospects arrive as emailed links. Finds go into an Excel tracker, documents sit on a local drive, details are retyped for the service-line head, and approval waits on email before the lead is typed into Dynamics 365. Some tenders are seen late, and some are missed.',
+      workshop: 'We didn’t design this for the business. We designed it with them. In a 2.5-hour co-creation workshop, the people who live this process every day — business development, commercial and operations — walked the printed workflow, added what we had missed on sticky notes, voted on the pain points, built the future flow lane by lane and put their own numbers into the value equations.',
+      photos: [['p2l-vote', 'Voting on pain points'], ['p2l-tobe', 'Designing the to-be flow'],
+        ['p2l-notes', 'Ideas on sticky notes'], ['p2l-value', 'Estimating the value']],
+      steps: ['Validated today’s process. The room ranked seven pain points; the top three were manual portal browsing, HoD approval waiting on email, and prequalification that depends on one person’s judgement.',
+        'Co-designed the to-be flow. Emailed links become Dynamics 365 leads automatically; AI summarises each tender, then prequalifies and prioritises it on agreed criteria. The VP Commercial approves, Ops heads answer within 24 hours, and a tracker chases replies.',
+        'Agreed the value and built the concept prototype. Next is the system prototype: an Outlook component in the Dynamics lead module.'],
+      challenge: 'Tenders are scanned manually once a day, so AGFS sees some opportunities late and may miss others.',
+      outcome: 'Every tender becomes a Dynamics lead with one summary, the same criteria every time, and a clean hand-off to the bidding team.',
+      value: [['P01', 'AED 13.5M a year in new contracts from tenders found in time (30 missed tenders × 15% win rate × AED 3M)'],
+        ['P01', 'AED 7.2M more qualified pipeline in Dynamics 365'], ['P02', '625 hours of tender screening freed a year'],
+        ['P02', '1.5 days gained per bid: the lead is created in 1 day instead of 2.5']] },
+    { id: 'variable-work-order', soon: true, status: 'Concept prototype', planet: 'bands', title: 'Variable work order', sub: 'Operations · Dynamics 365',
+      teaser: 'Quoting and approving variations and additional works in one flow, on Dynamics.',
+      points: ['Variations quoted and approved in one flow', 'Built to live on Dynamics, where the work order already sits'],
+      what: 'Story to come.', steps: [], challenge: 'To come.', outcome: 'To come.', value: [] },
+    { id: 'manpower', soon: true, status: 'In discovery', planet: 'veins', title: 'Manpower optimisation', sub: 'Operations & Deployment · AI recommendation engine',
+      teaser: 'A recommendation engine for the right crew size and skill mix on each contract.',
+      points: ['Finds under- and over-supplied contracts across about 600 contracts', 'Recommends the leanest crew that still meets the SLA'],
+      what: 'Manpower is about 80% of the cost base, yet staffing on about 600 contracts is reviewed by hand, and only the biggest or most visible ones get attention.',
+      steps: ['With operations, we mapped three scenarios: under-supplied contracts, over-supplied maintenance contracts and an idle reliever pool.',
+        'We listed the data an engine would learn from: skills, cost per worker, utilisation and SLA outcomes.',
+        'Next: shape the recommendation engine and the margin forecast for each action.'],
+      challenge: 'Billing gaps and excess labour cost are hard to find across the whole portfolio.',
+      outcome: 'Staffing recommendations and a margin uplift forecast for each contract.',
+      value: [['P01', 'Recover billing on under-supplied contracts'], ['P02', 'Leaner crews where the SLA is already met']] },
+  ];
+  /* Use case highlights, in the radar's style: each story is a planet with a glowing node and a connector into its card,
+     like a planet's hover card in the radar. A story opens full screen, like a use case in the radar. */
+  const storyTag = st => `<span class="hl-story-tag${st.status === 'In discovery' ? ' is-discovery' : ''}">${st.status}</span>`;
+  const highlights = () => `
+    <section id="highlights" class="hl-section hl-stories" aria-labelledby="hl-stories-title">
+      <div class="hl-wrap hl-ul">
+        <div class="hl-ul-head">
+          <h2 id="hl-stories-title" class="hl-h2">Use case highlights</h2>
+          <p class="hl-sub">Short stories from our work: what each use case is, what we did and the value we expect.</p>
+          <p class="hl-mono hl-ul-count">${STORIES.length} use cases · ${STORIES.filter(st => st.status === 'Concept prototype').length} prototyped</p>
+        </div>
+        <ul class="hl-ul-list">${STORIES.map(st => `
+          <li><button type="button" class="hl-ul-row${st.status === 'In discovery' ? ' is-discovery' : ''}" data-act="story" data-story="${st.id}" aria-label="${st.title}: read the story, 2 minutes">
+            <span class="hl-ul-planet" aria-hidden="true"><span class="hl-pl is-${st.planet}"></span></span>
+            <span class="hl-ul-body">
+              <span class="hl-ul-status">${st.status}</span>
+              <strong>${st.title}</strong>
+              <span class="hl-ul-text">${st.teaser}</span>
+            </span>
+            <span class="hl-ul-read"><b>2 min</b><span>read</span></span>
+            <span class="hl-ul-go" aria-hidden="true">${ic('arrow-up-right')}</span>
+          </button></li>`).join('')}
+        </ul>
+      </div>
+    </section>`;
+  const storyPage = (st, i) => `
+    <button type="button" class="hl-sv-close" data-story-close aria-label="Close">${ic('x')}</button>
+    <aside class="hl-sv-side" aria-hidden="true">
+      <span class="hl-sv-ring"><span class="hl-pl is-${st.planet}"></span><i></i><i></i><i></i><span class="hl-sv-node"></span></span>
+      <span class="hl-sv-side-title">${st.title}</span>
+      <span class="hl-sv-side-tag">${st.status}</span>
+    </aside>
+    <span class="hl-sv-link" aria-hidden="true"><span class="hl-fork"></span></span>
+    <div class="hl-sv-main">
+      <div class="hl-sv-scroll">
+        <h2 id="hl-story-title">${st.title}</h2>
+        <p class="hl-sv-sub">${st.sub}</p>
+        ${st.soon ? `<div class="hl-sv-soon"><span class="hl-sv-pill is-status">${st.status}</span><h3>Coming soon</h3><p>This story is being written. Check back soon.</p></div>` : `
+        ${st.source ? `<p class="hl-story-draft hl-sv-source">${ic('users-round')} ${st.source}</p>` : `<p class="hl-story-draft"><span class="hl-wn-draft">Draft</span> ${st.id === 'variable-work-order' ? 'Placeholder until the story is written.' : 'Draft from the discovery deck.'}</p>`}
+        <section><h3 class="hl-sv-h"><span>The use case</span><span class="hl-sv-h-aside"><span class="hl-sv-pill is-status">${st.status}</span><span class="hl-sv-pill">${ic('clock')} 2 min read</span></span></h3><p class="hl-sv-lead">${st.what}</p></section>
+        ${st.workshop ? `<section><h3 class="hl-sv-h"><span>Co-created with the business</span><span class="hl-sv-h-aside"><span class="hl-sv-pill">${ic('users-round')} Workshop · 2.5 hours</span></span></h3><p class="hl-sv-lead">${st.workshop}</p>
+          <div class="hl-sv-photos">${st.photos.map(([src, cap]) => `<figure><img src="assets/landing/stories/${src}.jpg" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}</div></section>` : ''}
+        <section><h3 class="hl-sv-h"><span>What we did</span></h3>
+          ${st.steps.length ? `<ol class="hl-sv-steps">${st.steps.map((t, k) => `<li><span class="hl-sv-step">Step <b>${k + 1}</b></span><p>${t}</p></li>`).join('')}</ol>` : '<p class="hl-sv-lead">To come.</p>'}
+          <div class="hl-sv-co">
+            <div class="hl-sv-ch"><p class="hl-sv-co-h"><span class="hl-sv-badge">${ic('triangle-alert')}</span>Challenge</p><p>${st.challenge}</p></div>
+            <span class="hl-sv-co-arrow" aria-hidden="true">${ic('arrow-right')}</span>
+            <div class="hl-sv-out"><p class="hl-sv-co-h"><span class="hl-sv-badge">${ic('circle-check')}</span>Outcome</p><p>${st.outcome}</p></div>
+          </div>
+        </section>
+        <section><h3 class="hl-sv-h"><span>Expected value</span><span class="hl-sv-h-aside"><span class="hl-sv-pill">Estimate</span></span></h3>
+          ${st.value.length ? `<ul class="hl-sv-value">${st.value.map(([c, v]) => `<li><span class="hl-mono">${c}</span>${v}</li>`).join('')}</ul>` : '<p class="hl-sv-value hl-sv-lead">To come.</p>'}</section>`}
+      </div>
+      <div class="hl-sv-pager"><button type="button" data-story-step="-1" aria-label="Previous story">${ic('chevron-left')}</button><span>${i + 1} / ${STORIES.length}</span><button type="button" data-story-step="1" aria-label="Next story">${ic('chevron-right')}</button></div>
+    </div>`;
+
   const radarPage = () => `
     <section id="tech-radar" class="hl-section hl-tab-first" aria-labelledby="hl-radar-title">
       <div class="hl-wrap">
@@ -197,9 +287,10 @@
           <p class="hl-radar-go"><button type="button" class="hl-link" data-act="hub-dissolve">Open the Tech Radar ${ic('arrow-up-right')}</button></p>
         </div>
         <div class="hl-block hl-rd2">${radarVisual()}</div>
+        <a href="#highlights" class="hl-next hl-scroll" data-to="highlights"><span class="hl-mouse" aria-hidden="true"><i></i></span><span class="hl-scroll-text"><small>Scroll down</small><span>See it in action: <b>Use case highlights</b></span></span><span class="hl-chevs" aria-hidden="true"><i></i><i></i><i></i></span></a>
       </div>
-      ${'' /* Use case highlights hidden for now (1 Dec 2026); render useCaseHighlights() here to show them again */}
-    </section>`;
+    </section>
+    ${highlights()}`;
 
   /* ---------- Foresight Reports: one card per report, each opens a flipbook. Start with one; add more over time. ---------- */
   const REPORTS = [
@@ -438,7 +529,6 @@
   };
   const capExplorer = () => `
     <div class="hl-block">
-      <div class="hl-block-head"><h3>Capabilities in detail</h3><span class="hl-mono hl-dim">${CAPABILITIES.length} capabilities</span></div>
       <div class="hl-acc">
         ${STAGES.map(st => `<section class="hl-acc-group" aria-label="${st.name}">
           <p class="hl-acc-stage"><span class="hl-mono hl-dim">${st.n}</span> ${st.name}</p>
@@ -539,58 +629,51 @@
     ['swords', 'Challenger', 'Tries to kill the idea'],
     ['rocket', 'Venture', 'Finds ways to scale it'],
   ];
-  const FACTORS = [
-    ['Desirability', 'Customer'], ['Feasibility', 'Technology'], ['Financial value', 'IT Business Partner'],
-    ['Strategic fit', 'CEO and Venture'], ['Speed to value', 'Risk and Challenger'],
-  ];
+  // Two scores, as in the op model rubric: each parameter is scored 1 to 4.
+  const VALUE_DRIVERS = ['Revenue & new value streams', 'Cost & operational efficiency', 'Resilience & strategic agility', 'Workforce capability & culture', 'Digital, data & AI'];
+  const FEASIBILITY = ['Strategic alignment', 'Adoption viability', 'Technical complexity', 'Technology maturity', 'Data readiness'];
+  const TRIAGE = ['Opportunities evaluated', 'Opportunity register', 'Intake', 'Prototype', 'Scaling'];
   const OUTCOMES = [
-    ['build', 'circle-check', 'Build', 'Score 42 or more', 'Moves to a Circle Session with a sponsor.'],
-    ['pilot', 'flask-conical', 'Pilot', 'Score 20 to 41', 'A time-boxed test to gather evidence before we commit capacity.'],
-    ['stop', 'octagon-x', 'Stop', 'Score under 20', 'Closed, and what we learned is published so no one repeats it.'],
+    ['discovery', 'users-round', 'Discovery session', 'Moves to a discovery session with a sponsor.'],
+    ['bau', 'wrench', 'BAU delivery', 'Built through business-as-usual development or delivery.'],
+    ['prototype', 'flask-conical', 'Prototype', 'The Hub builds a concept prototype.'],
+    ['pilot', 'rocket', 'Pilot', 'A time-boxed pilot to gather evidence on site.'],
+    ['stop', 'circle-slash', 'Not prioritised', 'Does not qualify for intake this time; we tell you why.'],
   ];
+  const evalBody = () => `
+    <ol class="hl-triage">${TRIAGE.map(t => `<li>${t}</li>`).join('')}</ol>
+    <p class="hl-body hl-dim hl-triage-note"><b>Intake gate:</b> top-down idea generation and exploration build a long list of ideas, and each is scored before it moves on.</p>
+    <div class="hl-scores">
+      <div class="hl-evd-score"><p class="hl-mono hl-dim">Business value score</p><p class="hl-body">Five value drivers, each scored 1 to 4.</p>
+        <ul class="hl-score-list">${VALUE_DRIVERS.map((v, i) => `<li><span class="hl-mono">P0${i + 1}</span>${v}</li>`).join('')}</ul></div>
+      <div class="hl-evd-score"><p class="hl-mono hl-dim">Feasibility score</p><p class="hl-body">Five parameters, each scored 1 to 4.</p>
+        <ul class="hl-score-list">${FEASIBILITY.map((v, i) => `<li><span class="hl-mono">F0${i + 1}</span>${v}</li>`).join('')}</ul></div>
+    </div>
+    <p class="hl-body hl-dim">Ideas high on both scores move fastest. The two scores together suggest one of five outcomes.</p>
+    <ul class="hl-eval-outcomes">${OUTCOMES.map(([cls, icon, name, text]) => `
+      <li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong></span><p>${text}</p></li>`).join('')}
+    </ul>
+    <details class="hl-eval-more"><summary>Seven perspectives we use to review each idea</summary>
+      <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
+        <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
+      </ul></details>
+    <p class="hl-eval-note"><span class="hl-wn-draft">To confirm</span> The scores suggest an outcome; the Hub team makes the decision after triage and tells you in Teams.</p>`;
   const evaluate = () => `
-    <div class="hl-wrap hl-eval" aria-labelledby="hl-eval-title">
+    <div class="hl-wrap hl-eval hl-evd-inline" aria-labelledby="hl-eval-title">
       <div class="hl-eval-head">
         <p class="hl-mono hl-kicker">How we evaluate ideas</p>
-        <h3 id="hl-eval-title" class="hl-h3">Seven perspectives. Five factors. One decision.</h3>
-        <p class="hl-body hl-dim">Every idea is reviewed from seven points of view, each reacting independently in its own voice.</p>
+        <h3 id="hl-eval-title" class="hl-h3">Two scores. One decision.</h3>
       </div>
-      <ul class="hl-eval-people">${PERSPECTIVES.map(([icon, name, role]) => `
-        <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><strong>${name}</strong><span>${role}</span></li>`).join('')}
-      </ul>
-      <div class="hl-eval-score">
-        <div>
-          <p class="hl-mono hl-dim">Innovation score</p>
-          <p class="hl-eval-formula">Desirability × Feasibility × Financial value × Strategic fit × Speed to value</p>
-          <p class="hl-body hl-dim">The five factors multiply, so one weak factor pulls the whole score down.</p>
-        </div>
-        <ol class="hl-eval-factors">${FACTORS.map(([f, from]) => `<li><strong>${f}</strong><span>${from}</span></li>`).join('')}</ol>
-      </div>
-      <ul class="hl-eval-outcomes">${OUTCOMES.map(([cls, icon, name, band, text]) => `
-        <li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong><span class="hl-mono">${band}</span></span><p>${text}</p></li>`).join('')}
-      </ul>
-      <p class="hl-eval-note"><span class="hl-wn-draft">To confirm</span> The score suggests an outcome; the Hub team makes the decision after triage and tells you in Teams.</p>
+      ${evalBody()}
     </div>`;
   // The same content as a pop-up, opened from the line under "Submit idea"
   const evalDialog = () => `
     <div class="hl-evd-head">
       <div><p class="hl-mono hl-kicker">How we evaluate ideas</p>
-        <h2 id="hl-evd-title" class="hl-h3">Seven perspectives. Five factors. One decision.</h2></div>
+        <h2 id="hl-evd-title" class="hl-h3">Two scores. One decision.</h2></div>
       <button type="button" class="hl-square hl-evd-close" data-evd-close aria-label="Close">${ic('x')}</button>
     </div>
-    <p class="hl-body hl-dim">Every idea is reviewed from seven points of view, each reacting independently in its own voice.</p>
-    <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
-      <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
-    </ul>
-    <div class="hl-evd-score">
-      <p class="hl-mono hl-dim">Innovation score</p>
-      <p class="hl-eval-formula">Desirability × Feasibility × Financial value × Strategic fit × Speed to value</p>
-      <p class="hl-body hl-dim">The five factors multiply, so one weak factor pulls the whole score down.</p>
-    </div>
-    <ul class="hl-eval-outcomes">${OUTCOMES.map(([cls, icon, name, band, text]) => `
-      <li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong><span class="hl-mono">${band}</span></span><p>${text}</p></li>`).join('')}
-    </ul>
-    <p class="hl-eval-note"><span class="hl-wn-draft">To confirm</span> The score suggests an outcome; the Hub team makes the decision after triage and tells you in Teams.</p>`;
+    ${evalBody()}`;
   const contact = () => {
     const teams = view === 'teams';
     return `
@@ -744,6 +827,65 @@
       requestAnimationFrame(step);
     }), { root: page, rootMargin: '-40px' });
     const watchCounts = () => $$('.hl-count').forEach(n => countIO.observe(n));
+
+    /* Use case highlights: curved lines sweep out from the section title to each story's planet, ending in a node.
+       They draw themselves in when the section comes into view, then a light pulse runs along each. */
+    const ulWrap = page.querySelector('.hl-ul');
+    if (ulWrap) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const drawLinks = () => {
+        ulWrap.querySelector('.hl-ul-links')?.remove();
+        if (innerWidth <= 1000) return;
+        const box = ulWrap.getBoundingClientRect(), title = ulWrap.querySelector('.hl-ul-head .hl-h2');
+        if (!title) return;
+        // the title's text width (not its box), so the lines leave right where the words end
+        // the curves branch from a point just right of the heading's text block, level with the middle of the description
+        const head = ulWrap.querySelector('.hl-ul-head'), sub = head.querySelector('.hl-sub'), count = head.querySelector('.hl-ul-count');
+        const hb = head.getBoundingClientRect(), sb = sub.getBoundingClientRect(), cb = (count || sub).getBoundingClientRect();
+        // Branch point: level with the middle story's planet, so its line runs perfectly straight.
+        const rows = [...ulWrap.querySelectorAll('.hl-ul-row')];
+        const targets = rows.map(row => { const pb = row.querySelector('.hl-ul-planet .hl-pl').getBoundingClientRect();
+          return { x: pb.left - box.left - 10, y: pb.top - box.top + pb.height / 2, tone: row.classList.contains('is-discovery') ? '#3fd6c4' : '#f5b54a' }; });
+        const mid = targets[Math.floor(targets.length / 2)] || { y: (sb.top + cb.bottom) / 2 - box.top };
+        const o = { x: hb.right - box.left + 16, y: mid.y };
+        const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'hl-ul-links'); svg.setAttribute('aria-hidden', 'true');
+        const make = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+        // One shared stem in a soft neutral tone, then each branch in its story's colour: a wide, smooth curve up or down,
+        // straight along, and a second wide curve that settles level into the planet.
+        const bx = o.x + ((targets[0]?.x ?? o.x) - o.x) * .38, r = 56;
+        const grad = make('linearGradient', { id: 'hl-ul-stem', x1: '0', x2: '1', y1: '0', y2: '0' });
+        [['0', '#ffffff', '.35'], ['1', '#ffd89a', '.9']].forEach(([offset, col, op]) => grad.append(make('stop', { offset, 'stop-color': col, 'stop-opacity': op })));
+        const defs = make('defs', {}); defs.append(grad); svg.append(defs);
+        const stemEnd = bx - r;
+        const stem = make('g', {}); stem.style.setProperty('--c', '#ffd89a'); stem.style.setProperty('--k', 0);
+        stem.append(make('path', { class: 'hl-ul-line is-stem', d: `M${o.x} ${o.y} H${stemEnd}`, pathLength: '1000' }));
+        svg.append(stem);
+        targets.forEach((t, k) => {
+          const dy = t.y - o.y, sgn = Math.sign(dy), rr = Math.min(r, Math.abs(dy) / 2);
+          const d = Math.abs(dy) < 2 ? `M${stemEnd} ${o.y} H${t.x}`
+            : `M${stemEnd} ${o.y} C${stemEnd + rr * .55} ${o.y} ${bx} ${o.y + sgn * rr * .45} ${bx} ${o.y + sgn * rr} V${t.y - sgn * rr} C${bx} ${t.y - sgn * rr * .45} ${bx + rr * .45} ${t.y} ${bx + rr} ${t.y} H${t.x}`;
+          const g = make('g', {}); g.style.setProperty('--c', t.tone); g.style.setProperty('--k', k + 1); // via CSSOM: the page's CSP blocks style attributes
+          g.append(make('path', { class: 'hl-ul-line', d, pathLength: '1000' }), make('path', { class: 'hl-ul-pulse', d, pathLength: '1000' }),
+            make('circle', { class: 'hl-ul-node', cx: t.x, cy: t.y, r: 4 }));
+          svg.append(g);
+        });
+        svg.append(make('circle', { class: 'hl-ul-origin', cx: o.x, cy: o.y, r: 5 }));
+        [0, 1, 2].forEach(k => { const c = make('circle', { class: 'hl-ul-ripple', cx: o.x, cy: o.y, r: 6 }); c.style.animationDelay = `${k * .8}s`; svg.append(c); });
+        ulWrap.prepend(svg);
+        if (ulWrap.classList.contains('is-in')) svg.classList.add('is-live');
+      };
+      new ResizeObserver(drawLinks).observe(ulWrap);
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; ulWrap.classList.add('is-in'); ulWrap.querySelector('.hl-ul-links')?.classList.add('is-live'); },
+        { root: page, threshold: .35 }).observe(ulWrap);
+    }
+
+    /* Live radar in the Tech Radar section: drawn at full size inside the frame, then scaled down to fit the card */
+    const shot = page.querySelector('.hl-rd2-shot'), live = shot?.querySelector('.hl-rd2-live');
+    // The radar is laid out for a normal 1440 × 900 screen, then scaled to cover the card and centred in it.
+    if (shot && live) new ResizeObserver(() => {
+      const w = shot.clientWidth, h = shot.clientHeight, k = Math.max(w / 1440, h / 900) * 1.3; // zoomed in so the planets fill the card
+      live.style.scale = String(k); live.style.left = `${(w - 1440 * k) / 2}px`; live.style.top = `${(h - 900 * k) / 2}px`;
+    }).observe(shot);
 
     /* Bring the corner planet in each time the team section scrolls into view. */
     const teamSec = page.querySelector('#team');
@@ -964,6 +1106,63 @@
     evd.addEventListener('cancel', e => { e.preventDefault(); closeEval(); });
     evd.addEventListener('click', e => { if (e.target === evd || e.target.closest('[data-evd-close]')) closeEval(); });
     page.addEventListener('click', e => { const t = e.target.closest('[data-act="eval-open"]'); if (t) openEval(t); });
+
+    /* Use case highlight stories open like a use case in the radar: the story's planet large on the left, its card on the right */
+    const story = document.createElement('dialog');
+    story.className = 'hl-sv'; story.setAttribute('aria-labelledby', 'hl-story-title'); document.body.append(story);
+    let storyFrom = null, storyAt = 0;
+    /* The radar's connector, reused as is (its classes and animations live in styles.css): from the glowing dot on the
+       planet's orbit ring, a level line runs to the content's edge, splits into two curves, and lines run up and down that
+       edge and fade out. It draws itself in, then a pulse of light travels along it and ripples keep pulsing from the dot. */
+    const SVG = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+    function drawStoryCurve() {
+      if (!story.open) return;
+      story.querySelector('.hl-sv-curve')?.remove();
+      const ring = story.querySelector('.hl-sv-ring'), main = story.querySelector('.hl-sv-main');
+      if (!ring || !main || innerWidth <= 900) return;
+      // Layout positions (not the on-screen boxes), so the opening animations of the ring and the content don't throw them off.
+      const pos = n => { let x = 0, y = 0; for (let o = n; o && o !== story; o = o.offsetParent) { x += o.offsetLeft; y += o.offsetTop; } return { x, y }; };
+      const rp = pos(ring), mp = pos(main);
+      const mb = { left: mp.x, top: mp.y, bottom: mp.y + main.offsetHeight };
+      const a = { x: rp.x + ring.offsetWidth, y: rp.y + ring.offsetHeight / 2 }, bx = mb.left + 4, r = 46;
+      const link = svgEl('svg', { class: 'curve-link card-curve hl-sv-curve', 'aria-hidden': 'true' });
+      const defs = svgEl('defs', {});
+      [['up', a.y - r, mb.top + 34], ['down', a.y + r, mb.bottom - 34]].forEach(([dir, from, to]) => {
+        const grad = svgEl('linearGradient', { id: `hl-tail-${dir}`, gradientUnits: 'userSpaceOnUse', x1: bx, x2: bx, y1: from, y2: to });
+        [['0', '1'], ['1', '0']].forEach(([offset, opacity]) => { const stop = svgEl('stop', { offset, 'stop-opacity': opacity }); stop.style.stopColor = 'var(--page-primary-button)'; grad.append(stop); });
+        defs.append(grad);
+      });
+      link.append(defs);
+      const d = `M${a.x} ${a.y} L${bx - r} ${a.y} Q${bx} ${a.y} ${bx} ${a.y - r} M${bx - r} ${a.y} Q${bx} ${a.y} ${bx} ${a.y + r}`;
+      ['curve-base', 'curve-pulse', 'curve-pulse-head'].forEach(cls => link.append(svgEl('path', { class: cls, pathLength: '1000', d })));
+      link.append(svgEl('circle', { class: 'curve-dot is-start', cx: a.x, cy: a.y, r: 7 }), svgEl('circle', { class: 'curve-dot is-end', cx: bx - r, cy: a.y, r: 4 }));
+      [['up', a.y - r, mb.top + 34], ['down', a.y + r, mb.bottom - 34]].forEach(([dir, from, to]) =>
+        link.append(svgEl('path', { class: `curve-tail is-${dir}`, pathLength: '1000', stroke: `url(#hl-tail-${dir})`, d: `M${bx} ${from} L${bx} ${to}` })));
+      [0, 1, 2].forEach(k => { const ring = svgEl('circle', { class: 'curve-ripple', cx: a.x, cy: a.y, r: 7 }); ring.style.animationDelay = `${k * .8}s`; link.append(ring); });
+      story.append(link);
+      void link.getBoundingClientRect(); link.classList.add('is-live');
+    }
+    addEventListener('resize', () => { if (story.open) drawStoryCurve(); });
+    const showStory = i => { storyAt = (i + STORIES.length) % STORIES.length; story.innerHTML = storyPage(STORIES[storyAt], storyAt); story.classList.toggle('is-discovery', STORIES[storyAt].status === 'In discovery'); paintIcons(story); requestAnimationFrame(drawStoryCurve); };
+    const closeStory = () => { if (!story.open) return; story.classList.add('is-closing');
+      setTimeout(() => { story.classList.remove('is-closing'); story.close(); if (storyFrom?.isConnected) storyFrom.focus(); }, reduced() ? 0 : 260); };
+    story.addEventListener('cancel', e => { e.preventDefault(); closeStory(); });
+    story.addEventListener('click', e => {
+      const step = e.target.closest('[data-story-step]');
+      if (step) { const d = step.dataset.storyStep; showStory(storyAt + +d); story.querySelector(`[data-story-step="${d}"]`)?.focus(); return; }
+      if (e.target === story || e.target.closest('[data-story-close]')) closeStory(); });
+    story.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showStory(storyAt + 1); else if (e.key === 'ArrowLeft') showStory(storyAt - 1); });
+    page.addEventListener('click', e => {
+      const t = e.target.closest('[data-act="story"]'); if (!t) return;
+      const i = STORIES.findIndex(x => x.id === t.dataset.story); if (i < 0) return;
+      storyFrom = t; showStory(i); story.showModal(); story.querySelector('[data-story-close]')?.focus();
+    });
+    story.addEventListener('click', e => {
+      const tb = e.target.closest('[data-story-tab]'); if (!tb) return;
+      story.querySelectorAll('[data-story-tab]').forEach(b => b.toggleAttribute('aria-current', b === tb));
+      story.querySelector(`#${tb.dataset.storyTab}`)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    });
 
     /* Foresight Report flipbook: a two-page spread on wide screens, one page on phones. The right-hand page turns over
        onto the next spread like paper; the buttons and the arrow keys turn pages. */
