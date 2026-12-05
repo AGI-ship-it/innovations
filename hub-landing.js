@@ -162,10 +162,12 @@
         <figure class="hl-rd2-scope hl-rd2-view"><button type="button" class="hl-rd2-shot" data-act="hub-dissolve" aria-label="Open the Emerging Tech Radar"><iframe class="hl-rd2-live" src="./?hub&embed" title="The Emerging Tech Radar, live" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span class="sr-only">The Emerging Tech Radar: business areas as planets around the Hub. Facilities is live with ${st.cases} use cases.</span><span class="hl-rd2-shot-go">Open the radar ${ic('arrow-up-right')}</span></button></figure>
         <div class="hl-rd2-copy">
           <p class="hl-mono hl-kicker">Edition 01 · Facilities</p>
-          <h3 class="hl-rd2-title">Every use case we track, on one map.</h3>
+          <h2 id="hl-radar-title" class="hl-h2 hl-rd2-h2">Emerging Tech Radar</h2>
+          <p class="hl-sub hl-rd2-sub">The Emerging Tech Radar maps the proven & emerging technologies we track for Al Ghurair businesses: what each one is, how ready it is today & the use cases where it can help.</p>
           <p class="hl-body">Each planet is a business area. Open Facilities to see its use cases, grouped by how ready each one is today.</p>
-          <ul class="hl-rd2-legend">${MATURITY.map(([m, n, t]) => `<li class="is-${m.toLowerCase()}"><span class="hl-rd2-stage" aria-hidden="true">${[1, 2, 3].map(k => `<i${k <= n ? ' class="is-on"' : ''}></i>`).join('')}</span><strong>${st.by(m)}</strong><span><b>${m}</b> ${t}</span></li>`).join('')}</ul>
+          <ul class="hl-rd2-legend">${MATURITY.map(([m, n, t]) => `<li class="is-${m.toLowerCase()}"><span class="hl-rd2-stage" aria-hidden="true">${[1, 2, 3].map(k => `<i${k <= n ? ' class="is-on"' : ''}></i>`).join('')}</span><strong>${st.by(m)}</strong><span><b>${m}</b></span></li>`).join('')}</ul>
           <p class="hl-dim hl-rd2-note">${st.domains} tech domains · 1 of 4 business areas live</p>
+          <p class="hl-radar-go"><button type="button" class="hl-link" data-act="hub-dissolve">Open the Tech Radar ${ic('arrow-up-right')}</button></p>
         </div>
       </div>`;
   };
@@ -281,13 +283,8 @@
   const radarPage = () => `
     <section id="tech-radar" class="hl-section hl-tab-first" aria-labelledby="hl-radar-title">
       <div class="hl-wrap">
-        <div class="hl-head">
-          <h2 id="hl-radar-title" class="hl-h2">Emerging Tech Radar</h2>
-          <p class="hl-sub">The Emerging Tech Radar maps the proven & emerging technologies we track for Al Ghurair businesses: what each one is, how ready it is today & the use cases where it can help.</p>
-          <p class="hl-radar-go"><button type="button" class="hl-link" data-act="hub-dissolve">Open the Tech Radar ${ic('arrow-up-right')}</button></p>
-        </div>
         <div class="hl-block hl-rd2">${radarVisual()}</div>
-        <a href="#highlights" class="hl-next hl-scroll" data-to="highlights"><span class="hl-mouse" aria-hidden="true"><i></i></span><span class="hl-scroll-text"><small>Scroll down</small><span>See it in action: <b>Use case highlights</b></span></span><span class="hl-chevs" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <a href="#highlights" class="hl-scrollcue" data-to="highlights" aria-label="Scroll down to Use case highlights"><span class="hl-scrollcue-text"><small>Next</small>Use case highlights</span><span class="hl-scrollcue-line" aria-hidden="true"></span></a>
       </div>
     </section>
     ${highlights()}`;
@@ -593,22 +590,21 @@
   const teamsFields = () => {
     const idea = intent === 'idea';
     return `
-      <p class="hl-sawa">${ic('shield-check')} Your SAWA profile fills in your name, business and team once you are signed in.</p>
       ${segmented('What would you like to do?', intent, [['idea', 'Share an idea'], ['question', 'Ask a question']], 'intent')}
       ${!idea ? `
         ${field('Topic', 'topic', select('topic', opts([['process', 'How the Hub process works', true], 'A technology domain', 'An existing use case', 'Something else'])))}
         ${field('Your question', 'question', textarea('question', 'rows="4" data-required aria-required="true"'), { error: 'Write your question.' })}`
       : `
-        <div class="hl-grid2 hl-q-top">
-          ${field('Idea title', 'title', input('title', 'data-required aria-required="true" placeholder="e.g. Predict lift faults"'), { error: 'Give your idea a short title.' })}
-          ${field('Area it affects', 'affects', select('affects', opts([['ops', 'Operations', true], 'Customer experience', 'Finance', 'People', 'Sustainability'])))}
-        </div>
         <div class="hl-q-group">
-          <p class="hl-q-legend">Describe your idea <span>A sentence or two for each is enough. Write it as you would explain it to a colleague.</span></p>
+          <p class="hl-q-legend">Start with the problem <span>A sentence or two for each is enough. Write it as you would explain it to a colleague.</span></p>
           ${question(1, 'What’s the problem?', 'e.g. We re-key the same claim data into three systems, which adds two days to every approval.', 'problem', 'Describe the problem you see.')}
           ${question(2, 'Who has this problem?', 'e.g. Claims processors in four business units, about 40,000 claims a month.', 'customer', 'Say who has this problem.')}
           ${question(3, 'What’s your idea?', 'e.g. A tool that reads the form once and fills in all three systems.', 'idea', 'Describe your idea.')}
           ${question(4, 'What would change if it works?', 'e.g. Approvals take 4 hours instead of 2 days.', 'value', 'Say what would change if it works.')}
+        </div>
+        <div class="hl-grid2 hl-q-top">
+          ${field('Give it a short name', 'title', input('title', 'data-required aria-required="true" placeholder="e.g. Predict lift faults"'), { error: 'Give your idea a short name.' })}
+          ${field('Area it affects', 'affects', select('affects', opts([['', 'Choose an area', true, true], 'Operations', 'Customer experience', 'Finance', 'People', 'Sustainability', 'Not sure yet'])), { optional: true })}
         </div>
         <fieldset class="hl-benefits"><legend>Type of value <span class="hl-dim">optional · choose any that apply</span></legend>
           <div class="hl-tiles">${BENEFITS.map(([code, b, icon, short]) => `<label class="hl-tile-opt" title="${b}"><input type="checkbox" name="benefit" value="${code} - ${b}" aria-label="${b}"><span class="hl-tile-box"><span class="hl-tile-tick">${ic('check')}</span>${ic(icon)}<span class="hl-tile-label">${short}</span></span></label>`).join('')}</div>
@@ -683,8 +679,10 @@
           <h2 id="hl-contact-title" class="hl-h2">${teams ? 'Bring us a question or an idea.' : 'Have a question or an idea?'}</h2>
           <p class="hl-lede">${teams ? 'Tell us what you’re seeing & we’ll reply within five working days.'
             : 'Share your enquiry below and the Hub team will respond. Technology partners, startups and researchers welcome.'}</p>
-          ${teams ? `<p class="hl-eval-line is-aside">${ic('scan-search')}<span>Every idea is reviewed from seven perspectives and scored on five factors.</span>
+          ${teams ? `<p class="hl-eval-line is-aside">${ic('scan-search')}<span>Every idea is scored on business value and feasibility.</span>
             <button type="button" class="hl-eval-link" data-act="eval-open" aria-haspopup="dialog">How we evaluate ideas ${ic('arrow-up-right')}</button></p>` : ''}
+          ${teams ? `<div class="hl-contact-notes"><p class="hl-sawa">${ic('shield-check')} Your SAWA profile fills in your name, business and team once you are signed in.</p>
+            <p class="hl-teams-note">For updates and sessions, <a href="${TEAMS_CHANNEL}" target="_blank" rel="noopener">join the Hub channel on Teams ${ic('arrow-up-right')}</a></p></div>` : ''}
         </div>
         <div class="hl-card hl-form-card" data-slot="form">${form()}</div>
       </div>`; // "How we evaluate ideas" (evaluate()) is hidden for now; add ${teams ? evaluate() : ''} here to show it.
@@ -693,8 +691,8 @@
     <form class="hl-form" novalidate>
       <p class="hl-alert" role="alert" hidden>Some required fields are empty. Fill in the fields marked below, then send again.</p>
       ${view === 'teams' ? teamsFields() : publicFields()}
-      <div><button type="submit" class="lp-primary hl-btn">${intent === 'idea' ? 'Submit idea' : view === 'teams' ? 'Send question' : 'Send message'} ${ic('arrow-right')}</button></div>
-      ${view === 'teams' ? `<p class="hl-teams-note">For updates and sessions, <a href="${TEAMS_CHANNEL}" target="_blank" rel="noopener">join the Hub channel on Teams ${ic('arrow-up-right')}</a></p>` : ''}
+      <div class="hl-submit-row"><button type="submit" class="lp-primary hl-btn">${intent === 'idea' ? 'Submit idea' : view === 'teams' ? 'Send question' : 'Send message'} ${ic('arrow-right')}</button>
+        ${view === 'teams' && intent === 'idea' ? `<span class="hl-progress" data-progress aria-live="polite"></span><span class="hl-next-note">${ic('message-circle')} <span>We’ll reply in Teams within 5 working days.</span></span>` : ''}</div>
     </form>`;
   const thanks = () => {
     const idea = view === 'teams' && intent === 'idea';
@@ -827,6 +825,7 @@
       requestAnimationFrame(step);
     }), { root: page, rootMargin: '-40px' });
     const watchCounts = () => $$('.hl-count').forEach(n => countIO.observe(n));
+    requestAnimationFrame(() => restoreDraft());
 
     /* Use case highlights: curved lines sweep out from the section title to each story's planet, ending in a node.
        They draw themselves in when the section comes into view, then a light pulse runs along each. */
@@ -879,11 +878,55 @@
         { root: page, threshold: .35 }).observe(ulWrap);
     }
 
+    /* A moving deep-space sky behind Use case highlights and Contact us, like a slow NASA fly-through. Two canvases, painted once
+       (and again only on resize) with a fixed seed: the far sky (glows, a diagonal Milky Way band of fine specks, faint stars) and
+       a near layer of brighter stars. CSS drifts them slowly in opposite directions for depth; they only move while on screen. */
+    const paintSkyFor = (section, seed0, bandFlip) => {
+      const far = document.createElement('canvas'), near = document.createElement('canvas');
+      far.className = 'hl-galaxy'; near.className = 'hl-galaxy is-near';
+      [far, near].forEach(cv => { cv.setAttribute('aria-hidden', 'true'); section.prepend(cv); });
+      const paint = () => {
+        const W = Math.round(far.clientWidth), H = Math.round(far.clientHeight); if (!W || !H) return;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        let seed = seed0; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+        const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
+        const prep = cv => { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c; };
+        // far sky
+        let c = prep(far);
+        c.fillStyle = '#07090b'; c.fillRect(0, 0, W, H);
+        [[.28, .42, .65, 'rgba(46, 82, 70, .34)'], [.82, .78, .55, 'rgba(78, 56, 104, .28)'], [.52, .5, .35, 'rgba(60, 96, 92, .18)'], [.1, .9, .4, 'rgba(40, 40, 70, .22)']].forEach(([x, y, r, col]) => {
+          const g = c.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * Math.max(W, H)); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+        const ax = -.05 * W, ay = (bandFlip ? .92 : .08) * H, bx = 1.05 * W, by = (bandFlip ? .1 : .96) * H, len = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / len, ny = (bx - ax) / len, bw = .085 * Math.max(H, W * .5);
+        c.save(); c.filter = 'blur(38px)'; c.strokeStyle = 'rgba(170, 182, 200, .07)'; c.lineWidth = bw * 2.2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.restore();
+        for (let i = 0, n = Math.round(W * H / 70); i < n; i++) {
+          const t = rnd(), o = gauss() * bw * (rnd() < .15 ? 2.2 : 1), x = ax + (bx - ax) * t + nx * o, y = ay + (by - ay) * t + ny * o;
+          c.fillStyle = `rgba(${215 + rnd() * 40 | 0}, ${220 + rnd() * 35 | 0}, 255, ${(.15 + rnd() * .55) * (1 - Math.min(1, Math.abs(o) / (bw * 2.4)))})`;
+          c.fillRect(x, y, .5 + rnd() * .7, .5 + rnd() * .7);
+        }
+        for (let i = 0, n = Math.round(W * H / 2600); i < n; i++) { c.fillStyle = `rgba(255,255,255,${.25 + rnd() * .45})`; c.beginPath(); c.arc(rnd() * W, rnd() * H, .3 + rnd() * .6, 0, 7); c.fill(); }
+        // near stars: fewer, brighter, a few with halos and soft out-of-focus glows
+        c = prep(near);
+        for (let i = 0, n = Math.round(W * H / 9000); i < n; i++) {
+          const x = rnd() * W, y = rnd() * H, big = rnd() < .22, r = big ? 1.1 + rnd() * 1.2 : .6 + rnd() * .6;
+          if (big) { const g = c.createRadialGradient(x, y, 0, x, y, r * 6); g.addColorStop(0, 'rgba(220, 235, 255, .24)'); g.addColorStop(1, 'rgba(220,235,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 6, 0, 7); c.fill(); }
+          c.fillStyle = `rgba(255, 255, 255, ${big ? .9 : .55 + rnd() * .3})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+        }
+        for (let i = 0; i < 8; i++) { const x = rnd() * W, y = rnd() * H, r = 5 + rnd() * 8, g = c.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, 'rgba(190, 220, 230, .14)'); g.addColorStop(1, 'rgba(190,220,230,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+      };
+      let w = 0, h = 0;
+      new ResizeObserver(() => { if (far.clientWidth !== w || far.clientHeight !== h) { w = far.clientWidth; h = far.clientHeight; paint(); } }).observe(section);
+      new IntersectionObserver(([e]) => section.classList.toggle('sky-on', e.isIntersecting), { root: page }).observe(section);
+    };
+    const skySection = page.querySelector('#highlights'), contactSky = page.querySelector('#contact');
+    if (skySection) paintSkyFor(skySection, 20261205, false);
+    if (contactSky) paintSkyFor(contactSky, 20261206, true);
+
     /* Live radar in the Tech Radar section: drawn at full size inside the frame, then scaled down to fit the card */
     const shot = page.querySelector('.hl-rd2-shot'), live = shot?.querySelector('.hl-rd2-live');
     // The radar is laid out for a normal 1440 × 900 screen, then scaled to cover the card and centred in it.
     if (shot && live) new ResizeObserver(() => {
-      const w = shot.clientWidth, h = shot.clientHeight, k = Math.max(w / 1440, h / 900) * 1.3; // zoomed in so the planets fill the card
+      const w = shot.clientWidth, h = shot.clientHeight, k = Math.max(w / 1440, h / 900) * 1.02; // just enough to fill the area, so the full orbits around the globe stay in view
       live.style.scale = String(k); live.style.left = `${(w - 1440 * k) / 2}px`; live.style.top = `${(h - 900 * k) / 2}px`;
     }).observe(shot);
 
@@ -912,10 +955,34 @@
       card.querySelectorAll('input:not([type=checkbox]):not([type=file]), textarea').forEach(f => { keep[f.name] = f.value; });
       intent = i; card.innerHTML = form(); paintIcons(card);
       card.querySelectorAll('input:not([type=checkbox]):not([type=file]), textarea').forEach(f => { if (keep[f.name]) f.value = keep[f.name]; });
-      updateCounter();
+      updateCounter(); restoreDraft();
     }
     const updateCounter = () => { const m = $('#hl-msg'), c = $('[data-counter]'); if (m && c) c.textContent = `${m.value.length} / 500`; };
     const goToIdea = () => { setIntent('idea'); scrollTo('contact'); };
+    /* Idea form helpers: a live "x of 5 answered" line, and the draft kept on this computer so a half-written idea isn't lost */
+    const DRAFT_KEY = 'tih-idea-draft', DRAFT_FIELDS = ['problem', 'customer', 'idea', 'value', 'title', 'affects'];
+    const ideaForm = () => $('[data-slot="form"] .hl-form');
+    function updateProgress() {
+      const f = ideaForm(), out = f?.querySelector('[data-progress]'); if (!out) return;
+      const req = [...f.querySelectorAll('[data-required]')], done = req.filter(c => c.value.trim()).length;
+      out.classList.toggle('is-done', done === req.length);
+      // Submit stays off until every required answer is in
+      const btn = f.querySelector('button[type="submit"]'); if (btn) { btn.disabled = done < req.length; btn.title = done < req.length ? 'Answer the questions marked * to submit' : ''; }
+      out.textContent = done === req.length ? 'All set. Ready to submit.' : `${done} of ${req.length} answered`;
+    }
+    function saveDraft() {
+      const f = ideaForm(); if (!f || !f.querySelector('[data-progress]')) return;
+      const d = {}; DRAFT_FIELDS.forEach(n => { const c = f.elements[n]; if (c && c.value) d[n] = c.value; });
+      try { Object.keys(d).length ? localStorage.setItem(DRAFT_KEY, JSON.stringify(d)) : localStorage.removeItem(DRAFT_KEY); } catch {}
+    }
+    function restoreDraft() {
+      // the form's dropdowns use the site's own styled dropdown (select.js), like the radar's filters, not the system menu
+      $$('[data-slot="form"] select').forEach(sel => window.enhanceSelect?.(sel));
+      const f = ideaForm(); if (!f || !f.querySelector('[data-progress]')) return;
+      let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch {}
+      if (d) DRAFT_FIELDS.forEach(n => { const c = f.elements[n]; if (c && d[n] && !c.value) c.value = d[n]; });
+      updateProgress();
+    }
 
     /* Clicks */
     page.addEventListener('click', e => {
@@ -939,7 +1006,7 @@
       else if (act === 'idea') goToIdea();
       else if (act === 'menu') toggleMenu();
       else if (act === 'report') openBook(e.target.closest('[data-act]'));
-      else if (act === 'again') { $('[data-slot="form"]').innerHTML = form(); paintIcons(page); $('[data-slot="form"] input, [data-slot="form"] select')?.focus(); }
+      else if (act === 'again') { $('[data-slot="form"]').innerHTML = form(); paintIcons(page); restoreDraft(); $('[data-slot="form"] textarea, [data-slot="form"] input')?.focus(); }
     });
     /* Keyboard: arrows move within radio groups; up and down move between accordion headers */
     page.addEventListener('keydown', e => {
@@ -964,10 +1031,12 @@
     /* Form */
     page.addEventListener('input', e => {
       if (e.target.id === 'hl-msg') updateCounter();
+      if (e.target.closest('[data-slot="form"]')) { updateProgress(); saveDraft(); }
       if (e.target.matches('[data-intent]')) setIntent(e.target.value === 'idea' ? 'idea' : 'question');
     });
     page.addEventListener('change', e => {
       if (e.target.matches('[data-intent]')) setIntent(e.target.value === 'idea' ? 'idea' : 'question');
+      if (e.target.name === 'affects') saveDraft();
       if (e.target.id === 'hl-file') { const f = e.target.files?.[0], l = $('[data-file-label]');
         if (l) l.textContent = f ? (f.size > 10 * 1024 * 1024 ? `${f.name} is over 10 MB. Choose a smaller file.` : f.name) : 'Add a file, up to 10 MB'; }
     });
@@ -987,6 +1056,7 @@
       f.querySelector('.hl-alert').hidden = !missing.length;
       if (missing.length) { missing[0].focus(); return; }
       // PROTOTYPE: no enquiry service is connected yet, so nothing is sent.
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
       const card = $('[data-slot="form"]'); card.innerHTML = thanks(); paintIcons(card); card.querySelector('.hl-thanks').focus();
     });
 
@@ -1117,7 +1187,7 @@
     const SVG = 'http://www.w3.org/2000/svg';
     const svgEl = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
     function drawStoryCurve() {
-      if (!story.open) return;
+      if (!story.open || storyFlying) return;
       story.querySelector('.hl-sv-curve')?.remove();
       const ring = story.querySelector('.hl-sv-ring'), main = story.querySelector('.hl-sv-main');
       if (!ring || !main || innerWidth <= 900) return;
@@ -1145,8 +1215,41 @@
     }
     addEventListener('resize', () => { if (story.open) drawStoryCurve(); });
     const showStory = i => { storyAt = (i + STORIES.length) % STORIES.length; story.innerHTML = storyPage(STORIES[storyAt], storyAt); story.classList.toggle('is-discovery', STORIES[storyAt].status === 'In discovery'); paintIcons(story); requestAnimationFrame(drawStoryCurve); };
-    const closeStory = () => { if (!story.open) return; story.classList.add('is-closing');
-      setTimeout(() => { story.classList.remove('is-closing'); story.close(); if (storyFrom?.isConnected) storyFrom.focus(); }, reduced() ? 0 : 260); };
+    // The planet flies between its row in the list and the story, like a use case in the radar.
+    const rowPlanet = () => page.querySelector(`.hl-ul-row[data-story="${STORIES[storyAt].id}"] .hl-pl`);
+    const visible = r => r && r.width && r.bottom > 0 && r.top < innerHeight;
+    let storyFlying = false;
+    const fly = (ring, fromRect, out) => {
+      const to = ring.getBoundingClientRect(), dx = fromRect.left + fromRect.width / 2 - (to.left + to.width / 2), dy = fromRect.top + fromRect.height / 2 - (to.top + to.height / 2);
+      const away = { transform: `translate(${dx}px, ${dy}px) scale(${fromRect.width / to.width})` }, home = { transform: 'none' };
+      return ring.animate(out ? [home, away] : [away, home], out ? { duration: 680, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' } : { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)' });
+    };
+    const fade = (node, show, opts) => node?.animate(show ? [{ opacity: 0, translate: '24px 0' }, { opacity: 1, translate: '0 0' }] : [{ opacity: 1 }, { opacity: 0 }], { fill: 'both', ...opts });
+    const backdrop = (show, duration) => { try { story.animate(show ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration, pseudoElement: '::backdrop', fill: 'forwards' }); } catch { /* no ::backdrop animation */ } };
+    function openStoryFlight() {
+      const src = rowPlanet(), ring = story.querySelector('.hl-sv-ring'), from = src?.getBoundingClientRect();
+      backdrop(true, 360);
+      if (reduced() || !ring || !visible(from)) return;
+      storyFlying = true; src.style.visibility = 'hidden';
+      story.querySelector('.hl-sv-curve')?.remove();
+      fade(story.querySelector('.hl-sv-main'), true, { duration: 520, delay: 260, easing: 'cubic-bezier(.22,1,.36,1)' });
+      fade(story.querySelector('.hl-sv-side-title'), true, { duration: 420, delay: 520, easing: 'ease-out' });
+      fade(story.querySelector('.hl-sv-side-tag'), true, { duration: 420, delay: 580, easing: 'ease-out' });
+      fly(ring, from, false).finished.then(() => { storyFlying = false; drawStoryCurve(); }, () => { storyFlying = false; });
+    }
+    const closeStory = () => {
+      if (!story.open || story.classList.contains('is-closing')) return;
+      story.classList.add('is-closing');
+      const src = rowPlanet(), ring = story.querySelector('.hl-sv-ring'), to = src?.getBoundingClientRect();
+      const done = () => { story.classList.remove('is-closing'); story.getAnimations({ subtree: true }).forEach(a => a.cancel()); story.close();
+        page.querySelectorAll('.hl-ul-row .hl-pl').forEach(n => { n.style.visibility = ''; }); if (storyFrom?.isConnected) storyFrom.focus({ preventScroll: true }); };
+      if (reduced() || !ring || !visible(to)) { done(); return; }
+      src.style.visibility = 'hidden';
+      story.querySelector('.hl-sv-curve')?.remove();
+      story.querySelectorAll('.hl-sv-main, .hl-sv-side-title, .hl-sv-side-tag, .hl-sv-close').forEach(n => fade(n, false, { duration: 220, easing: 'ease-in' }));
+      backdrop(false, 680);
+      fly(ring, to, true).finished.then(done, done);
+    };
     story.addEventListener('cancel', e => { e.preventDefault(); closeStory(); });
     story.addEventListener('click', e => {
       const step = e.target.closest('[data-story-step]');
@@ -1156,7 +1259,7 @@
     page.addEventListener('click', e => {
       const t = e.target.closest('[data-act="story"]'); if (!t) return;
       const i = STORIES.findIndex(x => x.id === t.dataset.story); if (i < 0) return;
-      storyFrom = t; showStory(i); story.showModal(); story.querySelector('[data-story-close]')?.focus();
+      storyFrom = t; showStory(i); story.showModal(); story.querySelector('[data-story-close]')?.focus({ preventScroll: true }); openStoryFlight();
     });
     story.addEventListener('click', e => {
       const tb = e.target.closest('[data-story-tab]'); if (!tb) return;

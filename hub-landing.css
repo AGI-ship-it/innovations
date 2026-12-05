@@ -3062,3 +3062,278 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
   .hl-page .hl-bar-end .hl-radar-cta { height: 36px; padding: 0 10px; font-size: 12.5px; }
   .hl-page .hl-bar-end { gap: 8px; }
 }
+
+/* Tech Radar section: the live radar on the left, the title, description and legend on the right */
+#tech-radar .hl-rd2 { margin-top: 0; }
+#tech-radar .hl-rd2-panel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 4.5vw, 72px); align-items: stretch; }
+#tech-radar .hl-rd2-copy { align-content: center; gap: 12px; }
+#tech-radar .hl-rd2-h2 { margin: 2px 0 0; font-size: clamp(30px, 2.8vw, 42px); }
+#tech-radar .hl-rd2-sub { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.6; white-space: normal; text-wrap: pretty; }
+#tech-radar .hl-rd2-copy > .hl-body { margin: 6px 0 0; font-size: 14.5px; }
+#tech-radar .hl-rd2-legend { margin-top: 6px; }
+#tech-radar .hl-rd2-copy .hl-radar-go { margin: 4px 0 0; }
+#tech-radar .hl-rd2-scope.hl-rd2-view { min-height: 460px; }
+@media (max-width: 900px) { #tech-radar .hl-rd2-panel { grid-template-columns: 1fr; } #tech-radar .hl-rd2-scope.hl-rd2-view { min-height: 0; } #tech-radar .hl-rd2-copy { order: -1; } }
+/* Tech Radar legend, compact: three side-by-side stats (dots, number, stage), no descriptions */
+#tech-radar .hl-rd2-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 10px; border-top: 1px solid #ffffff17; border-bottom: 1px solid #ffffff17; }
+#tech-radar .hl-rd2-legend li { display: grid; grid-template-columns: 1fr; gap: 6px; align-items: start; padding: 14px 0 14px 16px; border-bottom: 0; }
+#tech-radar .hl-rd2-legend li:first-child { padding-left: 0; }
+#tech-radar .hl-rd2-legend li + li { border-left: 1px solid #ffffff17; }
+#tech-radar .hl-rd2-legend strong { font-size: 26px; line-height: 1; }
+#tech-radar .hl-rd2-legend span b { font-size: 13px; font-weight: 500; color: #c9c2d4; margin: 0; }
+/* Tech Radar: the live radar blends into the page (no card, edges fade into the background) */
+#tech-radar .hl-rd2-shot { border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 50%, transparent 100%); }
+#tech-radar .hl-rd2-shot-go { display: none; }
+/* content centred in the fold; the scroll cue is a compact single line under it */
+#tech-radar { justify-content: center; }
+#tech-radar .hl-scroll { display: inline-flex; align-items: center; justify-self: center; gap: 12px; margin: clamp(12px, 2.5vh, 28px) auto 0; padding: 6px 14px; width: max-content; }
+#tech-radar .hl-mouse { width: 20px; height: 32px; border-radius: 11px; border-width: 1.5px; box-shadow: none; }
+#tech-radar .hl-mouse i { top: 6px; width: 3px; height: 6px; margin-left: -1.5px; }
+#tech-radar .hl-scroll-text { display: inline-flex; align-items: baseline; gap: 10px; }
+#tech-radar .hl-scroll-text small { font-size: 10px; letter-spacing: 2px; }
+#tech-radar .hl-scroll-text > span { font-size: 14px; }
+#tech-radar .hl-chevs { display: none; }
+@media (max-width: 640px) { #tech-radar .hl-scroll { width: auto; } #tech-radar .hl-scroll-text { flex-direction: column; align-items: flex-start; gap: 2px; } }
+/* headings focused by the nav get no box around them */
+.hl-page h2[tabindex="-1"]:focus, .hl-page h1[tabindex="-1"]:focus { outline: none; }
+/* the live radar fades out on all four edges, so it blends into the page instead of sitting in a rectangle */
+#tech-radar .hl-rd2-shot {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-composite: intersect; }
+/* scroll cue: pinned to the centre bottom of the section; a small label over a thin line with a light running down it */
+#tech-radar { position: relative; padding-bottom: clamp(96px, 13vh, 132px); }
+.hl-scrollcue { position: absolute; left: 50%; bottom: clamp(20px, 3.5vh, 36px); translate: -50% 0; display: grid; justify-items: center; gap: 12px; text-decoration: none; color: #c9c2d4; }
+.hl-scrollcue-text { display: grid; justify-items: center; gap: 4px; font-size: 13px; letter-spacing: .3px; white-space: nowrap; transition: color .2s; }
+.hl-scrollcue-text small { font: 500 10px var(--mono, ui-monospace, monospace); letter-spacing: 2.4px; text-transform: uppercase; color: #ff9fdc; }
+.hl-scrollcue-line { position: relative; width: 1px; height: 44px; overflow: hidden; background: linear-gradient(#ffffff33, #ffffff0a); }
+.hl-scrollcue-line::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: linear-gradient(transparent, #ff9fdc, #fff); box-shadow: 0 0 6px #de0090;
+  animation: hl-scrollcue 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+.hl-scrollcue:hover .hl-scrollcue-text { color: #fff; }
+.hl-scrollcue:focus-visible { outline: 2px solid #de0090; outline-offset: 6px; border-radius: 8px; }
+@keyframes hl-scrollcue { 0% { top: -40%; } 100% { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hl-scrollcue-line::after { animation: none; top: 30%; } }
+/* radar: a gentler edge fade so the orbit lines around the globe stay visible */
+#tech-radar .hl-rd2-shot {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+/* scrolling settles each section in the middle of the screen (gently: tall sections still scroll freely) */
+.hl-page { scroll-snap-type: y proximity; }
+.hl-page .hl-hero { scroll-snap-align: start; }
+.hl-page .hl-section, .hl-page > .hl-footer { scroll-snap-align: center; }
+@media (prefers-reduced-motion: reduce) { .hl-page { scroll-snap-type: none; } }
+
+/* story open and close are driven by script (the planet flies between the list and the story), so the CSS entrance animations are off;
+   the dark background sits on the backdrop so it can fade while the planet flies */
+.hl-sv[open], .hl-sv.is-closing, .hl-sv[open] .hl-sv-ring, .hl-sv[open] .hl-sv-main { animation: none !important; }
+.hl-sv { background: transparent !important; }
+.hl-sv::backdrop { background: radial-gradient(28% 45% at 15% 52%, #2a1f12, #08070e 70%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hl-sv.is-discovery::backdrop { background: radial-gradient(28% 45% at 15% 52%, #0f2a27, #08070e 70%); }
+/* contact: the form on the left, the heading and description on the right (phones keep the description first) */
+@media (min-width: 1024px) {
+  .hl-page .hl-contact { grid-template-columns: minmax(0, 1.6fr) minmax(280px, .72fr); }
+  #contact .hl-contact > div:first-child { order: 2; }
+  #contact .hl-contact > .hl-form-card { order: 1; }
+}
+/* contact form, compact so it fits one screen on laptops and desktops: the four idea questions in a 2 × 2 grid,
+   tighter spacing, the value tiles in one row, smaller attachment and note */
+@media (min-width: 1024px) {
+  #contact.hl-section { min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(20px, 3vh, 36px); }
+  #contact .hl-form-card { padding: 20px 24px; }
+  #contact .hl-form { gap: 12px; }
+  #contact .hl-sawa { margin: 0; font-size: 12.5px; }
+  #contact .hl-q-group { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 10px; margin-top: 0; padding-top: 12px; }
+  #contact .hl-q-legend { grid-column: 1 / -1; margin-bottom: 4px; font-size: 13px; }
+  #contact .hl-q { grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; padding-bottom: 0; }
+  #contact .hl-q::before { display: none; }
+  #contact .hl-q .hl-q-n { width: 24px; height: 24px; margin-top: 10px; font-size: 11px; }
+  #contact .hl-q-box { padding: 9px 12px 6px; border-radius: 12px; }
+  #contact .hl-form .hl-q textarea { font-size: 13.5px; min-height: 2lh; max-height: 4lh; }
+  #contact .hl-form .hl-q textarea::placeholder { font-size: 12.5px; }
+  #contact .hl-field { gap: 6px; }
+  #contact .hl-form :is(input:not([type="checkbox"]):not([type="file"]), select) { height: 42px; }
+  #contact .hl-benefits .hl-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  #contact .hl-benefits .hl-tile-box { min-height: 62px; padding: 8px 4px; gap: 4px; }
+  #contact .hl-benefits .hl-tile-label { font-size: 11.5px; }
+  #contact .hl-file { padding-block: 8px; font-size: 13px; }
+  #contact .hl-teams-note { margin: 0; font-size: 12.5px; }
+  #contact .hl-segmented, #contact [data-seg] { margin: 0; }
+}
+/* "Describe your idea": one compact line, the hint inline beside it */
+#contact .hl-q-legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 2px; font-size: 13px; line-height: 1.3; }
+#contact .hl-q-legend span { display: inline; margin: 0; font-size: 12px; line-height: 1.3; color: #8f889d; }
+#contact .hl-q-group { padding-top: 10px; row-gap: 8px; }
+#contact .hl-q-box { padding: 7px 12px 4px; }
+#contact .hl-q .hl-q-label { font-size: 12px; }
+#contact .hl-form .hl-q textarea { padding: 2px 0 4px; }
+#contact .hl-q .hl-q-n { margin-top: 7px; }
+/* Type of value, compact: five slim chips in one row, icon beside the label */
+#contact .hl-benefits legend { font-size: 13px; }
+#contact .hl-benefits legend .hl-dim { font-size: 11.5px; }
+#contact .hl-benefits .hl-tiles { margin-top: 6px; gap: 6px; }
+#contact .hl-benefits .hl-tile-box { flex-direction: row; justify-content: center; align-items: center; gap: 6px; min-height: 0; height: 38px; padding: 0 8px; border-radius: 10px; }
+#contact .hl-benefits .hl-tile-box > svg.lucide { width: 15px; height: 15px; flex: none; }
+#contact .hl-benefits .hl-tile-label { font-size: 12px; white-space: nowrap; }
+#contact .hl-benefits .hl-tile-tick { top: -5px; inset-inline-end: -5px; margin: 0; width: 14px; height: 14px; }
+@media (max-width: 1023px) { #contact .hl-benefits .hl-tile-box { justify-content: flex-start; padding: 0 12px; } }
+/* contact: form and description centred in the fold */
+@media (min-width: 1024px) {
+  #contact .hl-contact { align-items: center; }
+  #contact .hl-contact > div:first-child { position: static; }
+}
+/* placeholders: smaller and faded */
+.hl-form :is(input, textarea)::placeholder, #contact .hl-form .hl-q textarea::placeholder { font-size: 12.5px !important; color: #ffffff4d !important; opacity: 1; }
+/* the SAWA profile line sits at the bottom of the form, under the submit button */
+.hl-form > .hl-sawa { order: 10; margin: 0; }
+.hl-form > .hl-teams-note { order: 11; }
+/* contact: snapping and in-page jumps leave room for the sticky header, so the form sits in the middle of the visible area */
+.hl-page { scroll-padding-top: 72px; }
+@media (min-width: 1024px) {
+  /* slimmer form so it fits between the header and the bottom of a laptop screen */
+  #contact .hl-form { gap: 10px; }
+  #contact [data-seg] [role="radio"], #contact .hl-segmented button { height: 34px; padding-inline: 14px; font-size: 13px; }
+  #contact .hl-form :is(input:not([type="checkbox"]):not([type="file"]), select) { height: 38px; font-size: 14px; }
+  #contact .hl-field-head label { font-size: 12.5px; }
+  #contact .hl-form .hl-q textarea { field-sizing: fixed; height: 2lh; min-height: 2lh; overflow: hidden; }
+  #contact .hl-form .hl-q textarea:focus, #contact .hl-form .hl-q textarea:not(:placeholder-shown) { overflow: auto; }
+  #contact .hl-benefits .hl-tile-box { height: 34px; }
+  #contact .hl-file { min-height: 36px; padding-block: 6px; }
+  #contact .hl-form button[type="submit"] { height: 40px; padding-inline: 18px; font-size: 14px; }
+  #contact .hl-form > .hl-sawa, #contact .hl-teams-note { font-size: 12px; }
+  #contact .hl-teams-note { padding-top: 8px; }
+}
+/* idea questions: the example text shows in full (boxes grow to fit it), boxes in a row match heights, more breathing room */
+@media (min-width: 1024px) {
+  #contact .hl-q-group { column-gap: 20px; row-gap: 14px; padding-top: 14px; }
+  #contact .hl-q-legend { margin-bottom: 6px; }
+  #contact .hl-q { align-items: stretch; }
+  #contact .hl-q-box { padding: 10px 14px 8px; align-content: start; }
+  #contact .hl-form .hl-q textarea { field-sizing: content; height: auto; min-height: calc(2lh + 4px); max-height: none; overflow: hidden; line-height: 1.5; padding: 4px 0 2px; box-sizing: content-box; }
+}
+/* SAWA line and Teams note in the right-hand column, under "How we evaluate ideas" */
+.hl-contact-notes { display: grid; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #ffffff17; }
+.hl-contact-notes .hl-sawa, .hl-contact-notes .hl-teams-note { margin: 0; padding: 0; border: 0; font-size: 13px; line-height: 1.5; color: #b9b2c6; }
+.hl-contact-notes .hl-sawa { display: flex; gap: 8px; align-items: flex-start; }
+.hl-contact-notes .hl-sawa svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+/* contact form: no card border */
+#contact .hl-form-card { border: 0 !important; box-shadow: none !important; }
+/* "Share an idea / Ask a question": the radar's collection-switch pill (rounded pill, glowing dot on the active option) */
+.hl-page .hl-seg[data-seg="intent"] { display: inline-flex; align-self: flex-start; gap: 2px; padding: 4px; height: auto;
+  border-radius: 999px !important; background: #ffffff08; border: 1px solid #ffffff1f; box-shadow: none; }
+.hl-page .hl-seg[data-seg="intent"]::before { display: none; }
+.hl-page .hl-seg[data-seg="intent"] > button { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px;
+  border-radius: 999px !important; background: none; color: #ffffffb3; font-size: 13.5px; font-weight: 500; box-shadow: none; }
+.hl-page .hl-seg[data-seg="intent"] > button:hover { color: #fff; background: #ffffff0d; }
+.hl-page .hl-seg[data-seg="intent"] > button[aria-checked="true"] { color: #fff; background: color-mix(in srgb, #de0090 20%, #ffffff08); }
+.hl-page .hl-seg[data-seg="intent"] > button[aria-checked="true"]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ff4fbf; box-shadow: 0 0 10px #de0090; }
+/* no divider above "Describe your idea" */
+.hl-form .hl-q-group { border-top: 0 !important; }
+
+/* idea form guidance: progress beside the submit button, what happens next under it */
+.hl-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.hl-progress { font-size: 13px; color: #b9b2c6; }
+.hl-progress::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #ffffff40; vertical-align: 1px; }
+.hl-progress.is-done { color: #8ee6b0; } .hl-progress.is-done::before { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.hl-next-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 12.5px; line-height: 1.5; color: #a7a1b2; }
+.hl-next-note svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: #ff9fdc; }
+.hl-next-note b { color: #e3dcec; font-weight: 600; }
+.hl-q-top { margin-top: 4px; }
+.hl-form select:has(option[value=""]:checked) { color: #ffffff59; }
+/* Type of value chips, modern toggle: no corner badge. When chosen, the chip fills with a soft pink tint and its icon swaps
+   to a check mark in place, so the choice reads at a glance */
+#contact .hl-benefits .hl-tile-tick { position: static; display: none; width: 15px; height: 15px; margin: 0; padding: 0; opacity: 1; scale: 1;
+  background: none !important; box-shadow: none !important; border-radius: 0; color: #ff9fdc; order: -1; }
+#contact .hl-benefits .hl-tile-tick svg.lucide { width: 15px; height: 15px; stroke-width: 3; color: #ff9fdc; }
+#contact .hl-benefits .hl-tile-opt input:checked + .hl-tile-box .hl-tile-tick { display: grid; place-items: center; }
+#contact .hl-benefits .hl-tile-opt input:checked + .hl-tile-box > svg.lucide { display: none; }
+#contact .hl-benefits .hl-tile-opt input:checked + .hl-tile-box { color: #fff; background: color-mix(in srgb, #de0090 16%, #ffffff05);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #de0090 65%, transparent); border-color: transparent; }
+#contact .hl-benefits .hl-tile-opt input:focus-visible + .hl-tile-box { outline: 2px solid #ff5cc0; outline-offset: 2px; }
+#contact .hl-benefits .hl-tile-box { transition: background .2s, box-shadow .2s, color .2s; }
+/* submit stays off until every required answer is in */
+.hl-form button[type="submit"]:disabled { opacity: .4; cursor: not-allowed; filter: saturate(.6); box-shadow: none; }
+.hl-form button[type="submit"]:disabled:hover { background: var(--page-primary-button, #de0090); }
+.hl-form button[type="submit"] { transition: opacity .25s, filter .25s; }
+/* SAWA line in the right column: plain text, no pill border */
+.hl-contact-notes .hl-sawa { border: 0 !important; box-shadow: none !important; background: none !important; border-radius: 0; padding: 0 !important; }
+/* form dropdowns: the site's styled dropdown (select.js) instead of the system menu, sized to match the inputs */
+.hl-form .hl-select:has(.ui-select) > svg.lucide { display: none; }
+.hl-form .ui-select-trigger { height: 38px; padding: 0 12px 0 14px; border-radius: 12px; font-size: 14px; background: #07040d; border: 1px solid var(--line, #ffffff1f); }
+.hl-form .ui-select-list { border-radius: 14px; }
+.hl-form .ui-select-option { font-size: 13.5px; }
+.hl-form .ui-select-option[aria-disabled="true"] { display: none; }
+.hl-form .ui-select:has(option[value=""]:checked) .ui-select-value { color: #ffffff59; font-size: 12.5px; }
+/* form dropdown list: inner padding, roomier options, the check mark on the chosen option's right, no white focus ring */
+.hl-form .ui-select-list { padding: 6px !important; display: grid; gap: 2px; outline: none; box-shadow: inset 0 0 0 1px #ffffff1a, 0 18px 40px #000a; }
+.hl-form .ui-select-list:focus, .hl-form .ui-select-list:focus-visible { outline: none; }
+.hl-form .ui-select-option { position: relative; display: flex !important; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 8px 12px !important; border-radius: 10px; }
+.hl-form .ui-select-option .ui-select-check { order: 2; position: static !important; margin: 0 0 0 auto; flex: none; }
+.hl-form .ui-select-option.is-active { background: #ffffff14; }
+.hl-form .ui-select-option[aria-selected="true"] { color: #fff; background: color-mix(in srgb, #de0090 14%, transparent); }
+.hl-form .hl-submit-row { margin-top: 14px; }
+/* Use case highlights: the painted canvas sky replaces the CSS star layers */
+#highlights { background: #07090b; }
+#highlights::before, #highlights::after { display: none !important; }
+#highlights > .hl-galaxy { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; display: block; }
+/* calmer sky so the text reads easily: the canvas is softened, and a gentle dark veil sits behind the heading and the stories */
+#highlights > .hl-galaxy { opacity: .6; }
+#highlights .hl-ul::before { content: ''; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; border-radius: 40px;
+  background: radial-gradient(70% 70% at 50% 50%, #07090bcc 0%, #07090b80 55%, transparent 100%); }
+/* contact: the form keeps its top edge when switching to "Ask a question" (no jump to the middle) */
+@media (min-width: 1024px) {
+  #contact.hl-section { justify-content: flex-start; padding-top: clamp(28px, 5vh, 56px); }
+  #contact .hl-contact { align-items: start; }
+}
+/* contact: the right column starts level with the form tabs (the form card has 20px of inner padding) */
+@media (min-width: 1024px) { #contact .hl-contact > div:first-child { padding-top: 20px; } }
+@media (min-width: 1024px) { #contact.hl-section { padding-top: clamp(56px, 9vh, 96px); } }
+.hl-next-note { font-size: 12px; gap: 6px; margin-top: -2px; } .hl-next-note svg { width: 13px; height: 13px; margin-top: 2px; }
+/* reply note on the submit line, pushed to the right */
+.hl-submit-row .hl-next-note { margin: 0 0 0 auto; align-items: center; }
+.hl-submit-row .hl-next-note svg { margin-top: 0; }
+
+/* moving deep-space sky (Use case highlights and Contact us): canvases bleed past the edges so the slow drift never shows an edge */
+#highlights, #contact { position: relative; isolation: isolate; overflow: hidden; }
+#contact { background: #07090b; }
+:is(#highlights, #contact) > .hl-galaxy { position: absolute; inset: -6% -8%; z-index: -2; width: 116%; height: 112%; pointer-events: none; display: block; opacity: .6;
+  animation: hl-sky-far 90s ease-in-out infinite alternate; animation-play-state: paused; }
+:is(#highlights, #contact) > .hl-galaxy.is-near { z-index: -1; opacity: .75; animation: hl-sky-near 60s ease-in-out infinite alternate; animation-play-state: paused; }
+:is(#highlights, #contact).sky-on > .hl-galaxy { animation-play-state: running; }
+@keyframes hl-sky-far { from { transform: translate(0, 0) scale(1); } to { transform: translate(-3%, -2%) scale(1.06); } }
+@keyframes hl-sky-near { from { transform: translate(0, 0) scale(1); } to { transform: translate(4%, 2.5%) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { :is(#highlights, #contact) > .hl-galaxy { animation: none !important; } }
+/* contact form: a slightly see-through dark panel over the moving sky (no blur) */
+#contact .hl-form-card { background: #0c0d12b3 !important; border-radius: 24px; }
+/* contact form rhythm: every label sits 10px above its input, and every group is 20px from the next */
+@media (min-width: 1024px) {
+  #contact .hl-form { gap: 20px; }
+  #contact .hl-field { display: grid; gap: 10px; }
+  #contact .hl-field-head { margin: 0; }
+  #contact .hl-q-group { margin: 0; padding-top: 0; row-gap: 10px; }
+  #contact .hl-q-legend { margin: 0; }
+  #contact .hl-q-group .hl-q:nth-of-type(n+3) { margin-top: 4px; }
+  #contact .hl-benefits legend { margin: 0; padding: 0; }
+  #contact .hl-benefits .hl-tiles { margin-top: 10px; }
+  #contact .hl-q-top { margin-top: 0; }
+  #contact .hl-form .hl-submit-row { margin-top: 4px; }
+}
+/* submit row: progress and reply note on the left, the Submit button on the right */
+.hl-form .hl-submit-row > button[type="submit"] { order: 3; margin-left: auto; }
+.hl-form .hl-submit-row .hl-progress { order: 1; }
+.hl-form .hl-submit-row .hl-next-note { order: 2; margin: 0 0 0 12px; }
+/* story close button, like the radar's: a soft round button, no ring, a clean white ✕ */
+.hl-sv .hl-sv-close { top: 20px; right: 20px; width: 56px; height: 56px; border: 0 !important; border-radius: 50% !important; background: #ffffff12 !important; box-shadow: none !important; color: #fff; outline: none; transition: background .2s; }
+.hl-sv .hl-sv-close:hover { background: #ffffff1f !important; }
+.hl-sv .hl-sv-close svg { width: 22px; height: 22px; stroke-width: 2; }
+.hl-sv .hl-sv-close:focus { outline: none; }
+.hl-sv .hl-sv-close:focus-visible { box-shadow: 0 0 0 2px #ffffff80 !important; }
+/* text links, one style everywhere: pink with an underline; brighter on hover */
+.hl-page :is(.hl-link, .hl-eval-link, .hl-teams-note a, .hl-more a, .hl-contact-notes a, .hl-body a, .hl-sub a, .hl-lede a),
+.hl-sv :is(p, li) a, .hl-evd :is(p, li) a {
+  color: #ff7ccf !important; text-decoration: underline !important; text-decoration-color: color-mix(in srgb, #ff7ccf 55%, transparent) !important;
+  text-decoration-thickness: 1px !important; text-underline-offset: 5px; font-weight: 500; }
+.hl-page :is(.hl-link, .hl-eval-link, .hl-teams-note a, .hl-more a, .hl-contact-notes a, .hl-body a, .hl-sub a, .hl-lede a):hover,
+.hl-sv :is(p, li) a:hover, .hl-evd :is(p, li) a:hover { color: #ffa3dd !important; text-decoration-color: #ffa3dd !important; }
+.hl-page :is(.hl-link, .hl-eval-link, .hl-teams-note a, .hl-contact-notes a) svg { color: currentColor; }

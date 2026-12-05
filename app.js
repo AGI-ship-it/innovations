@@ -1137,7 +1137,12 @@
     const target = orb.getBoundingClientRect();
     if (from.width && from.bottom > 0 && from.top < innerHeight) {
       const dx = from.left + from.width / 2 - (target.left + target.width / 2), dy = from.top + from.height / 2 - (target.top + target.height / 2);
-      orb.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / target.width})` }, { transform: 'none' }], { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)' });
+      // Scale by the visible spheres (the detail planet is drawn larger inside its box than the moon in the galaxy).
+      const fromSphere = source.closest('.moon-wrap')?.querySelector('.spin-globe')?.getBoundingClientRect(), toSphere = orb.querySelector('.spin-globe')?.getBoundingClientRect();
+      const k = fromSphere?.width && toSphere?.width ? fromSphere.width / toSphere.width : from.width / target.width;
+      orb.classList.add('is-flying');
+      orb.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${k})` }, { transform: 'none' }], { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)' })
+        .finished.then(() => orb.classList.remove('is-flying'), () => orb.classList.remove('is-flying'));
     } else {
       orb.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
     }
@@ -1163,7 +1168,11 @@
     cardPlanet.querySelectorAll('*').forEach(node => node.getAnimations().forEach(animation => animation.cancel()));
     const dx = from.left + from.width / 2 - (box.left + box.width / 2), dy = from.top + from.height / 2 - (box.top + box.height / 2);
     cardPlanet.querySelectorAll('.card-planet-caption, .card-curve').forEach(node => node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }));
-    orb.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${from.width / box.width})` }], { duration: 640, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' })
+    // Fly home by the visible spheres, so the planet lands exactly on its moon; the atmosphere arc fades out first.
+    const fromSphere = source?.closest('.moon-wrap')?.querySelector('.spin-globe')?.getBoundingClientRect(), orbSphere = orb.querySelector('.spin-globe')?.getBoundingClientRect();
+    const k = fromSphere?.width && orbSphere?.width ? fromSphere.width / orbSphere.width : from.width / box.width;
+    orb.classList.add('is-flying');
+    orb.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }], { duration: 720, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' })
       .finished.then(finish, finish);
   }
   window.addEventListener('resize', () => {
