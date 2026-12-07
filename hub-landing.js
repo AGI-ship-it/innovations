@@ -633,43 +633,157 @@
     ['discovery', 'users-round', 'Discovery session', 'Moves to a discovery session with a sponsor.'],
     ['bau', 'wrench', 'BAU delivery', 'Built through business-as-usual development or delivery.'],
     ['prototype', 'flask-conical', 'Prototype', 'The Hub builds a concept prototype.'],
-    ['pilot', 'rocket', 'Pilot', 'A time-boxed pilot to gather evidence on site.'],
-    ['stop', 'circle-slash', 'Not prioritised', 'Does not qualify for intake this time; we tell you why.'],
+    ['pilot', 'rocket', 'Pilot', 'A pilot to test the idea in practice.'],
+    ['stop', 'circle-slash', 'Not prioritised', 'Not prioritised, not validated, or does not qualify for intake.'],
   ];
   const evalBody = () => `
-    <ol class="hl-triage">${TRIAGE.map(t => `<li>${t}</li>`).join('')}</ol>
-    <p class="hl-body hl-dim hl-triage-note"><b>Intake gate:</b> top-down idea generation and exploration build a long list of ideas, and each is scored before it moves on.</p>
-    <div class="hl-scores">
-      <div class="hl-evd-score"><p class="hl-mono hl-dim">Business value score</p><p class="hl-body">Five value drivers, each scored 1 to 4.</p>
-        <ul class="hl-score-list">${VALUE_DRIVERS.map((v, i) => `<li><span class="hl-mono">P0${i + 1}</span>${v}</li>`).join('')}</ul></div>
-      <div class="hl-evd-score"><p class="hl-mono hl-dim">Feasibility score</p><p class="hl-body">Five parameters, each scored 1 to 4.</p>
-        <ul class="hl-score-list">${FEASIBILITY.map((v, i) => `<li><span class="hl-mono">F0${i + 1}</span>${v}</li>`).join('')}</ul></div>
-    </div>
-    <p class="hl-body hl-dim">Ideas high on both scores move fastest. The two scores together suggest one of five outcomes.</p>
-    <ul class="hl-eval-outcomes">${OUTCOMES.map(([cls, icon, name, text]) => `
-      <li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong></span><p>${text}</p></li>`).join('')}
-    </ul>
+    <p class="hl-evd-intro">Every idea follows the same path and is scored the same way, so you know where it stands and what happens next.</p>
+    <section class="hl-evd-sec" aria-labelledby="hl-evd-s1">
+      <h3 class="hl-evd-h" id="hl-evd-s1"><span class="hl-evd-n">1</span>How an idea moves</h3>
+      <ol class="hl-evd-funnel">${TRIAGE.map((t, k) => `<li class="${t === 'Intake' ? 'is-here' : ''}"><span class="hl-evd-seg" aria-hidden="true">${ic(['search', 'list-checks', 'filter', 'flask-conical', 'rocket'][k])}</span><span class="hl-evd-label">${t}</span>${t === 'Intake' ? '<small>Your idea starts here</small>' : ''}</li>`).join('')}</ol>
+      <p class="hl-evd-note">${ic('filter')}<span><b>Intake gate.</b> Ideas from across the business, plus top-down exploration, build a long list. Each one is scored before it moves on.</span></p>
+    </section>
+    <section class="hl-evd-sec" aria-labelledby="hl-evd-s2">
+      <h3 class="hl-evd-h" id="hl-evd-s2"><span class="hl-evd-n">2</span>How it’s scored</h3>
+      <div class="hl-evd-scores">
+        <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('trending-up')}<span><b>Business value</b><small>5 value drivers · each scored 1 to 4</small></span></p>
+          <ul>${VALUE_DRIVERS.map(v => `<li>${v}</li>`).join('')}</ul></div>
+        <span class="hl-evd-x" aria-hidden="true">×</span>
+        <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('wrench')}<span><b>Feasibility</b><small>5 parameters · each scored 1 to 4</small></span></p>
+          <ul>${FEASIBILITY.map(v => `<li>${v}</li>`).join('')}</ul></div>
+      </div>
+      <p class="hl-evd-note">${ic('sparkles')}<span>Ideas that score high on both move fastest.</span></p>
+    </section>
+    <section class="hl-evd-sec" aria-labelledby="hl-evd-s3">
+      <h3 class="hl-evd-h" id="hl-evd-s3"><span class="hl-evd-n">3</span>What can happen next</h3>
+      <ul class="hl-evd-outcomes">${OUTCOMES.map(([cls, icon, name, text]) => `
+        <li class="is-${cls}"><span class="hl-evd-o-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${text}</span></span></li>`).join('')}
+      </ul>
+    </section>
     <details class="hl-eval-more"><summary>Seven perspectives we use to review each idea</summary>
       <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
         <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
       </ul></details>
-    <p class="hl-eval-note"><span class="hl-wn-draft">To confirm</span> The scores suggest an outcome; the Hub team makes the decision after triage and tells you in Teams.</p>`;
+    <p class="hl-eval-note"><span class="hl-wn-draft">To confirm</span> The scores suggest an outcome; the Hub team makes the final decision and tells you in Teams.</p>`;
   const evaluate = () => `
     <div class="hl-wrap hl-eval hl-evd-inline" aria-labelledby="hl-eval-title">
       <div class="hl-eval-head">
         <p class="hl-mono hl-kicker">How we evaluate ideas</p>
-        <h3 id="hl-eval-title" class="hl-h3">Two scores. One decision.</h3>
+        <h3 id="hl-eval-title" class="hl-h3">What happens to your idea</h3>
       </div>
       ${evalBody()}
     </div>`;
   // The same content as a pop-up, opened from the line under "Submit idea"
+  // "What happens to your idea" pop-up: three tabs. The path (stages you can select), Try scoring (rate an idea 1 to 4 and
+  // see it on a value × feasibility grid), Outcomes. PROTOTYPE: the outcome suggested by the grid is an illustration; the
+  // cut-off (2.5) and the quadrant-to-outcome mapping follow the prioritisation sheet loosely and need confirming.
+  // Sources: op model triage (opportunities evaluated → register → intake → prototype → scaling) and Humza's notes, 4 Dec 2026.
+  const STAGES_INFO = [
+    ['search', 'Opportunities evaluated', 'Opportunities across the business are evaluated.'],
+    ['list-checks', 'Opportunity register', 'Evaluated opportunities are recorded in the opportunity register.'],
+    ['filter', 'Intake', 'The intake gate: top-down idea generation and exploration build a long list of ideas. Each idea is scored on business value and feasibility.'],
+    ['flask-conical', 'Prototype', 'The Hub builds a concept prototype fast. The pod then builds a system prototype on the target system, in about 2–3 weeks.'],
+    ['rocket', 'Scaling', 'The backlog of epics and features is tested and refined, the pod builds an MVP in about 2 months, and it moves to production.'],
+  ];
+  const stageCard = k => `<span class="hl-evd-detail-ic" aria-hidden="true">${ic(STAGES_INFO[k][0])}</span><span><small>Stage ${k + 1} of 5</small><strong>${STAGES_INFO[k][1]}</strong><p>${STAGES_INFO[k][2]}</p></span>
+    <span class="hl-evd-stepnav"><button type="button" data-evd-step="-1"${k === 0 ? ' disabled' : ''}>${ic('chevron-left')} ${k ? STAGES_INFO[k - 1][1] : 'Previous'}</button>
+      <button type="button" data-evd-step="1"${k === 4 ? ' disabled' : ''}>${k < 4 ? STAGES_INFO[k + 1][1] : 'Next'} ${ic('chevron-right')}</button></span>`;
+  // Scoring, from the AGFS prioritisation sheet (v0.2): four value drivers per set, five feasibility parameters, each 1–4,
+  // equal-weight averages, cut-offs 2.5 (value) and 2.6 (feasibility), four categories. Hints are the rubric's "what it evaluates".
+  const VALUE_SETS = {
+    internal: [['Cost & efficiency', 'Operational efficiency and cost reduction for AGFS teams or clients'], ['Resilience & agility', 'Less operational, safety, compliance and penalty risk; faster, better-informed decisions'],
+      ['Workforce', 'Experience, skills, safety and engagement of AGFS staff, especially the frontline'], ['Digital, data & AI', 'Moves AGFS up the digital maturity scale; reusable data, platforms or AI']],
+    service: [['Revenue', 'Grow revenue from clients, win new contracts or create new sellable services'], ['Client value & experience', 'The measurable outcome the client receives: cost, uptime, SLAs, experience, ESG data'],
+      ['Resilience & agility', 'Less SLA-penalty, safety, compliance and continuity risk on client contracts'], ['Digital, data & AI', 'Moves AGFS up the digital maturity scale; reusable data, platforms or AI']],
+  };
+  const FEAS_PARAMS = [['Strategic alignment', 'How directly it supports AGFS and Al Ghurair strategic priorities'], ['Adoption viability', 'The change, process and governance needed for users to adopt it'],
+    ['Technical complexity', 'Infrastructure, development and integration needed (4 means low complexity)'], ['Technology maturity', 'How mature the technology is for successful adoption'],
+    ['Data readiness', 'Whether the data is available, accessible and of good quality']];
+  const CATEGORIES = {
+    'Quick win': 'Fund and start now in the next 0–6 months; assign an owner and a measurable KPI.',
+    'Long-term invest': 'High value but needs foundations (data, platform, adoption or capex); put on the 12–24 month roadmap.',
+    'Consider for pilot': 'Easy to do but value unproven or narrow; run a small, time-boxed pilot on one site or team.',
+    'Deprioritise': 'Low value and hard to build today; park and revisit at the next annual review.',
+  };
+  const CUT_V = 2.5, CUT_F = 2.6;
+  const LEVELS = ['Low', 'Moderate', 'High', 'Very high'];
+  // Examples are real internal use cases from the prioritisation sheet (data.js): the top-ranked one in each category,
+  // with its actual scores. [category, value scores, feasibility scores, title, rank]
+  const EXAMPLES = ['Quick win', 'Long-term invest', 'Consider for pilot', 'Deprioritise'].map(cat => {
+    const u = (window.RADAR_DATA?.useCases || []).filter(x => x.collection === 'internal' && x.prioritisation?.category === cat && x.prioritisation.scores)
+      .sort((a, b) => a.prioritisation.rank - b.prioritisation.rank)[0];
+    const sc = u?.prioritisation.scores || {};
+    return [cat, ['P02 Cost & efficiency', 'P03 Resilience & agility', 'P04 Workforce', 'P05 Digital, data & AI'].map(k => sc[k] || 2),
+      ['Strategic alignment', 'Adoption viability', 'Technical complexity', 'Technology maturity', 'Data readiness'].map(k => sc[k] || 2), u?.title || '', u?.prioritisation.rank];
+  });
+  const scoreRow = (group, name, hint, i, v) => `<div class="hl-sc-row"><span class="hl-sc-name">${name}<button type="button" class="hl-sc-info" aria-label="${name}: ${hint}" data-tip="${hint}">${ic('info')}</button></span>
+    <span class="hl-sc-bars" role="radiogroup" aria-label="${name}" data-row="${group}-${i}" data-val="${v}">${[1, 2, 3, 4].map(n =>
+      `<button type="button" role="radio" aria-checked="${n === v}" aria-label="${n}, ${LEVELS[n - 1]}" data-score="${group}-${i}" data-v="${n}"${n <= v ? ' class="is-on"' : ''}></button>`).join('')}</span><b class="hl-sc-num">${v}</b></div>`;
+  const valueGroup = (set, vals) => `<p class="hl-sc-h">${ic('trending-up')} Business value <span>avg <b data-sc-avg2="v">${(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)}</b></span></p>
+    ${VALUE_SETS[set].map(([n, h], i) => scoreRow('v', n, h, i, vals[i])).join('')}`;
+  // Shown like a Use case highlight story: a planet on the left joined by the connector to the content on the right,
+  // one section at a time (the path, how it's scored, outcomes) with a 1 / 3 pager.
+  const EVD_SECTIONS = [['path', 'The path'], ['score', 'How it’s scored'], ['out', 'Outcomes']];
+  const meter = (g, i, v, name) => `<span class="hl-evd-meter" role="radiogroup" aria-label="${name}" data-mrow="${g}-${i}" data-val="${v}">${[1, 2, 3, 4].map(n =>
+    `<button type="button" role="radio" aria-checked="${n === v}" aria-label="${n} of 4" data-m="${g}-${i}" data-v="${n}"${n <= v ? ' class="is-on"' : ''}></button>`).join('')}<b>${v}</b></span>`;
+  const avgOf = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const fmt = n => (Math.round(n * 100) / 100).toString();
   const evalDialog = () => `
-    <div class="hl-evd-head">
-      <div><p class="hl-mono hl-kicker">How we evaluate ideas</p>
-        <h2 id="hl-evd-title" class="hl-h3">Two scores. One decision.</h2></div>
-      <button type="button" class="hl-square hl-evd-close" data-evd-close aria-label="Close">${ic('x')}</button>
+    <button type="button" class="hl-sv-close" data-evd-close aria-label="Close">${ic('x')}</button>
+    <aside class="hl-sv-side" aria-hidden="true">
+      <span class="hl-sv-ring"><span class="hl-pl is-veins hl-evd-planet"></span><i></i><i></i><i></i><span class="hl-sv-node"></span></span>
+      <span class="hl-sv-side-title">What happens to your idea</span>
+      <span class="hl-sv-side-tag">How we evaluate ideas</span>
+    </aside>
+    <span class="hl-sv-link" aria-hidden="true"><span class="hl-fork"></span></span>
+    <div class="hl-sv-main">
+      <div class="hl-sv-scroll">
+        <h2 id="hl-evd-title">What happens to your idea</h2>
+        <p class="hl-sv-sub">Every idea is scored on business value and feasibility. Follow its path, see how it’s scored, and where it could go next.</p>
+    <div class="hl-evd-panels">
+      <section class="hl-evd-panel" id="hl-evd-p-path" aria-labelledby="hl-evd-h-path"><h3 class="hl-sv-h" id="hl-evd-h-path"><span>The path</span></h3>
+        <div class="hl-evd-pathbar"><p class="hl-evd-hint">Select a stage, or play the whole journey.</p>
+          <button type="button" class="hl-evd-play" data-evd-play aria-pressed="false">${ic('play')}<span>Play journey</span></button></div>
+        <ol class="hl-evd-steps">${STAGES_INFO.map(([icon, name], k) => `<li><button type="button" data-evd-stage="${k}" aria-pressed="${k === 2}"${k === 2 ? ' class="is-here"' : ''}>
+          <span class="hl-evd-step-ic" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span>${k === 2 ? '<small>Your idea starts here</small>' : ''}</button></li>`).join('')}</ol>
+        <div class="hl-evd-detail" aria-live="polite">${stageCard(2)}</div>
+      </section>
+      <section class="hl-evd-panel" id="hl-evd-p-score" aria-labelledby="hl-evd-h-score" hidden><h3 class="hl-sv-h" id="hl-evd-h-score"><span>How it’s scored</span></h3>
+        <p class="hl-evd-hint">Every idea gets two scores. Each line is scored from 1 (low) to 4 (very high), and the scores are averaged.</p>
+        <p class="hl-evd-example" data-evd-ex>${ic('lightbulb')}<span>Worked example, a real use case: <b>${EXAMPLES[0][3]}</b>. Click the blocks to try your own scores.</span></p>
+        <div class="hl-evd-scores">
+          <div class="hl-evd-stack">
+          <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('trending-up')}<span><b>Business value</b><small>4 value drivers · each scored 1 to 4</small></span></p>
+            <ul>${VALUE_SETS.internal.map(([n, h], i) => `<li><span class="hl-evd-tipname" tabindex="0" data-tip="${h}">${n}</span>${meter('v', i, EXAMPLES[0][1][i], n)}</li>`).join('')}</ul>
+            <p class="hl-evd-cut">Average <b data-avg="v">${fmt(avgOf(EXAMPLES[0][1]))}</b> · high from 2.5 <em data-tag="v"></em></p></div>
+          <span class="hl-evd-x" aria-hidden="true">×</span>
+          <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('wrench')}<span><b>Feasibility</b><small>5 parameters · each scored 1 to 4</small></span></p>
+            <ul>${FEAS_PARAMS.map(([n, h], i) => `<li><span class="hl-evd-tipname" tabindex="0" data-tip="${h}">${n}</span>${meter('f', i, EXAMPLES[0][2][i], n)}</li>`).join('')}</ul>
+            <p class="hl-evd-cut">Average <b data-avg="f">${fmt(avgOf(EXAMPLES[0][2]))}</b> · high from 2.6 <em data-tag="f"></em></p></div>
+          </div>
+          <span class="hl-evd-x is-arrow" aria-hidden="true">${ic('arrow-right')}</span>
+          <div class="hl-evd-lands"><p class="hl-evd-card-h">${ic('layout-grid')}<span><b>Where it lands</b><small>4 categories</small></span></p>
+            <div class="hl-evd-quad">${[['Long-term invest', 'On the 12–24 month roadmap', '≥ 2.5', '< 2.6'], ['Quick win', 'Start in the next 0–6 months', '≥ 2.5', '≥ 2.6'], ['Deprioritise', 'Revisit at the annual review', '< 2.5', '< 2.6'], ['Consider for pilot', 'A small, time-boxed pilot', '< 2.5', '≥ 2.6']]
+              .map(([c, next, v, f]) => `<div class="hl-evd-cat is-${c.split(' ')[0].toLowerCase()}" data-cat="${c}" title="${CATEGORIES[c]}"><span class="hl-evd-here">Lands here</span><strong>${c}</strong><p>${next}</p><span class="hl-evd-rule"><em>Value ${v}</em><em>Feasibility ${f}</em></span></div>`).join('')}
+              <span class="hl-evd-quad-ax is-y">Value ↑ <b>high from 2.5</b></span><span class="hl-evd-quad-ax is-x">Feasibility → <b>high from 2.6</b></span>
+              <span class="hl-evd-qdot" data-qdot aria-hidden="true"></span></div></div>
+        </div>
+      </section>
+      <section class="hl-evd-panel" id="hl-evd-p-out" aria-labelledby="hl-evd-h-out" hidden><h3 class="hl-sv-h" id="hl-evd-h-out"><span>Outcomes</span></h3>
+        <p class="hl-evd-hint">After triage, the Hub team decides one of these outcomes for each idea.</p>
+        <ul class="hl-eval-outcomes hl-evd-ocards">${['Discovery session', 'BAU delivery', 'Prototype', 'Pilot', 'Not prioritised'].map(name => { const [cls, icon, , text] = OUTCOMES.find(o => o[2] === name);
+          return `<li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong></span><p>${text}</p></li>`; }).join('')}
+        </ul>
+        <details class="hl-eval-more"><summary>Seven perspectives we use to review each idea</summary>
+          <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
+            <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
+          </ul></details>
+      </section>
     </div>
-    ${evalBody()}`;
+        <p class="hl-evd-footnote">${ic('info')}<span>The scores suggest an outcome. The Hub team makes the final decision and tells you in Teams.</span></p>
+      </div>
+      <div class="hl-sv-pager"><button type="button" data-evd-move="-1" aria-label="Previous section">${ic('chevron-left')}</button><span data-evd-pos>1 / 3 · The path</span><button type="button" data-evd-move="1" aria-label="Next section">${ic('chevron-right')}</button></div>
+    </div>`;
   const contact = () => {
     const teams = view === 'teams';
     return `
@@ -681,8 +795,8 @@
             : 'Share your enquiry below and the Hub team will respond. Technology partners, startups and researchers welcome.'}</p>
           ${teams ? `<p class="hl-eval-line is-aside">${ic('scan-search')}<span>Every idea is scored on business value and feasibility.</span>
             <button type="button" class="hl-eval-link" data-act="eval-open" aria-haspopup="dialog">How we evaluate ideas ${ic('arrow-up-right')}</button></p>` : ''}
-          ${teams ? `<div class="hl-contact-notes"><p class="hl-sawa">${ic('shield-check')} Your SAWA profile fills in your name, business and team once you are signed in.</p>
-            <p class="hl-teams-note">For updates and sessions, <a href="${TEAMS_CHANNEL}" target="_blank" rel="noopener">join the Hub channel on Teams ${ic('arrow-up-right')}</a></p></div>` : ''}
+          ${teams ? `<div class="hl-contact-notes"><p class="hl-sawa">${ic('shield-check')}<span>Your SAWA profile fills in your name, business and team once you are signed in.</span></p>
+            <p class="hl-teams-note">${ic('users-round')}<span>For updates and sessions, join the Hub channel.</span><a href="${TEAMS_CHANNEL}" target="_blank" rel="noopener">Join on Teams ${ic('arrow-up-right')}</a></p></div>` : ''}
         </div>
         <div class="hl-card hl-form-card" data-slot="form">${form()}</div>
       </div>`; // "How we evaluate ideas" (evaluate()) is hidden for now; add ${teams ? evaluate() : ''} here to show it.
@@ -1145,8 +1259,101 @@
 
     /* "How we evaluate ideas" pop-up: grows out of its link and folds back into it on close */
     const evd = document.createElement('dialog');
-    evd.className = 'hl-evd'; evd.setAttribute('aria-labelledby', 'hl-evd-title');
+    evd.className = 'hl-evd hl-sv is-story'; evd.setAttribute('aria-labelledby', 'hl-evd-title');
     evd.innerHTML = evalDialog(); document.body.append(evd); paintIcons(evd);
+    const EVD_TABS = ['path', 'score', 'out'], EVD_NEXT = { path: 'Next: How it’s scored', score: 'Next: Outcomes', out: 'Got it' };
+    let evdTab = 'path', evdStage = 2, journeyTimer = null;
+    // The path: one stage at a time; stages already passed are marked, and the line fills up to the current one
+    function setStage(k) {
+      evdStage = k;
+      evd.querySelectorAll('[data-evd-stage]').forEach((b, i) => { b.setAttribute('aria-pressed', i === k); b.classList.toggle('is-done', i < k); });
+      evd.querySelector('.hl-evd-steps').style.setProperty('--prog', `${k / 4 * 80}%`);
+      const d = evd.querySelector('.hl-evd-detail'); d.innerHTML = stageCard(k); paintIcons(d);
+    }
+    function stopJourney() {
+      clearInterval(journeyTimer); journeyTimer = null;
+      const btn = evd.querySelector('[data-evd-play]'); if (!btn) return;
+      btn.setAttribute('aria-pressed', 'false'); btn.innerHTML = `${ic('play')}<span>Play journey</span>`; paintIcons(btn);
+    }
+    function playJourney() {
+      const btn = evd.querySelector('[data-evd-play]');
+      btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = `${ic('pause')}<span>Pause</span>`; paintIcons(btn);
+      setStage(0);
+      journeyTimer = setInterval(() => { if (evdStage >= 4) { stopJourney(); return; } setStage(evdStage + 1); }, reduced() ? 3200 : 2400);
+    }
+    const evdShowTab = id => {
+      if (id !== 'path') stopJourney();
+      evdTab = id;
+      evd.querySelectorAll('[data-evd-tab]').forEach(t => { const on = t.dataset.evdTab === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      evd.querySelectorAll('.hl-evd-panel').forEach(p => { p.hidden = p.id !== `hl-evd-p-${id}`; });
+      // How it's scored plays in order: value, ×, feasibility, then the four places an idea can land
+      const sp = evd.querySelector('#hl-evd-p-score');
+      if (id === 'score' && sp) { sp.classList.remove('is-playing'); void sp.offsetWidth; sp.classList.add('is-playing'); }
+      const k = EVD_TABS.indexOf(id), pos = evd.querySelector('[data-evd-pos]'); if (pos) pos.textContent = `${k + 1} / 3 · ${EVD_SECTIONS[k][1]}`;
+      evd.querySelector('.hl-sv-scroll')?.scrollTo(0, 0);
+    };
+    const evdScore = () => {
+      if (!evd.querySelector('[data-row]')) return;
+      const avg = g => { const vals = [...evd.querySelectorAll(`[data-row^="${g}-"]`)].map(r => +r.dataset.val); return vals.reduce((a, b) => a + b, 0) / vals.length; };
+      const v = avg('v'), f = avg('f');
+      evd.querySelectorAll('[data-sc-avg="v"], [data-sc-avg2="v"]').forEach(n => { n.textContent = v.toFixed(1); });
+      evd.querySelectorAll('[data-sc-avg="f"], [data-sc-avg2="f"]').forEach(n => { n.textContent = f.toFixed(1); });
+      const cat = v >= CUT_V && f >= CUT_F ? 'Quick win' : v >= CUT_V ? 'Long-term invest' : f >= CUT_F ? 'Consider for pilot' : 'Deprioritise';
+      evd.querySelector('[data-sc-out]').textContent = cat; evd.querySelector('[data-sc-desc]').textContent = CATEGORIES[cat];
+      const dot = evd.querySelector('[data-sc-dot]'); dot.style.left = `${(f - 1) / 3 * 100}%`; dot.style.bottom = `${(v - 1) / 3 * 100}%`;
+      evd.querySelectorAll('.hl-sc-q').forEach(q => q.classList.toggle('is-on', q.dataset.q === cat));
+    };
+    let valueSet = 'internal';
+    // Worked example: averages, High / Lower, the square it lands in, and a dot placed by its scores (the cut-offs sit on the middle lines)
+    const updateEval = () => {
+      const avg = g => { const rows = [...evd.querySelectorAll(`[data-mrow^="${g}-"]`)]; return rows.reduce((t, r) => t + +r.dataset.val, 0) / rows.length; };
+      const v = avg('v'), f = avg('f'), hv = v >= CUT_V, hf = f >= CUT_F;
+      [['v', v, hv], ['f', f, hf]].forEach(([g, n, hi]) => { const b = evd.querySelector(`[data-avg="${g}"]`), t = evd.querySelector(`[data-tag="${g}"]`);
+        if (b) b.textContent = fmt(n); if (t) { t.textContent = hi ? 'High' : 'Lower'; t.classList.toggle('is-hi', hi); } });
+      const cat = hv && hf ? 'Quick win' : hv ? 'Long-term invest' : hf ? 'Consider for pilot' : 'Deprioritise';
+      evd.querySelectorAll('[data-cat]').forEach(c => c.classList.toggle('is-example', c.dataset.cat === cat));
+      const x = f < CUT_F ? (f - 1) / (CUT_F - 1) * 50 : 50 + (f - CUT_F) / (4 - CUT_F) * 50, y = v < CUT_V ? (v - 1) / (CUT_V - 1) * 50 : 50 + (v - CUT_V) / (4 - CUT_V) * 50;
+      const dot = evd.querySelector('[data-qdot]'); if (dot) { dot.style.left = `${Math.min(96, Math.max(4, x))}%`; dot.style.bottom = `${Math.min(96, Math.max(4, y))}%`; }
+    };
+    updateEval();
+    // which real use case the scores come from (cleared once someone changes a score)
+    const showExample = (title, rank, cat) => { const n = evd.querySelector('[data-sc-example]'); if (!n) return;
+      n.innerHTML = title ? `<small>Real use case</small>${esc(title)}<span>Top-ranked ${cat.toLowerCase()} · #${rank} of ${(window.RADAR_DATA?.useCases || []).filter(x => x.collection === 'internal' && x.prioritisation).length} internal use cases</span>` : '<small>Your own scores</small>'; };
+    showExample(EXAMPLES[0][3], EXAMPLES[0][4], EXAMPLES[0][0]);
+    const renderValues = vals => { const g = evd.querySelector('[data-sc-value]'); g.innerHTML = valueGroup(valueSet, vals); paintIcons(g); };
+    const setRow = (row, val) => { row.dataset.val = val; row.querySelectorAll('button').forEach(b => { const n = +b.dataset.v; b.classList.toggle('is-on', n <= val); b.setAttribute('aria-checked', n === val); });
+      row.parentElement.querySelector('.hl-sc-num').textContent = val; };
+    evdScore();
+    evd.addEventListener('click', e => {
+      const mv = e.target.closest('[data-evd-move]'); if (mv) { const i = (EVD_TABS.indexOf(evdTab) + +mv.dataset.evdMove + 3) % 3; evdShowTab(EVD_TABS[i]); return; }
+      const tab = e.target.closest('[data-evd-tab]'); if (tab) { evdShowTab(tab.dataset.evdTab); return; }
+      const stage = e.target.closest('[data-evd-stage]');
+      if (stage) { stopJourney(); setStage(+stage.dataset.evdStage); return; }
+      const step = e.target.closest('[data-evd-step]');
+      if (step) { stopJourney(); setStage(Math.max(0, Math.min(4, evdStage + +step.dataset.evdStep))); return; }
+      if (e.target.closest('[data-evd-play]')) { journeyTimer ? stopJourney() : playJourney(); return; }
+      const mb = e.target.closest('[data-m]');
+      if (mb) { const row = mb.parentElement, val = +mb.dataset.v; row.dataset.val = val;
+        row.querySelectorAll('button').forEach(b => { const n = +b.dataset.v; b.classList.toggle('is-on', n <= val); b.setAttribute('aria-checked', n === val); });
+        row.querySelector('b').textContent = val;
+        const ex = evd.querySelector('[data-evd-ex] span'); if (ex) ex.innerHTML = 'Your own scores. Click the blocks to change them.';
+        updateEval(); return; }
+      const pick = e.target.closest('[data-score]');
+      if (pick) { setRow(pick.parentElement, +pick.dataset.v); evd.querySelectorAll('[data-sc-ex]').forEach(b => b.setAttribute('aria-pressed', 'false')); showExample(); evdScore(); return; }
+      const ex = e.target.closest('[data-sc-ex]');
+      if (ex) { const [cat, vs, fs, title, rank] = EXAMPLES[+ex.dataset.scEx]; showExample(title, rank, cat);
+        evd.querySelectorAll('[data-sc-ex]').forEach(b => b.setAttribute('aria-pressed', b === ex));
+        vs.forEach((n, i) => setRow(evd.querySelector(`[data-row="v-${i}"]`), n)); fs.forEach((n, i) => setRow(evd.querySelector(`[data-row="f-${i}"]`), n)); evdScore(); return; }
+      const setBtn = e.target.closest('[data-sc-set]');
+      if (setBtn && setBtn.dataset.scSet !== valueSet) { const vals = [0, 1, 2, 3].map(i => +evd.querySelector(`[data-row="v-${i}"]`).dataset.val); valueSet = setBtn.dataset.scSet; renderValues(vals); evdScore(); return; }
+      if (e.target.closest('[data-evd-goto="out"]')) { evdShowTab('out'); return; }
+      if (e.target.closest('[data-evd-next]')) { const i = EVD_TABS.indexOf(evdTab); if (i === EVD_TABS.length - 1) closeEval(); else evdShowTab(EVD_TABS[i + 1]); }
+    });
+    evd.addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight'].includes(e.key) && !e.target.closest('input, textarea, [data-evd-stage], .hl-sc-bars')) { const i = (EVD_TABS.indexOf(evdTab) + (e.key === 'ArrowRight' ? 1 : -1) + 3) % 3; evdShowTab(EVD_TABS[i]); return; }
+      const tab = e.target.closest('[data-evd-tab]'); if (!tab || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const i = (EVD_TABS.indexOf(tab.dataset.evdTab) + (e.key === 'ArrowRight' ? 1 : -1) + 3) % 3; evdShowTab(EVD_TABS[i]); evd.querySelector(`[data-evd-tab="${EVD_TABS[i]}"]`).focus();
+    });
     let evdAnim = null, evdFrom = null;
     const evdMotion = () => !reduced() && innerWidth > 760;
     const evdFold = () => {
@@ -1156,7 +1363,8 @@
       return `inset(${ct(b.top - r.top)}px ${cl(r.right - b.right)}px ${ct(r.bottom - b.bottom)}px ${cl(b.left - r.left)}px round 12px)`;
     };
     function openEval(from) {
-      evdFrom = from; evdAnim?.cancel(); evd.showModal(); evd.scrollTop = 0;
+      evdFrom = from; evdAnim?.cancel(); stopJourney(); evdShowTab('path'); setStage(2); evd.showModal(); evd.scrollTop = 0;
+      setTimeout(() => drawCurveIn(evd), evdMotion() ? 560 : 0);
       if (!evdMotion()) return;
       evdAnim = evd.animate([{ clipPath: evdFold(), opacity: .5 }, { clipPath: 'inset(0 0 0 0 round 22px)', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
       try { evd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, pseudoElement: '::backdrop' }); } catch { /* no ::backdrop animation */ }
@@ -1186,13 +1394,14 @@
        edge and fade out. It draws itself in, then a pulse of light travels along it and ripples keep pulsing from the dot. */
     const SVG = 'http://www.w3.org/2000/svg';
     const svgEl = (tag, attrs) => { const n = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
-    function drawStoryCurve() {
-      if (!story.open || storyFlying) return;
-      story.querySelector('.hl-sv-curve')?.remove();
-      const ring = story.querySelector('.hl-sv-ring'), main = story.querySelector('.hl-sv-main');
+    function drawStoryCurve() { if (!storyFlying) drawCurveIn(story); }
+    function drawCurveIn(dlg) {
+      if (!dlg.open) return;
+      dlg.querySelector('.hl-sv-curve')?.remove();
+      const ring = dlg.querySelector('.hl-sv-ring'), main = dlg.querySelector('.hl-sv-main');
       if (!ring || !main || innerWidth <= 900) return;
       // Layout positions (not the on-screen boxes), so the opening animations of the ring and the content don't throw them off.
-      const pos = n => { let x = 0, y = 0; for (let o = n; o && o !== story; o = o.offsetParent) { x += o.offsetLeft; y += o.offsetTop; } return { x, y }; };
+      const pos = n => { let x = 0, y = 0; for (let o = n; o && o !== dlg; o = o.offsetParent) { x += o.offsetLeft; y += o.offsetTop; } return { x, y }; };
       const rp = pos(ring), mp = pos(main);
       const mb = { left: mp.x, top: mp.y, bottom: mp.y + main.offsetHeight };
       const a = { x: rp.x + ring.offsetWidth, y: rp.y + ring.offsetHeight / 2 }, bx = mb.left + 4, r = 46;
@@ -1210,10 +1419,10 @@
       [['up', a.y - r, mb.top + 34], ['down', a.y + r, mb.bottom - 34]].forEach(([dir, from, to]) =>
         link.append(svgEl('path', { class: `curve-tail is-${dir}`, pathLength: '1000', stroke: `url(#hl-tail-${dir})`, d: `M${bx} ${from} L${bx} ${to}` })));
       [0, 1, 2].forEach(k => { const ring = svgEl('circle', { class: 'curve-ripple', cx: a.x, cy: a.y, r: 7 }); ring.style.animationDelay = `${k * .8}s`; link.append(ring); });
-      story.append(link);
+      dlg.append(link);
       void link.getBoundingClientRect(); link.classList.add('is-live');
     }
-    addEventListener('resize', () => { if (story.open) drawStoryCurve(); });
+    addEventListener('resize', () => { if (story.open) drawStoryCurve(); if (evd?.open) drawCurveIn(evd); });
     const showStory = i => { storyAt = (i + STORIES.length) % STORIES.length; story.innerHTML = storyPage(STORIES[storyAt], storyAt); story.classList.toggle('is-discovery', STORIES[storyAt].status === 'In discovery'); paintIcons(story); requestAnimationFrame(drawStoryCurve); };
     // The planet flies between its row in the list and the story, like a use case in the radar.
     const rowPlanet = () => page.querySelector(`.hl-ul-row[data-story="${STORIES[storyAt].id}"] .hl-pl`);

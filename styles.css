@@ -3793,3 +3793,12 @@ aside.planet-preview:has(.pc-hint) { cursor: pointer; }
 /* the use case planet's atmosphere arc fades while the planet flies out of, or back into, the galaxy */
 :root:root .card-planet-orb::before { transition: opacity .25s ease; }
 :root:root .card-planet-orb.is-flying::before { opacity: 0 !important; }
+/* use case screen planet: lit from the left, the shadow on the right side; the atmosphere arc on the lit left edge */
+:root:root .card-planet-orb .orb-shade, :root:root .card-planet-orb.is-emerging .orb-shade {
+  background: linear-gradient(90deg, transparent 0%, transparent 42%, #00000059 55%, #000000c7 68%, #000000f2 84%), radial-gradient(55% 60% at 22% 38%, #ffffff2e, transparent 70%) !important; }
+:root:root .card-planet-orb::before { inset: 9% 11% 9% 9% !important; rotate: 8deg;
+  -webkit-mask: linear-gradient(90deg, #000 36%, transparent 48%) !important; mask: linear-gradient(90deg, #000 36%, transparent 48%) !important; }
+/* ===== One light direction for every planet (5 Dec 2026): lit from the left, the shadow on the right side.
+   --shade-angle points at the night side; family-map.js sets it per planet from the centre, so it is fixed here. ===== */
+:root:root, :root:root .family-map, :root:root [style*="--shade-angle"], :root:root .family-world, :root:root .usecase-moon,
+:root:root .universe-world, :root:root .service-sun, :root:root .family-centre, :root:root .card-planet-orb { --shade-angle: 90deg !important; }
