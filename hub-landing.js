@@ -195,8 +195,28 @@
   const STORIES = [
     { id: 'prospect-to-lead', status: 'Concept prototype', planet: 'clouds', title: 'Prospect to Lead Automation', sub: 'Commercial & Bidding · Dynamics 365 + AI',
       source: 'Built from the AGFS and Tech Incubation Hub co-creation workshop, November 2026.',
-      teaser: 'Tenders found and turned into Dynamics leads the same day, instead of a manual daily search.',
-      points: ['Co-designed with business development, commercial and operations', 'AI turns every tender into a Dynamics lead the same day'],
+      teaser: 'AGFS searches around 70 tender portals manually every day and still risks missing good opportunities. A new AI prototype turns each tender email into a qualified sales lead and could add an estimated AED 13.5M of new contracts a year.',
+      headline: 'Every tender in time: how AI turns tender emails into qualified leads at AGFS',
+      standfirst: 'Public and private clients across the UAE publish facility management tenders every day. The Al Ghurair Tech Incubation Hub worked with AG Facilities Solutions (AGFS) to make sure the right ones are found, reviewed and approved in time.',
+      article: [
+        ['The challenge', 'triangle-alert', [
+          'Today a Bid Analyst in Business Development checks around 70 tender portals and the tender links that clients send by email. This search takes about five hours a day.',
+          'Each relevant tender is then summarised manually and sent by email to the Operations head of the service line for review. Only after a reply does the Bid Analyst type the details into the sales system as a new lead.',
+          'This way of working creates three problems. Tenders published after the daily check are seen late and some are missed altogether. Approvals wait in email inboxes with no agreed response time and this leaves less time to prepare a strong bid. Decisions also depend on individual reviewers so similar tenders can receive different answers.']],
+        ['What the technology does', 'cpu', [
+          'The Hub built a working prototype that connects the tender mailbox in Microsoft Outlook to the sales system in Microsoft Dynamics 365. When a tender email arrives the solution creates a draft lead automatically and attaches the tender documents.',
+          'Artificial intelligence then reads the documents in English or Arabic and writes a short summary of the scope. It picks out key dates, tender fees and confidentiality agreements and records them as tracked actions. It also checks each tender against agreed qualification criteria and suggests a priority.',
+          'People stay in control. The Bid Analyst reviews and corrects every AI suggestion before the lead is saved. A Commercial leader approves the tender for bidding in the same system. A shared tracker follows up every approval with reminders. Approved tenders then pass straight to the bidding team.']],
+        ['The expected value', 'trending-up', [
+          'AGFS business leaders estimated the value in a workshop in November 2026. They expect that around 30 tenders that are missed today would be found in time each year. At a win rate of about 15% and an average contract value of AED 3M this could add an estimated AED 13.5M of new contracts a year.',
+          'The solution should also cut the time to turn a new tender into an approved lead from two and a half days to one day. This gives the bidding team an extra day and a half to prepare each bid. It should also free around 625 hours of screening time a year for higher-value bid work.']]],
+      problems: [['search-x', 'Tenders seen late', 'Tenders published after the daily check are seen late and some are missed altogether.'],
+        ['hourglass', 'Approvals wait', 'Approvals wait in email inboxes with no agreed response time.'],
+        ['scale', 'Different answers', 'Decisions depend on individual reviewers, so similar tenders can receive different answers.']],
+      flow: [['mail', 'Tender email arrives', 'Outlook'], ['file-plus', 'Draft lead created', 'Dynamics 365'], ['sparkles', 'AI summary & priority', 'English or Arabic'],
+        ['user-check', 'Bid Analyst reviews', 'People stay in control'], ['badge-check', 'Commercial leader approves', 'Same system'], ['send', 'Bidding team', 'Straight hand-off']],
+      figures: [['AED 13.5M', 'new contracts a year'], ['1 day', 'from tender to approved lead, down from 2.5'], ['625 hours', 'of screening time freed a year']],
+      points: ['AI turns each tender email into a qualified sales lead', 'Could add an estimated AED 13.5M of new contracts a year'],
       what: 'Every new AGFS contract starts as a tender. Today one bid analyst finds them by hand: 11 key portals are checked from a diary each day at 3 pm, and about 40% of prospects arrive as emailed links. Finds go into an Excel tracker, documents sit on a local drive, details are retyped for the service-line head, and approval waits on email before the lead is typed into Dynamics 365. Some tenders are seen late, and some are missed.',
       workshop: 'We didn’t design this for the business. We designed it with them. In a 2.5-hour co-creation workshop, the people who live this process every day — business development, commercial and operations — walked the printed workflow, added what we had missed on sticky notes, voted on the pain points, built the future flow lane by lane and put their own numbers into the value equations.',
       photos: [['p2l-vote', 'Voting on pain points'], ['p2l-tobe', 'Designing the to-be flow'],
@@ -241,7 +261,7 @@
             <span class="hl-ul-body">
               <span class="hl-ul-status">${st.status}</span>
               <strong>${st.title}</strong>
-              <span class="hl-ul-text">${st.teaser}</span>
+              <span class="hl-ul-text" data-full="${st.teaser}"><span>${st.teaser}</span></span>
             </span>
             <span class="hl-ul-read"><b>2 min</b><span>read</span></span>
             <span class="hl-ul-go" aria-hidden="true">${ic('arrow-up-right')}</span>
@@ -259,9 +279,18 @@
     <span class="hl-sv-link" aria-hidden="true"><span class="hl-fork"></span></span>
     <div class="hl-sv-main">
       <div class="hl-sv-scroll">
-        <h2 id="hl-story-title">${st.title}</h2>
+        <h2 id="hl-story-title">${st.headline || st.title}</h2>
         <p class="hl-sv-sub">${st.sub}</p>
-        ${st.soon ? `<div class="hl-sv-soon"><span class="hl-sv-pill is-status">${st.status}</span><h3>Coming soon</h3><p>This story is being written. Check back soon.</p></div>` : `
+        ${st.article ? `
+        <p class="hl-sv-standfirst">${st.standfirst}</p>
+        ${st.photos ? `<figure class="hl-sv-strip"><div>${st.photos.map(([src, cap]) => `<img src="assets/landing/stories/${src}.jpg" alt="${cap}" title="${cap}">`).join('')}</div>
+          <figcaption>${ic('users-round')} From the co-creation workshop with business development, commercial and operations, November 2026</figcaption></figure>` : ''}
+        ${st.article.map(([h, icon, paras], k) => `<section><h3 class="hl-sv-h"><span class="hl-sv-hi">${ic(icon)}${h}</span>${k === 0 ? `<span class="hl-sv-h-aside"><span class="hl-sv-pill is-status">${st.status}</span><span class="hl-sv-pill">${ic('clock')} 2 min read</span></span>` : k === 2 ? '<span class="hl-sv-h-aside"><span class="hl-sv-pill">Estimate</span></span>' : ''}</h3>
+          ${paras.map(t => `<p class="hl-sv-lead">${t}</p>`).join('')}
+          ${k === 0 ? `<ul class="hl-sv-probs">${st.problems.map(([i2, t, d]) => `<li><span class="hl-sv-ic">${ic(i2)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}
+          ${k === 1 ? `<ol class="hl-sv-flow">${st.flow.map(([i2, t, d]) => `<li><span class="hl-sv-ic">${ic(i2)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>` : ''}
+          ${k === 2 ? `<ul class="hl-sv-figs">${st.figures.map(([n, l], j) => `<li><span class="hl-sv-ic">${ic(['trending-up', 'clock', 'hourglass'][j])}</span><b>${n}</b><span>${l}</span></li>`).join('')}</ul>` : ''}</section>`).join('')}
+` : st.soon ? `<div class="hl-sv-soon"><span class="hl-sv-pill is-status">${st.status}</span><h3>Coming soon</h3><p>This story is being written. Check back soon.</p></div>` : `
         ${st.source ? `<p class="hl-story-draft hl-sv-source">${ic('users-round')} ${st.source}</p>` : `<p class="hl-story-draft"><span class="hl-wn-draft">Draft</span> ${st.id === 'variable-work-order' ? 'Placeholder until the story is written.' : 'Draft from the discovery deck.'}</p>`}
         <section><h3 class="hl-sv-h"><span>The use case</span><span class="hl-sv-h-aside"><span class="hl-sv-pill is-status">${st.status}</span><span class="hl-sv-pill">${ic('clock')} 2 min read</span></span></h3><p class="hl-sv-lead">${st.what}</p></section>
         ${st.workshop ? `<section><h3 class="hl-sv-h"><span>Co-created with the business</span><span class="hl-sv-h-aside"><span class="hl-sv-pill">${ic('users-round')} Workshop · 2.5 hours</span></span></h3><p class="hl-sv-lead">${st.workshop}</p>
@@ -944,6 +973,8 @@
     const ulWrap = page.querySelector('.hl-ul');
     if (ulWrap) {
       const NS = 'http://www.w3.org/2000/svg';
+      const markClamped = () => ulWrap.querySelectorAll('.hl-ul-text').forEach(t => { const inner = t.firstElementChild; t.classList.toggle('is-clamped', !!inner && inner.scrollHeight > inner.clientHeight + 1); });
+      markClamped(); addEventListener('resize', markClamped);
       const drawLinks = () => {
         ulWrap.querySelector('.hl-ul-links')?.remove();
         if (innerWidth <= 1000) return;
