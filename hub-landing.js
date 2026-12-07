@@ -749,8 +749,7 @@
         <div class="hl-evd-detail" aria-live="polite">${stageCard(2)}</div>
       </section>
       <section class="hl-evd-panel" id="hl-evd-p-score" aria-labelledby="hl-evd-h-score" hidden><h3 class="hl-sv-h" id="hl-evd-h-score"><span>How it’s scored</span></h3>
-        <p class="hl-evd-hint">Every idea gets two scores. Each line is scored from 1 (low) to 4 (very high), and the scores are averaged.</p>
-        <p class="hl-evd-example" data-evd-ex>${ic('lightbulb')}<span>Worked example, a real use case: <b>${EXAMPLES[0][3]}</b>. Click the blocks to try your own scores.</span></p>
+        <p class="hl-evd-example" data-evd-ex>${ic('lightbulb')}<span>Each line is scored 1 (low) to 4 (very high) and averaged. Example: <b>${EXAMPLES[0][3]}</b>. Click the blocks to try your own.</span></p>
         <div class="hl-evd-scores">
           <div class="hl-evd-stack">
           <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('trending-up')}<span><b>Business value</b><small>4 value drivers · each scored 1 to 4</small></span></p>
@@ -1336,7 +1335,7 @@
       if (mb) { const row = mb.parentElement, val = +mb.dataset.v; row.dataset.val = val;
         row.querySelectorAll('button').forEach(b => { const n = +b.dataset.v; b.classList.toggle('is-on', n <= val); b.setAttribute('aria-checked', n === val); });
         row.querySelector('b').textContent = val;
-        const ex = evd.querySelector('[data-evd-ex] span'); if (ex) ex.innerHTML = 'Your own scores. Click the blocks to change them.';
+        const ex = evd.querySelector('[data-evd-ex] span'); if (ex) ex.innerHTML = 'Each line is scored 1 (low) to 4 (very high) and averaged. These are your own scores; click the blocks to change them.';
         updateEval(); return; }
       const pick = e.target.closest('[data-score]');
       if (pick) { setRow(pick.parentElement, +pick.dataset.v); evd.querySelectorAll('[data-sc-ex]').forEach(b => b.setAttribute('aria-pressed', 'false')); showExample(); evdScore(); return; }

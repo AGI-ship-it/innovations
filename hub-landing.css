@@ -4075,3 +4075,13 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-evd-quad-ax.is-y { left: 0 !important; top: auto !important; bottom: -20px !important; translate: none !important; rotate: none !important; }
 .hl-evd-quad-ax.is-x { left: auto !important; right: 0 !important; bottom: -20px !important; text-align: right !important; }
 .hl-evd-quad-ax.is-y::first-letter { }
+/* card title icons: a plain 16px icon (no tile) */
+.hl-evd .hl-evd-card-h { gap: 8px !important; }
+.hl-evd .hl-evd-card-h > svg { width: 16px !important; height: 16px !important; padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: #ff9ad8; }
+.hl-evd .hl-evd-card > ul, .hl-evd .hl-evd-card > .hl-evd-cut { margin-left: 24px !important; }
+/* list bullets and title icons in neutral grey, not pink */
+.hl-evd .hl-evd-card li::before { background: #ffffff59 !important; box-shadow: none !important; }
+.hl-evd .hl-evd-card-h > svg { color: #c9c2d4 !important; }
+/* category squares: smaller description, closer to its title */
+.hl-evd-lands .hl-evd-quad .hl-evd-cat p { font-size: 11px !important; line-height: 1.45 !important; margin-top: 0 !important; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat { gap: 2px !important; }
