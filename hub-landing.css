@@ -4164,3 +4164,6 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
   #hl-evd-p-score .hl-evd-stack { min-width: 0; }
   #hl-evd-p-score .hl-evd-x.is-arrow { width: 52px; height: 52px; margin: 0 -6px !important; justify-self: start; }
 }
+/* rule chips never spill out of a square: they wrap onto a second line when the square is narrow */
+.hl-evd-lands .hl-evd-quad .hl-evd-cat .hl-evd-rule { flex-wrap: wrap !important; max-width: calc(100% - 16px); row-gap: 5px !important; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat .hl-evd-rule em { white-space: nowrap; font-size: 10.5px !important; padding: 2px 7px !important; }
