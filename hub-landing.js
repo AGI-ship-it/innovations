@@ -748,8 +748,7 @@
           <span class="hl-evd-step-ic" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span>${k === 2 ? '<small>Your idea starts here</small>' : ''}</button></li>`).join('')}</ol>
         <div class="hl-evd-detail" aria-live="polite">${stageCard(2)}</div>
       </section>
-      <section class="hl-evd-panel" id="hl-evd-p-score" aria-labelledby="hl-evd-h-score" hidden><h3 class="hl-sv-h" id="hl-evd-h-score"><span>How it’s scored</span></h3>
-        <p class="hl-evd-example" data-evd-ex>${ic('lightbulb')}<span>Each line is scored 1 (low) to 4 (very high) and averaged. Example: <b>${EXAMPLES[0][3]}</b>. Click the blocks to try your own.</span></p>
+      <section class="hl-evd-panel" id="hl-evd-p-score" aria-labelledby="hl-evd-h-score" hidden><h3 class="hl-sv-h" id="hl-evd-h-score"><span>How it’s scored <button type="button" class="hl-sc-info hl-evd-h-info" data-evd-ex aria-label="Each line is scored 1 (low) to 4 (very high) and averaged. Example: ${EXAMPLES[0][3]}. Click the blocks to try your own." data-tip="Each line is scored 1 (low) to 4 (very high) and averaged. Example: ${EXAMPLES[0][3]}. Click the blocks to try your own.">${ic('info')}</button></span></h3>
         <div class="hl-evd-scores">
           <div class="hl-evd-stack">
           <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('trending-up')}<span><b>Business value</b><small>4 value drivers · each scored 1 to 4</small></span></p>
@@ -763,7 +762,7 @@
           <span class="hl-evd-x is-arrow" aria-hidden="true">${ic('arrow-right')}</span>
           <div class="hl-evd-lands"><p class="hl-evd-card-h">${ic('layout-grid')}<span><b>Where it lands</b><small>4 categories</small></span></p>
             <div class="hl-evd-quad">${[['Long-term invest', 'On the 12–24 month roadmap', '≥ 2.5', '< 2.6'], ['Quick win', 'Start in the next 0–6 months', '≥ 2.5', '≥ 2.6'], ['Deprioritise', 'Revisit at the annual review', '< 2.5', '< 2.6'], ['Consider for pilot', 'A small, time-boxed pilot', '< 2.5', '≥ 2.6']]
-              .map(([c, next, v, f]) => `<div class="hl-evd-cat is-${c.split(' ')[0].toLowerCase()}" data-cat="${c}" title="${CATEGORIES[c]}"><span class="hl-evd-here">Lands here</span><strong>${c}</strong><p>${next}</p><span class="hl-evd-rule"><em>Value ${v}</em><em>Feasibility ${f}</em></span></div>`).join('')}
+              .map(([c, next, v, f]) => `<div class="hl-evd-cat is-${c.split(' ')[0].toLowerCase()}" data-cat="${c}"><span class="hl-evd-here">Lands here</span><strong>${c}</strong><p>${next}</p><span class="hl-evd-rule"><em>Value ${v}</em><em>Feasibility ${f}</em></span></div>`).join('')}
               <span class="hl-evd-quad-ax is-y">Value ↑ <b>high from 2.5</b></span><span class="hl-evd-quad-ax is-x">Feasibility → <b>high from 2.6</b></span>
               <span class="hl-evd-qdot" data-qdot aria-hidden="true"></span></div></div>
         </div>
@@ -1335,7 +1334,7 @@
       if (mb) { const row = mb.parentElement, val = +mb.dataset.v; row.dataset.val = val;
         row.querySelectorAll('button').forEach(b => { const n = +b.dataset.v; b.classList.toggle('is-on', n <= val); b.setAttribute('aria-checked', n === val); });
         row.querySelector('b').textContent = val;
-        const ex = evd.querySelector('[data-evd-ex] span'); if (ex) ex.innerHTML = 'Each line is scored 1 (low) to 4 (very high) and averaged. These are your own scores; click the blocks to change them.';
+        const ex = evd.querySelector('[data-evd-ex]'); if (ex) { const t = 'Each line is scored 1 (low) to 4 (very high) and averaged. These are your own scores; click the blocks to change them.'; ex.dataset.tip = t; ex.setAttribute('aria-label', t); }
         updateEval(); return; }
       const pick = e.target.closest('[data-score]');
       if (pick) { setRow(pick.parentElement, +pick.dataset.v); evd.querySelectorAll('[data-sc-ex]').forEach(b => b.setAttribute('aria-pressed', 'false')); showExample(); evdScore(); return; }

@@ -4085,3 +4085,82 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 /* category squares: smaller description, closer to its title */
 .hl-evd-lands .hl-evd-quad .hl-evd-cat p { font-size: 11px !important; line-height: 1.45 !important; margin-top: 0 !important; }
 .hl-evd-lands .hl-evd-quad .hl-evd-cat { gap: 2px !important; }
+/* score lists: more room between rows */
+.hl-evd .hl-evd-stack .hl-evd-card ul { gap: 12px !important; }
+.hl-evd .hl-evd-card li { padding: 2px 0; }
+/* info icon beside "How it's scored": the explanation and example sit in its tooltip (opens below) */
+.hl-sv-h .hl-evd-h-info { display: inline-grid; vertical-align: -3px; margin-left: 6px; width: 18px; height: 18px; color: #a7a1b2; }
+.hl-sv-h .hl-evd-h-info svg { width: 15px; height: 15px; }
+.hl-sv-h .hl-evd-h-info::after { bottom: auto !important; top: calc(100% + 8px); left: 0 !important; translate: 0 -4px !important; max-width: 340px !important;
+  font: 400 12.5px/1.5 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+.hl-sv-h .hl-evd-h-info:hover::after, .hl-sv-h .hl-evd-h-info:focus-visible::after { translate: 0 0 !important; }
+/* where it lands: the 2 × 2 grid fills the whole card height (matching the stacked score cards on the left) */
+#hl-evd-p-score .hl-evd-lands { display: flex !important; flex-direction: column; }
+#hl-evd-p-score .hl-evd-lands > .hl-evd-quad { flex: 1 1 auto; grid-template-rows: 1fr 1fr; align-content: stretch; }
+#hl-evd-p-score .hl-evd-lands .hl-evd-quad .hl-evd-cat { min-height: 0 !important; height: 100%; }
+/* rule chips on one line */
+.hl-evd-rule { flex-wrap: nowrap !important; gap: 5px !important; }
+.hl-evd-rule em { padding: 2px 8px !important; font-size: 11px !important; letter-spacing: -.2px; }
+/* layout fix: narrower score cards on the left, a wider "Where it lands"; the squares can never spill out of their card */
+#hl-evd-p-score .hl-evd-scores { grid-template-columns: minmax(250px, .8fr) auto minmax(0, 1.7fr) !important; }
+#hl-evd-p-score .hl-evd-lands { min-width: 0; overflow: hidden; }
+#hl-evd-p-score .hl-evd-lands > .hl-evd-quad { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; min-width: 0; }
+#hl-evd-p-score .hl-evd-lands .hl-evd-quad .hl-evd-cat { min-width: 0; padding: 16px !important; }
+.hl-evd-rule { margin-left: 16px !important; }
+.hl-evd .hl-evd-stack .hl-evd-card li > span:first-child { min-width: 0; }
+@media (max-width: 1180px) { .hl-evd-rule { flex-wrap: wrap !important; } }
+/* score list names: 11px on one line; the bullet back in front of the name (not over it) */
+.hl-evd .hl-evd-stack .hl-evd-card li { padding: 2px 0 2px 16px !important; }
+.hl-evd .hl-evd-stack .hl-evd-card li > .hl-evd-tipname { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-evd .hl-evd-stack .hl-evd-card li::before { top: 50% !important; margin-top: -2.5px; }
+.hl-evd .hl-evd-stack .hl-evd-card li > .hl-evd-tipname { overflow: visible !important; text-overflow: clip !important; }
+/* "Where it lands" squares: a faint galaxy in each, drifting slowly (fine stars plus a soft glow in the category colour) */
+.hl-evd-lands .hl-evd-quad .hl-evd-cat { position: relative; overflow: hidden; isolation: isolate; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat::before, .hl-evd-lands .hl-evd-quad .hl-evd-cat::after {
+  content: ''; position: absolute; inset: -30%; z-index: 0; pointer-events: none; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat::before {
+  background-image:
+    radial-gradient(1px 1px at 12px 18px, #ffffffcc, transparent), radial-gradient(1px 1px at 64px 52px, #ffffff8c, transparent),
+    radial-gradient(1.4px 1.4px at 110px 24px, #fff, transparent), radial-gradient(1px 1px at 150px 88px, #ffffff99, transparent),
+    radial-gradient(1px 1px at 36px 96px, #ffffffb3, transparent), radial-gradient(1.2px 1.2px at 96px 120px, #ffffffd9, transparent),
+    radial-gradient(1px 1px at 170px 140px, #ffffff80, transparent), radial-gradient(1px 1px at 8px 150px, #ffffffa6, transparent);
+  background-size: 180px 160px; opacity: .45; animation: hl-cat-drift 40s linear infinite; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat::after {
+  background: radial-gradient(45% 55% at 70% 70%, color-mix(in srgb, var(--k) 16%, transparent), transparent 70%),
+              radial-gradient(60% 30% at 30% 40%, #ffffff08, transparent 70%);
+  animation: hl-cat-glow 18s ease-in-out infinite alternate; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat:nth-child(2)::before { animation-duration: 46s; animation-direction: reverse; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat:nth-child(3)::before { animation-duration: 52s; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat:nth-child(4)::before { animation-duration: 44s; animation-direction: reverse; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat:nth-child(2)::after { animation-delay: -6s; } .hl-evd-lands .hl-evd-quad .hl-evd-cat:nth-child(3)::after { animation-delay: -12s; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat.is-example::before { opacity: .7; }
+@keyframes hl-cat-drift { from { translate: 0 0; } to { translate: -180px -160px; } }
+@keyframes hl-cat-glow { from { translate: -6% -4%; scale: 1; } to { translate: 6% 4%; scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) { .hl-evd-lands .hl-evd-quad .hl-evd-cat::before, .hl-evd-lands .hl-evd-quad .hl-evd-cat::after { animation: none; } }
+/* keep the moving dot between the galaxy and the text (no separate stacking per square) */
+.hl-evd-lands .hl-evd-quad .hl-evd-cat { isolation: auto !important; }
+/* score cards: more breathing room (title → list → average) */
+.hl-evd .hl-evd-stack .hl-evd-card { padding: 24px 26px !important; }
+.hl-evd .hl-evd-stack .hl-evd-card > .hl-evd-card-h { margin-bottom: 16px !important; }
+.hl-evd .hl-evd-stack .hl-evd-card > .hl-evd-cut { margin-top: 20px !important; padding-top: 14px; border-top: 1px solid #ffffff0d; }
+#hl-evd-p-score .hl-evd-scores { column-gap: 22px !important; }
+#hl-evd-p-score .hl-evd-lands { padding: 24px 26px !important; }
+/* arrow between the columns: a chevron in its own lane, never over a card */
+#hl-evd-p-score .hl-evd-x.is-arrow { position: static !important; display: grid; place-items: center; width: 24px; margin: 0 !important; padding: 0 !important; translate: none !important; align-self: center; justify-self: center; color: #8f889b; }
+#hl-evd-p-score .hl-evd-x.is-arrow svg { width: 20px; height: 20px; stroke-width: 2; }
+/* arrow: a pink round badge bridging the gap, overlapping both columns' edges */
+#hl-evd-p-score .hl-evd-x.is-arrow { position: relative !important; z-index: 3; width: 40px; height: 40px; margin: 0 -30px !important; border-radius: 50%;
+  background: #de0090; color: #fff; box-shadow: 0 0 0 6px #0b0a10, 0 0 22px #de009066; }
+#hl-evd-p-score .hl-evd-x.is-arrow svg { width: 20px; height: 20px; stroke-width: 2.4; }
+@media (max-width: 900px) { #hl-evd-p-score .hl-evd-x.is-arrow { margin: -22px auto !important; } }
+/* centre the badge exactly on the gap: a 16px lane, the 40px badge overlapping 12px into each side */
+#hl-evd-p-score .hl-evd-scores { column-gap: 0 !important; }
+#hl-evd-p-score .hl-evd-x.is-arrow { margin: 0 -12px !important; justify-self: start; color: #fff !important; }
+#hl-evd-p-score .hl-evd-x.is-arrow svg { color: #fff !important; stroke: #fff !important; }
+@media (max-width: 900px) { #hl-evd-p-score .hl-evd-scores { row-gap: 16px !important; } #hl-evd-p-score .hl-evd-x.is-arrow { margin: -12px auto !important; justify-self: center; } }
+/* clean gap: a fixed 40px lane between the columns (cards never overlap), the 52px badge overlaps 6px into each card */
+@media (min-width: 901px) {
+  #hl-evd-p-score .hl-evd-scores { grid-template-columns: minmax(300px, .85fr) 40px minmax(0, 1.7fr) !important; column-gap: 0 !important; }
+  #hl-evd-p-score .hl-evd-stack { min-width: 0; }
+  #hl-evd-p-score .hl-evd-x.is-arrow { width: 52px; height: 52px; margin: 0 -6px !important; justify-self: start; }
+}
