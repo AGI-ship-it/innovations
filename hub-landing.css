@@ -4431,3 +4431,5 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-svc-saturn { top: calc(-1 * clamp(70px, 6vw, 110px)) !important; right: calc(-1 * clamp(80px, 7vw, 130px)) !important; width: clamp(240px, 22vw, 340px) !important; }
 .hl-svc-galaxy { top: -26% !important; right: -36% !important; }
 @media (max-width: 760px) { .hl-svc-saturn { width: 180px !important; top: -50px !important; right: -70px !important; } }
+/* more room between the three table columns */
+.hl-svc-colh, .hl-svc-row { column-gap: clamp(40px, 4.5vw, 72px) !important; }

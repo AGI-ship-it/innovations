@@ -112,8 +112,8 @@
           <h1 id="hl-hero-title" class="hl-display"><span class="hl-line">Turning innovative ideas</span> <span class="hl-line"><em>into</em> high value prototypes</span></h1>
           <p class="hl-lede">We discover, validate & prototype ideas for business problems by applying proven & emerging technologies across Al Ghurair businesses through a rapid tech incubation cycle.</p>
           <div class="hl-actions">
-            <a href="#about" class="lp-primary hl-btn" data-to="about">Our services ${ic('arrow-down')}</a>
-            <a href="#team" class="lp-ghost hl-btn" data-to="team">Our team ${ic('arrow-down')}</a>
+            <a href="#about" class="lp-primary hl-btn" data-to="about">Our services ${ic('chevron-down')}</a>
+            <a href="#team" class="lp-ghost hl-btn" data-to="team">Our team ${ic('chevron-down')}</a>
           </div>
         </div>
         <div class="hl-clock" data-slot="kpis">${kpis()}</div>
@@ -499,7 +499,7 @@
   const ideaCta = () => view === 'teams' ? `
           <div class="hl-card hl-idea">
             <div><p class="hl-h3">Have an idea?</p><p class="hl-body">Tell us the problem. We’ll take it from Discovery.</p></div>
-            <button type="button" class="lp-primary hl-btn" data-act="idea">Share your idea ${ic('arrow-down')}</button>
+            <button type="button" class="lp-primary hl-btn" data-act="idea">Share your idea ${ic('chevron-down')}</button>
           </div>`
         : `<p class="hl-body hl-more">Want to work with the Hub? <a href="#contact" class="hl-link" data-to="contact">Contact us ${ic('arrow-right')}</a></p>`;
   const team = () => `
