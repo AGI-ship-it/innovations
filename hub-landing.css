@@ -4227,3 +4227,207 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 /* contact heading: two lines ("Bring us a question / or an idea.") */
 #hl-contact-title { max-width: none !important; white-space: nowrap; font-size: clamp(26px, 2.4vw, 34px) !important; }
 @media (max-width: 560px) { #hl-contact-title { white-space: normal; } }
+/* contact: the form panel now shows its own background, so the right column starts level with the panel top edge */
+@media (min-width: 1024px) { #contact .hl-contact > div:first-child { padding-top: 0 !important; } #contact .hl-contact { align-items: start !important; } }
+
+/* ===== Services (Teams view): the four stages as a path of tabs, like "The path"; Discovery selected in pink; Back / Next */
+.hl-svc-steps { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; margin: 56px 0 0 !important; --prog: 0%; }
+.hl-svc-steps::before { left: 12.5% !important; right: 12.5% !important; top: 23px !important; }
+.hl-svc-steps::after { left: 12.5% !important; top: 23px !important; background: #de0090 !important; box-shadow: 0 0 8px #de009088 !important; }
+.hl-svc-steps .hl-evd-step-l { font-size: 14.5px; }
+.hl-svc-steps small { color: #a7a1b2 !important; font-size: 12px; }
+.hl-svc-steps button[aria-pressed="true"] small { color: #ff9ad8 !important; }
+.hl-svc-steps button[aria-pressed="true"] .hl-evd-step-ic { background: #de0090 !important; color: #fff !important; box-shadow: 0 0 0 5px #de009026, 0 0 18px #de009088 !important; }
+.hl-svc-steps button.is-done .hl-evd-step-ic { background: #1d1220 !important; color: #ff9fdc !important; box-shadow: inset 0 0 0 1.5px #de0090 !important; }
+.hl-svc-panel { margin-top: 28px; }
+.hl-svc-card { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; padding: 22px 24px; border-radius: 16px; background: #ffffff08; }
+.hl-svc-card .hl-evd-detail-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #de009022; color: #ff9ad8; }
+.hl-svc-card .hl-evd-detail-ic svg { width: 20px; height: 20px; }
+.hl-svc-card-t { display: grid; gap: 4px; }
+.hl-svc-card-t small { font-size: 12px; color: #ff9ad8; letter-spacing: .02em; }
+.hl-svc-card-t strong { font: 700 20px/1.25 var(--title, Outfit, sans-serif); color: #fff; }
+.hl-svc-card-t p { margin: 2px 0 0; font-size: 14px; color: #c9c2d4; }
+.hl-svc-out { grid-column: 2; margin: 8px 0 0; font-size: 13.5px; color: #e9e4f1; }
+.hl-svc-out .hl-mono { margin-right: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.hl-svc-panel .hl-acc-items { margin-top: 14px; }
+.hl-svc-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid #ffffff12; }
+.hl-svc-nav .hl-btn { display: inline-flex; align-items: center; gap: 8px; }
+.hl-svc-nav .hl-btn svg { width: 16px; height: 16px; }
+.hl-svc-nav .hl-btn[disabled] { opacity: .35; pointer-events: none; }
+.hl-svc-nav .lp-ghost span { color: #a7a1b2; }
+@media (max-width: 760px) { .hl-svc-steps::after { display: none; } .hl-svc-card { grid-template-columns: 1fr; } .hl-svc-out { grid-column: 1; } .hl-svc-nav .lp-ghost span { display: none; } }
+/* Services tabs keep the chevron bar design; the selected stage is pink */
+.hl-svc-tabs { margin-top: 56px !important; }
+.hl-svc-tabs > li > button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.hl-svc-tabs .hl-stage-obj { display: block; color: #a7a1b2; transition: color .2s; }
+.hl-svc-tabs .hl-stage-bar { color: #c9c2d4; transition: color .2s; }
+.hl-svc-tabs .hl-stage-bar::before { transition: background .2s, box-shadow .2s; }
+.hl-svc-tabs button:hover .hl-stage-bar::before { background: #ffffff24; }
+.hl-svc-tabs button:hover .hl-stage-obj { color: #e9e4f1; }
+.hl-svc-tabs button[aria-pressed="true"] .hl-stage-bar { color: #fff; }
+.hl-svc-tabs button[aria-pressed="true"] .hl-stage-bar::before { background: #de0090; }
+.hl-svc-tabs button[aria-pressed="true"] .hl-stage-bar .hl-dim { color: #ffd1ee; }
+.hl-svc-tabs button[aria-pressed="true"] .hl-stage-obj { color: #fff; }
+.hl-svc-tabs button:focus-visible { outline: none; } .hl-svc-tabs button:focus-visible .hl-stage-bar::before { background: #ffffff2e; }
+.hl-svc-tabs button[aria-pressed="true"]:focus-visible .hl-stage-bar::before { background: #f01aa3; }
+@media (max-width: 1023px) { .hl-svc-tabs { grid-template-columns: repeat(2, 1fr) !important; gap: 16px 12px !important; } .hl-svc-tabs .hl-stage-obj { margin-top: 10px; font-size: 15px; } }
+/* Services: every capability of the selected stage shown open (no accordion) */
+.hl-svc-caps { display: grid; gap: 12px; margin-top: 14px; }
+.hl-svc-cap { padding: 20px 24px; border-radius: 14px; background: #ffffff06; box-shadow: inset 0 0 0 1px #ffffff10; }
+.hl-svc-cap h4 { margin: 0 0 14px; font: 600 16px/1.3 var(--title, Outfit, sans-serif); color: #fff; }
+.hl-svc-cap .hl-cap-grid { margin: 0; }
+/* ===== Services, compact (fits one fold): a slim stage strip, capability cards side by side, tighter spacing */
+.hl-svc-tabs { margin-top: 32px !important; }
+.hl-svc-tabs .hl-stage-obj { margin-top: 12px !important; font-size: 16px !important; }
+.hl-svc-panel { margin-top: 20px; }
+.hl-svc-card { grid-template-columns: auto 1fr auto; align-items: center; gap: 0 14px; padding: 12px 18px; border-radius: 12px; }
+.hl-svc-card .hl-evd-detail-ic { width: 34px; height: 34px; border-radius: 10px; }
+.hl-svc-card .hl-evd-detail-ic svg { width: 17px; height: 17px; }
+.hl-svc-card-t { display: block; }
+.hl-svc-card-t small { display: none; }
+.hl-svc-card-t strong { display: inline; font-size: 16px; margin-right: 10px; }
+.hl-svc-card-t p { display: inline; margin: 0; font-size: 13.5px; }
+.hl-svc-out { grid-column: 3; margin: 0; font-size: 13px; white-space: nowrap; }
+.hl-svc-caps { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.hl-svc-cap { padding: 16px 18px; border-radius: 12px; }
+.hl-svc-cap h4 { margin: 0 0 10px; font-size: 15px; }
+.hl-svc-cap .hl-cap-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+.hl-svc-cap .hl-cap-grid > div { padding: 0 !important; border: 0 !important; }
+.hl-svc-cap .hl-cap-grid dt { margin: 0 0 3px; font-size: 10.5px !important; letter-spacing: .08em; text-transform: uppercase; color: #8f889b; }
+.hl-svc-cap .hl-cap-grid dd { margin: 0; font-size: 13px !important; line-height: 1.45; color: #d8d2e2; }
+.hl-svc-cap .hl-cap-grid dd ul { margin: 0; padding-left: 16px; }
+.hl-svc-nav { margin-top: 14px; padding-top: 12px; }
+.hl-svc-nav .hl-btn { padding-block: 9px; }
+@media (max-width: 900px) { .hl-svc-card { grid-template-columns: auto 1fr; } .hl-svc-out { grid-column: 1 / -1; margin-top: 8px; white-space: normal; } }
+/* tabs: the chevrons run edge to edge (an old rule padded each tab's right side, so Handover stopped short of the panel edge) */
+.hl-stages.hl-svc-tabs > li > button { padding: 0 !important; }
+.hl-svc-tabs .hl-stage-obj { padding-inline: 8px 24px; }
+.hl-svc-tabs > li:last-child .hl-stage-bar { margin-inline-end: 0; }
+/* Services capabilities in the familiar pattern: a title row, then When to engage · Deliverables · Approach in three columns. Always open, no toggle */
+.hl-svc-caps { grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 8px !important; }
+.hl-svc-cap { padding: 16px 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; border-bottom: 1px solid #ffffff12; }
+.hl-svc-cap:last-child { border-bottom: 0; }
+.hl-svc-cap h4 { margin: 0 0 10px !important; font: 500 15px/1.3 Inter, system-ui, sans-serif !important; color: #fff; }
+.hl-svc-cap .hl-cap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; }
+.hl-svc-cap .hl-cap-grid dt { font: 600 13px/1.3 Inter, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; color: #fff !important; margin-bottom: 6px !important; }
+.hl-svc-cap .hl-cap-grid dd { font-size: 13.5px !important; color: #a7a1b2 !important; }
+.hl-svc-cap .hl-cap-grid dd ul { list-style: none; padding: 0 !important; display: grid; gap: 4px; }
+@media (max-width: 760px) { .hl-svc-cap .hl-cap-grid { grid-template-columns: 1fr !important; gap: 10px !important; } }
+/* Services: column titles once at the top (When to engage · Deliverables · Approach); each capability is a row under them */
+.hl-svc-colh, .hl-svc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hl-svc-colh { padding: 0 0 10px; border-bottom: 1px solid #ffffff1f; font: 600 13px/1.3 Inter, system-ui, sans-serif; color: #fff; }
+.hl-svc-row { margin: 0; }
+.hl-svc-row dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hl-svc-row dd { margin: 0; font-size: 13.5px; line-height: 1.5; color: #a7a1b2; }
+.hl-svc-row dd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hl-svc-cap h4 { margin-bottom: 8px !important; }
+@media (max-width: 760px) { .hl-svc-colh { display: none; } .hl-svc-row { grid-template-columns: 1fr; gap: 8px; }
+  .hl-svc-row dt { position: static; width: auto; height: auto; clip: auto; font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 2px; } }
+/* tabs: objective closer to its bar */
+.hl-svc-tabs .hl-stage-obj { margin-top: 8px !important; }
+/* rows: the same space above every capability (the first one had 8px extra) */
+.hl-svc-panel .hl-svc-caps { margin-top: 0 !important; }
+.hl-svc-panel .hl-svc-cap { padding: 14px 0 !important; }
+/* deliverables use the same line spacing as the other columns */
+.hl-svc-row dd, .hl-svc-row dd li { font-size: 13.5px !important; line-height: 20px !important; }
+.hl-svc-row dd ul { gap: 0 !important; }
+.hl-svc-row dd li { margin: 0 !important; padding: 0 !important; }
+.hl-svc-row > div { align-self: start; }
+.hl-svc-panel { margin-top: 36px !important; }
+/* table header: a line above as well as below */
+.hl-svc-colh { border-top: 1px solid #ffffff1f; padding-top: 12px !important; }
+/* Our services: switching tabs changes the section's height; snap it by its top (not its centre) so it stays put */
+.hl-page #about.hl-section { scroll-snap-align: start; scroll-margin-top: 72px; }
+/* ===== Our services: space elements behind the content (a large planet top right with orbit rings, a small moon, a comet, a sparse star layer) */
+#about.hl-section { position: relative; overflow: hidden; isolation: isolate; }
+#about > .hl-wrap { position: relative; z-index: 1; }
+.hl-svc-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hl-svc-planet { position: absolute; top: -140px; right: -120px; width: clamp(300px, 30vw, 460px); aspect-ratio: 1; border-radius: 50%;
+  background: url('assets/planets/natural/slate-bands.jpg') 0 0 / 200% 100% repeat-x; filter: saturate(.8) brightness(.8);
+  box-shadow: inset -60px -30px 90px #000e, inset 14px 10px 30px #c4a7ff33, 0 0 80px -10px #7c3aed40; opacity: .55; animation: hl-pl-turn 120s linear infinite; }
+.hl-svc-planet::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #ffffff22, transparent 45%), radial-gradient(circle at 75% 78%, #000c, transparent 62%); }
+.hl-svc-orbit { position: absolute; top: calc(-140px + clamp(300px, 30vw, 460px) / 2); right: calc(-120px + clamp(300px, 30vw, 460px) / 2); width: clamp(560px, 56vw, 860px); aspect-ratio: 2.4;
+  border: 1px solid #ffffff14; border-radius: 50%; translate: 50% -50%; rotate: -14deg; }
+.hl-svc-orbit.is-2 { width: clamp(760px, 76vw, 1180px); border-color: #ffffff0b; border-style: dashed; rotate: -18deg; }
+.hl-svc-moon { position: absolute; bottom: 14%; left: -40px; width: 120px; aspect-ratio: 1; border-radius: 50%; opacity: .45;
+  background: url('assets/planets/natural/ash.jpg') 0 0 / 200% 100% repeat-x; box-shadow: inset -26px -14px 34px #000e, inset 6px 4px 12px #ffffff22; animation: hl-pl-turn 90s linear infinite reverse; }
+.hl-svc-comet { position: absolute; top: 22%; left: 8%; width: 160px; height: 2px; border-radius: 2px; rotate: -24deg; opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffffffaa 85%, #fff); box-shadow: 0 0 10px #ffffff80; animation: hl-svc-comet 14s ease-in 3s infinite; }
+@keyframes hl-svc-comet { 0% { opacity: 0; translate: -120px 60px; } 6% { opacity: .9; } 14% { opacity: 0; translate: 320px -150px; } 100% { opacity: 0; translate: 320px -150px; } }
+.hl-svc-stars { position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(1px 1px at 8% 30%, #fff, transparent), radial-gradient(1px 1px at 22% 78%, #ffffffb3, transparent), radial-gradient(1.4px 1.4px at 46% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 64%, #ffffff99, transparent), radial-gradient(1.2px 1.2px at 81% 88%, #fff, transparent), radial-gradient(1px 1px at 92% 46%, #ffffffb3, transparent),
+    radial-gradient(1px 1px at 35% 52%, #ffffff80, transparent), radial-gradient(1px 1px at 55% 92%, #ffffffa6, transparent), radial-gradient(1.2px 1.2px at 14% 8%, #ffffffcc, transparent);
+  animation: hl-svc-twinkle 6s ease-in-out infinite alternate; }
+@keyframes hl-svc-twinkle { from { opacity: .3; } to { opacity: .6; } }
+@media (max-width: 760px) { .hl-svc-planet { top: -90px; right: -110px; width: 240px; } .hl-svc-orbit { display: none; } .hl-svc-moon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hl-svc-planet, .hl-svc-moon, .hl-svc-comet, .hl-svc-stars { animation: none; } }
+/* ===== Our services in one fold (laptop and up): one screen tall, tighter heading, tabs, rows and nav */
+@media (min-width: 1024px) {
+  .hl-page #about.hl-section { min-height: calc(100svh - 72px); padding-block: clamp(24px, 4vh, 48px) clamp(20px, 3vh, 36px) !important; box-sizing: border-box; }
+  #about .hl-head .hl-kicker { margin-bottom: 6px; }
+  #about .hl-head .hl-h2 { font-size: clamp(30px, 3vw, 44px) !important; margin: 0; }
+  #about .hl-head .hl-sub { margin-top: 8px !important; font-size: 15px; max-width: 70ch; }
+  .hl-svc-tabs { margin-top: clamp(18px, 3vh, 32px) !important; }
+  .hl-svc-tabs .hl-stage-bar { height: 48px; }
+  .hl-svc-tabs .hl-stage-obj { font-size: 15px !important; }
+  .hl-svc-panel { margin-top: clamp(18px, 3.5vh, 36px) !important; }
+  .hl-svc-colh { padding-block: 9px !important; }
+  .hl-svc-panel .hl-svc-cap { padding: clamp(8px, 1.4vh, 14px) 0 !important; }
+  .hl-svc-cap h4 { margin-bottom: 6px !important; }
+  .hl-svc-row dd, .hl-svc-row dd li { font-size: 13px !important; line-height: 19px !important; }
+  .hl-svc-nav { margin-top: clamp(8px, 1.5vh, 14px) !important; padding-top: clamp(8px, 1.5vh, 12px) !important; }
+  .hl-svc-nav .hl-btn { padding-block: 7px !important; min-height: 0; height: 40px; }
+}
+/* Our services: a Saturn in the top-right corner instead of the plain planet. Banded globe turning, rings in front of and behind it, the whole planet slowly drifting */
+.hl-svc-orbit { display: none; }
+.hl-svc-saturn { position: absolute; top: 4%; right: 3%; width: clamp(150px, 14vw, 220px); aspect-ratio: 1; rotate: -18deg; opacity: .8;
+  animation: hl-sat-drift 22s ease-in-out infinite alternate; }
+.hl-sat-globe { position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: url('assets/planets/solar/2k_saturn.jpg') 0 0 / 200% 100% repeat-x;
+  box-shadow: inset -26px -12px 40px #000d, inset 8px 6px 18px #fff3e033, 0 0 60px -6px #f5c26b40; animation: hl-pl-turn 70s linear infinite; }
+.hl-sat-globe::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffffff26, transparent 46%), radial-gradient(circle at 78% 72%, #000b, transparent 62%); }
+.hl-sat-ring { position: absolute; left: 50%; top: 50%; width: 245%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; scale: 1 .26;
+  background: radial-gradient(closest-side, transparent 44%, #c9b48a40 45%, #e6d3a875 50%, #0000 52.5%, #d8c49c66 54%, #f1e3c2b3 62%, #bfa77c80 68%, #e8d8b25c 72%, transparent 74%); }
+.hl-sat-ring.is-back { z-index: 0; clip-path: inset(0 0 50% 0); opacity: .75; }
+.hl-sat-ring.is-front { z-index: 2; clip-path: inset(50% 0 0 0); }
+@keyframes hl-sat-drift { from { translate: 0 0; rotate: -18deg; } to { translate: -18px 16px; rotate: -13deg; } }
+@media (max-width: 760px) { .hl-svc-saturn { width: 120px; top: 2%; right: -4%; } }
+@media (prefers-reduced-motion: reduce) { .hl-svc-saturn, .hl-sat-globe { animation: none; } }
+/* capability headings: a pink bullet in front */
+.hl-svc-cap h4 { display: flex; align-items: center; gap: 10px; }
+.hl-svc-cap h4::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #ff5cc0; box-shadow: 0 0 8px #ff5cc0aa; }
+/* Saturn turns visibly around its own axis (the surface moves); no drifting across the page */
+.hl-svc-saturn { animation: none !important; }
+.hl-sat-globe { animation: hl-pl-turn 18s linear infinite !important; }
+@media (prefers-reduced-motion: reduce) { .hl-sat-globe { animation: none !important; } }
+/* bigger Saturn, with a soft galaxy behind it (a tilted band of dust and fine stars, violet and warm glows) */
+.hl-svc-saturn { top: 2% !important; right: 4% !important; width: clamp(220px, 21vw, 340px) !important; opacity: .85; }
+.hl-svc-galaxy { position: absolute; top: -18%; right: -14%; width: min(1100px, 80vw); aspect-ratio: 1.7; rotate: -22deg; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 18% 42%, #fff, transparent), radial-gradient(1px 1px at 26% 58%, #ffffffb3, transparent), radial-gradient(1.2px 1.2px at 34% 47%, #fff, transparent),
+    radial-gradient(1px 1px at 41% 53%, #ffffffcc, transparent), radial-gradient(1px 1px at 47% 44%, #ffffff99, transparent), radial-gradient(1.3px 1.3px at 53% 56%, #fff, transparent),
+    radial-gradient(1px 1px at 59% 49%, #ffffffb3, transparent), radial-gradient(1px 1px at 64% 41%, #ffffffcc, transparent), radial-gradient(1px 1px at 70% 55%, #ffffff99, transparent),
+    radial-gradient(1.2px 1.2px at 76% 47%, #fff, transparent), radial-gradient(1px 1px at 82% 52%, #ffffffb3, transparent), radial-gradient(1px 1px at 30% 51%, #ffffff80, transparent),
+    radial-gradient(1px 1px at 57% 61%, #ffffff80, transparent), radial-gradient(1px 1px at 68% 38%, #ffffff8c, transparent), radial-gradient(1px 1px at 44% 60%, #ffffff8c, transparent),
+    radial-gradient(28% 9% at 55% 50%, #f5d9a826, transparent 70%),
+    radial-gradient(48% 15% at 52% 50%, #c4b5fd1f, transparent 72%),
+    radial-gradient(60% 26% at 60% 46%, #7c3aed1a, transparent 75%),
+    radial-gradient(40% 22% at 40% 56%, #de00900f, transparent 75%);
+  filter: blur(.2px); opacity: .9; animation: hl-svc-galaxy 40s ease-in-out infinite alternate; }
+@keyframes hl-svc-galaxy { from { opacity: .7; scale: 1; } to { opacity: 1; scale: 1.04; } }
+@media (max-width: 760px) { .hl-svc-saturn { width: 160px !important; right: -6% !important; } .hl-svc-galaxy { width: 140vw; right: -50%; } }
+@media (prefers-reduced-motion: reduce) { .hl-svc-galaxy { animation: none; } }
+/* Saturn half on screen, cut by the right edge (like the hero's planet), with a livelier surface that visibly moves */
+.hl-svc-saturn { top: 6% !important; right: calc(-1 * clamp(200px, 19vw, 300px)) !important; width: clamp(400px, 38vw, 600px) !important; rotate: -16deg; opacity: .9; }
+.hl-sat-globe { background-size: 200% 100% !important; animation: hl-pl-turn 26s linear infinite !important; filter: saturate(1.15) contrast(1.08); }
+/* a second cloud layer drifting faster over the bands: storms and swirls that show the turning */
+.hl-sat-globe::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: url('assets/planets/solar/2k_jupiter.jpg') 0 0 / 220% 100% repeat-x;
+  mix-blend-mode: soft-light; opacity: .55; filter: sepia(.6) saturate(.9); animation: hl-pl-turn 14s linear infinite; }
+.hl-sat-ring { width: 235% !important; }
+.hl-svc-galaxy { top: -10% !important; right: -30% !important; }
+@media (max-width: 760px) { .hl-svc-saturn { width: 260px !important; right: -130px !important; top: 2% !important; } }
+@media (prefers-reduced-motion: reduce) { .hl-sat-globe::before { animation: none; } }
+/* Saturn smaller, tucked into the top-right corner (still partly cut by the edges) */
+.hl-svc-saturn { top: calc(-1 * clamp(70px, 6vw, 110px)) !important; right: calc(-1 * clamp(80px, 7vw, 130px)) !important; width: clamp(240px, 22vw, 340px) !important; }
+.hl-svc-galaxy { top: -26% !important; right: -36% !important; }
+@media (max-width: 760px) { .hl-svc-saturn { width: 180px !important; top: -50px !important; right: -70px !important; } }

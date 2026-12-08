@@ -79,7 +79,7 @@
 
   /* Internal product for now (content review, 1 Dec 2026): the page always shows the Teams view and the Public / Teams
      switch is hidden. The Public view and its form stay in the code for a later public launch. */
-  let view = 'teams', intent = 'question', capIndex = 0;
+  let view = 'teams', intent = 'question', capIndex = 0, svcStage = 0;
   // Teams start on Share an idea; Public visitors start on a question.
   const defaultIntent = () => view === 'teams' ? 'idea' : 'question';
   intent = defaultIntent();
@@ -525,12 +525,17 @@
   const about = () => {
     const compact = view === 'teams';
     return `
+      <div class="hl-svc-space" aria-hidden="true"><i class="hl-svc-orbit"></i><i class="hl-svc-orbit is-2"></i><i class="hl-svc-galaxy"></i><span class="hl-svc-saturn"><i class="hl-sat-ring is-back"></i><span class="hl-sat-globe"></span><i class="hl-sat-ring is-front"></i></span><span class="hl-svc-moon"></span><i class="hl-svc-comet"></i><i class="hl-svc-stars"></i></div>
       <div class="hl-wrap">
         <div class="hl-head">
           <p class="hl-mono hl-kicker">About the Hub</p>
           <h2 id="hl-about-title" class="hl-h2">Our services</h2>
           <p class="hl-sub">A structured, four-stage process takes every idea from insight to a high value prototype, ready for implementation.</p>
         </div>
+        ${compact ? `<ol class="hl-stages hl-svc-tabs" role="tablist" aria-label="Our four stages">${STAGES.map((st, k) => `<li><button type="button" role="tab" id="hl-svc-t-${k}" aria-controls="hl-svc-panel" data-svc-stage="${k}" aria-selected="${k === svcStage}" aria-pressed="${k === svcStage}">
+            <span class="hl-stage-bar" data-arrow="${k === 0 ? 'first' : k === STAGES.length - 1 ? 'last' : 'mid'}"><span class="hl-mono hl-dim">${st.n}</span><strong>${st.name}</strong></span>
+            <span class="hl-stage-obj">${st.objective}</span></button></li>`).join('')}</ol>
+        <div class="hl-svc-panel" id="hl-svc-panel" role="tabpanel" aria-live="polite">${svcPanel(svcStage)}</div>` : `
         <ol class="hl-stages">
           ${STAGES.map((s, i) => `<li>
             <div class="hl-stage-bar" data-arrow="${i === 0 ? 'first' : i === STAGES.length - 1 ? 'last' : 'mid'}"><span class="hl-mono hl-dim">${s.n}</span><strong>${s.name}</strong></div>
@@ -539,10 +544,23 @@
               <ul class="hl-caps">${s.capabilities.map(c => `<li>${c}</li>`).join('')}</ul>
               <p class="hl-outcome"><span class="hl-mono hl-dim">Outcome</span> ${s.outcome}</p>`}
           </li>`).join('')}
-        </ol>
-        ${compact ? capExplorer() : ''}
+        </ol>`}
       </div>`;
   };
+  const SVC_ICONS = ['telescope', 'badge-check', 'flask-conical', 'package-check'];
+  const svcPanel = k => { const st = STAGES[k];
+    return `<div class="hl-svc-colh" aria-hidden="true"><span>When to engage</span><span>Deliverables</span><span>Approach</span></div>
+      <div class="hl-svc-caps">
+        ${CAPABILITIES.map((c, i) => [c, i]).filter(([c]) => c[1] === st.name).map(([c, i]) => `
+        <section class="hl-svc-cap"><h4>${c[0]}</h4><dl class="hl-svc-row">
+          <div><dt>When to engage</dt><dd>${c[2]}</dd></div>
+          <div><dt>Deliverables</dt><dd><ul>${c[3].map(d => `<li>${d}</li>`).join('')}</ul></dd></div>
+          <div><dt>Approach</dt><dd>${c[4]}</dd></div></dl></section>`).join('')}
+      </div>
+      <div class="hl-svc-nav">
+        <button type="button" class="hl-btn lp-ghost" data-svc-step="-1"${k === 0 ? ' disabled' : ''}>${ic('chevron-left')} Back${k ? `<span> · ${STAGES[k - 1].name}</span>` : ''}</button>
+        ${k < STAGES.length - 1 ? `<button type="button" class="hl-btn lp-primary" data-svc-step="1">Next · ${STAGES[k + 1].name} ${ic('chevron-right')}</button>` : '<span></span>'}
+      </div>`; };
 
   /* Capabilities in detail: an accordion, grouped by stage. One item is open at a time; each opens in place. */
   const capDetail = i => {
@@ -1140,6 +1158,8 @@
         langBtn.parentElement.dataset.switching = code; setTimeout(() => location.reload(), 180); return; }
       const acc = e.target.closest('[data-acc]');
       if (acc) { toggleCap(+acc.dataset.acc); return; }
+      const svcT = e.target.closest('[data-svc-stage]'), svcS = e.target.closest('[data-svc-step]');
+      if (svcT || svcS) { setSvc(svcT ? +svcT.dataset.svcStage : svcStage + +svcS.dataset.svcStep, !!svcS); return; }
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'build') { view === 'teams' ? goToIdea() : scrollTo('contact'); }
       else if (act === 'hub') launchToHub(e.target.closest('[data-act]'));
@@ -1163,6 +1183,15 @@
       }
       if (e.key === 'Escape' && !$('#hl-menu').hidden) { closeMenu(); $('.hl-menu-btn').focus(); }
     });
+    function setSvc(k, fromNav) {
+      k = Math.max(0, Math.min(STAGES.length - 1, k)); svcStage = k;
+      capIndex = CAPABILITIES.findIndex(c => c[1] === STAGES[k].name);
+      page.querySelectorAll('[data-svc-stage]').forEach((b, i) => { b.setAttribute('aria-pressed', i === k); b.setAttribute('aria-selected', i === k); b.classList.toggle('is-done', i < k); });
+      const steps = page.querySelector('.hl-svc-tabs');
+      const panel = page.querySelector('#hl-svc-panel'); if (!panel) return;
+      panel.innerHTML = svcPanel(k); paintIcons(panel);
+      if (fromNav) steps?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+    }
     function toggleCap(i) {
       capIndex = capIndex === i ? -1 : i;
       $$('[data-acc]').forEach(b => { const on = +b.dataset.acc === capIndex;
