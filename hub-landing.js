@@ -817,13 +817,11 @@
       <div class="hl-wrap hl-contact">
         <div>
           <p class="hl-mono hl-kicker">${teams ? 'For Al Ghurair teams' : 'For partners, startups & media'}</p>
-          <h2 id="hl-contact-title" class="hl-h2">${teams ? 'Bring us a question or an idea.' : 'Have a question or an idea?'}</h2>
-          <p class="hl-lede">${teams ? 'Tell us what you’re seeing & we’ll reply within five working days.'
-            : 'Share your enquiry below and the Hub team will respond. Technology partners, startups and researchers welcome.'}</p>
+          <h2 id="hl-contact-title" class="hl-h2">${teams ? 'Bring us a question<br>or an idea.' : 'Have a question or an idea?'}</h2>
+          ${teams ? '' : '<p class="hl-lede">Share your enquiry below and the Hub team will respond. Technology partners, startups and researchers welcome.</p>'}
           ${teams ? `<p class="hl-eval-line is-aside">${ic('scan-search')}<span>Every idea is scored on business value and feasibility.</span>
             <button type="button" class="hl-eval-link" data-act="eval-open" aria-haspopup="dialog">How we evaluate ideas ${ic('arrow-up-right')}</button></p>` : ''}
-          ${teams ? `<div class="hl-contact-notes"><p class="hl-sawa">${ic('shield-check')}<span>Your SAWA profile fills in your name, business and team once you are signed in.</span></p>
-            <p class="hl-teams-note">${ic('users-round')}<span>For updates and sessions, join the Hub channel.</span><a href="${TEAMS_CHANNEL}" target="_blank" rel="noopener">Join on Teams ${ic('arrow-up-right')}</a></p></div>` : ''}
+          ${teams ? `<div class="hl-contact-notes"><p class="hl-sawa">${ic('shield-check')}<span>Your SAWA profile fills in your name, business and team once you are signed in.</span></p></div>` : ''}
         </div>
         <div class="hl-card hl-form-card" data-slot="form">${form()}</div>
       </div>`; // "How we evaluate ideas" (evaluate()) is hidden for now; add ${teams ? evaluate() : ''} here to show it.
@@ -833,15 +831,15 @@
       <p class="hl-alert" role="alert" hidden>Some required fields are empty. Fill in the fields marked below, then send again.</p>
       ${view === 'teams' ? teamsFields() : publicFields()}
       <div class="hl-submit-row"><button type="submit" class="lp-primary hl-btn">${intent === 'idea' ? 'Submit idea' : view === 'teams' ? 'Send question' : 'Send message'} ${ic('arrow-right')}</button>
-        ${view === 'teams' && intent === 'idea' ? `<span class="hl-progress" data-progress aria-live="polite"></span><span class="hl-next-note">${ic('message-circle')} <span>We’ll reply in Teams within 5 working days.</span></span>` : ''}</div>
+        ${view === 'teams' && intent === 'idea' ? `<span class="hl-progress" data-progress aria-live="polite"></span>` : ''}</div>
     </form>`;
   const thanks = () => {
     const idea = view === 'teams' && intent === 'idea';
     return `<div class="hl-thanks" role="status" tabindex="-1">
       <span class="hl-thanks-icon">${ic('check')}</span>
       <p class="hl-h3">${idea ? 'Your idea is on the pad.' : 'Thank you. We’ve got it.'}</p>
-      <p class="hl-body">${idea ? 'The Hub team triages new ideas every week from seven perspectives. You’ll hear the outcome, Build, Pilot or Stop, in Teams.'
-        : 'Someone from the Hub will reply to your email within five working days.'}</p>
+      <p class="hl-body">${idea ? 'The Hub team will review it on business value and feasibility and let you know the outcome.'
+        : 'Someone from the Hub will reply to your email.'}</p>
       <button type="button" class="lp-ghost hl-btn" data-act="again">Send another</button>
     </div>`;
   };

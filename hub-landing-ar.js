@@ -122,7 +122,7 @@
     'Attachment': 'مرفق', 'Add a file': 'أضف ملفًا', '· up to 10 MB': '· حتى 10 ميغابايت',
     'For updates and sessions,': 'للتحديثات والجلسات،', 'join the Hub channel on Teams': 'انضم إلى قناة المركز على Teams',
     'Thank you. We’ve got it.': 'شكرًا لك، وصلتنا رسالتك.', 'Your idea is on the pad.': 'فكرتك على منصة الإطلاق.',
-    'Someone from the Hub will reply to your email within five working days.': 'سيردّ أحد أعضاء المركز على بريدك خلال خمسة أيام عمل.',
+    'Someone from the Hub will reply to your email.': 'سيردّ أحد أعضاء المركز على بريدك.',
     'The Hub team reviews new ideas every week. We’ll contact you in Teams before it moves into Discovery.': 'يراجع فريق المركز الأفكار الجديدة كل أسبوع، وسنتواصل معك عبر Teams قبل انتقالها إلى مرحلة الاكتشاف.',
     'Send another': 'أرسل أخرى',
     'Click to open': 'انقر للفتح',

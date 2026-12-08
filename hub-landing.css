@@ -4224,3 +4224,6 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-ul-row .hl-ul-text:not(.is-clamped)::after { display: none; }
 .hl-ul-row .hl-ul-text.is-clamped:hover::after { opacity: 1; translate: 0 0; }
 .hl-ul-row:focus-visible .hl-ul-text.is-clamped::after { opacity: 1; translate: 0 0; }
+/* contact heading: two lines ("Bring us a question / or an idea.") */
+#hl-contact-title { max-width: none !important; white-space: nowrap; font-size: clamp(26px, 2.4vw, 34px) !important; }
+@media (max-width: 560px) { #hl-contact-title { white-space: normal; } }
