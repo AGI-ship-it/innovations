@@ -54,7 +54,7 @@
       capabilities: ['Business requirements definition', 'Delivery readiness review'], outcome: 'Concept prototype, handover pack and filled demand template' },
   ];
   const CAPABILITIES = [
-    ['Foresight & trend scanning', 'Discovery', 'You sense change in your market but can’t yet name the opportunity.', ['Trend brief', 'Opportunity map'], 'We scan 17 technology domains and map them to your business priorities.'],
+    ['Foresight & trend scanning', 'Discovery', 'You sense change in your market but can’t yet name the opportunity.', ['Trend brief', 'Opportunity map'], 'We scan trending technology domains and map them to your business priorities.'],
     ['Market research', 'Discovery', 'You need evidence on customers, vendors or competitors before deciding.', ['Research report', 'Vendor landscape'], 'Desk research and interviews, summarised into decisions you can act on.'],
     ['Problem & opportunity framing', 'Discovery', 'A pain point is clear but the problem behind it isn’t, or the pain points and their root causes still need to be found.', ['Problem statement', 'Opportunity canvas'], 'Short working sessions that turn symptoms into a problem worth solving.'],
     ['Idea design', 'Validation', 'You have a problem and want strong options to solve it.', ['Idea cards', 'Concept sketches'], 'Structured ideation with your team through co-creation workshops, to define the future state or solution.'],
@@ -283,13 +283,13 @@
         <p class="hl-sv-sub">${st.sub}</p>
         ${st.article ? `
         <p class="hl-sv-standfirst">${st.standfirst}</p>
-        ${st.photos ? `<figure class="hl-sv-strip"><div>${st.photos.map(([src, cap]) => `<img src="assets/landing/stories/${src}.jpg" alt="${cap}" title="${cap}">`).join('')}</div>
-          <figcaption>${ic('users-round')} From the co-creation workshop with business development, commercial and operations, November 2026</figcaption></figure>` : ''}
         ${st.article.map(([h, icon, paras], k) => `<section><h3 class="hl-sv-h"><span class="hl-sv-hi">${ic(icon)}${h}</span>${k === 0 ? `<span class="hl-sv-h-aside"><span class="hl-sv-pill is-status">${st.status}</span><span class="hl-sv-pill">${ic('clock')} 2 min read</span></span>` : k === 2 ? '<span class="hl-sv-h-aside"><span class="hl-sv-pill">Estimate</span></span>' : ''}</h3>
           ${paras.map(t => `<p class="hl-sv-lead">${t}</p>`).join('')}
           ${k === 0 ? `<ul class="hl-sv-probs">${st.problems.map(([i2, t, d]) => `<li><span class="hl-sv-ic">${ic(i2)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}
           ${k === 1 ? `<ol class="hl-sv-flow">${st.flow.map(([i2, t, d]) => `<li><span class="hl-sv-ic">${ic(i2)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>` : ''}
           ${k === 2 ? `<ul class="hl-sv-figs">${st.figures.map(([n, l], j) => `<li><span class="hl-sv-ic">${ic(['trending-up', 'clock', 'hourglass'][j])}</span><b>${n}</b><span>${l}</span></li>`).join('')}</ul>` : ''}</section>`).join('')}
+        ${st.photos ? `<section><figure class="hl-sv-strip is-end"><div>${st.photos.map(([src, cap]) => `<img src="assets/landing/stories/${src}.jpg" alt="${cap}" title="${cap}">`).join('')}</div>
+          <figcaption>${ic('users-round')} From the co-creation workshop with business development, commercial and operations, November 2026</figcaption></figure></section>` : ''}
 ` : st.soon ? `<div class="hl-sv-soon"><span class="hl-sv-pill is-status">${st.status}</span><h3>Coming soon</h3><p>This story is being written. Check back soon.</p></div>` : `
         ${st.source ? `<p class="hl-story-draft hl-sv-source">${ic('users-round')} ${st.source}</p>` : `<p class="hl-story-draft"><span class="hl-wn-draft">Draft</span> ${st.id === 'variable-work-order' ? 'Placeholder until the story is written.' : 'Draft from the discovery deck.'}</p>`}
         <section><h3 class="hl-sv-h"><span>The use case</span><span class="hl-sv-h-aside"><span class="hl-sv-pill is-status">${st.status}</span><span class="hl-sv-pill">${ic('clock')} 2 min read</span></span></h3><p class="hl-sv-lead">${st.what}</p></section>
@@ -506,7 +506,6 @@
     <span class="hl-team-earth" aria-hidden="true"></span>
     <div class="hl-wrap">
       <div class="hl-head">
-        <p class="hl-mono hl-kicker">About the Hub</p>
         <h2 id="hl-team-title" class="hl-h2">Our team</h2>
         <p class="hl-sub">The people behind the Hub. Talk to any of us about an idea.</p>
       </div>
@@ -528,13 +527,11 @@
       <div class="hl-svc-space" aria-hidden="true"><i class="hl-svc-orbit"></i><i class="hl-svc-orbit is-2"></i><i class="hl-svc-galaxy"></i><span class="hl-svc-saturn"><i class="hl-sat-ring is-back"></i><span class="hl-sat-globe"></span><i class="hl-sat-ring is-front"></i></span><span class="hl-svc-moon"></span><i class="hl-svc-comet"></i><i class="hl-svc-stars"></i></div>
       <div class="hl-wrap">
         <div class="hl-head">
-          <p class="hl-mono hl-kicker">About the Hub</p>
           <h2 id="hl-about-title" class="hl-h2">Our services</h2>
           <p class="hl-sub">A structured, four-stage process takes every idea from insight to a high value prototype, ready for implementation.</p>
         </div>
         ${compact ? `<ol class="hl-stages hl-svc-tabs" role="tablist" aria-label="Our four stages">${STAGES.map((st, k) => `<li><button type="button" role="tab" id="hl-svc-t-${k}" aria-controls="hl-svc-panel" data-svc-stage="${k}" aria-selected="${k === svcStage}" aria-pressed="${k === svcStage}">
-            <span class="hl-stage-bar" data-arrow="${k === 0 ? 'first' : k === STAGES.length - 1 ? 'last' : 'mid'}"><span class="hl-mono hl-dim">${st.n}</span><strong>${st.name}</strong></span>
-            <span class="hl-stage-obj">${st.objective}</span></button></li>`).join('')}</ol>
+            <span class="hl-stage-bar" data-arrow="${k === 0 ? 'first' : k === STAGES.length - 1 ? 'last' : 'mid'}"><span class="hl-mono hl-dim">${st.n}</span><strong>${st.name}</strong></span></button></li>`).join('')}</ol>
         <div class="hl-svc-panel" id="hl-svc-panel" role="tabpanel" aria-live="polite">${svcPanel(svcStage)}</div>` : `
         <ol class="hl-stages">
           ${STAGES.map((s, i) => `<li>
@@ -548,18 +545,22 @@
       </div>`;
   };
   const SVC_ICONS = ['telescope', 'badge-check', 'flask-conical', 'package-check'];
+  const CAP_ICONS = { 'Foresight & trend scanning': 'telescope', 'Market research': 'search', 'Problem & opportunity framing': 'crosshair', 'Idea design': 'lightbulb',
+    'Idea validation & feasibility': 'scale', 'Concept & service design': 'pen-tool', 'Rapid prototyping': 'flask-conical', 'Implementation assessment': 'clipboard-check', 'Business requirements': 'file-check' };
   const svcPanel = k => { const st = STAGES[k];
-    return `<div class="hl-svc-colh" aria-hidden="true"><span>When to engage</span><span>Deliverables</span><span>Approach</span></div>
-      <div class="hl-svc-caps">
-        ${CAPABILITIES.map((c, i) => [c, i]).filter(([c]) => c[1] === st.name).map(([c, i]) => `
-        <section class="hl-svc-cap"><h4>${c[0]}</h4><dl class="hl-svc-row">
-          <div><dt>When to engage</dt><dd>${c[2]}</dd></div>
-          <div><dt>Deliverables</dt><dd><ul>${c[3].map(d => `<li>${d}</li>`).join('')}</ul></dd></div>
-          <div><dt>Approach</dt><dd>${c[4]}</dd></div></dl></section>`).join('')}
+    return `<h3 class="hl-svc-title">${st.objective}</h3>
+      <div class="hl-svc-list" role="table" aria-label="${st.name} services">
+        <div class="hl-svc-lh" role="row"><span role="columnheader">Service</span><span role="columnheader">Use it when</span><span role="columnheader">You get</span></div>
+        ${CAPABILITIES.filter(c => c[1] === st.name).map(c => `
+        <div class="hl-svc-lr" role="row">
+          <div role="cell"><h4>${c[0]}</h4><p>${c[4]}</p></div>
+          <p role="cell" class="hl-svc-lwhen">${c[2]}</p>
+          <ul role="cell" class="hl-svc-lget">${c[3].map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>`).join('')}
       </div>
       <div class="hl-svc-nav">
-        <button type="button" class="hl-btn lp-ghost" data-svc-step="-1"${k === 0 ? ' disabled' : ''}>${ic('chevron-left')} Back${k ? `<span> · ${STAGES[k - 1].name}</span>` : ''}</button>
-        ${k < STAGES.length - 1 ? `<button type="button" class="hl-btn lp-primary" data-svc-step="1">Next · ${STAGES[k + 1].name} ${ic('chevron-right')}</button>` : '<span></span>'}
+        <button type="button" class="hl-btn lp-ghost" data-svc-step="-1"${k === 0 ? ' disabled' : ''}>${ic('chevron-left')} Back${k ? `<span>: ${STAGES[k - 1].name}</span>` : ''}</button>
+        ${k < STAGES.length - 1 ? `<button type="button" class="hl-btn lp-primary" data-svc-step="1">Next: ${STAGES[k + 1].name} ${ic('chevron-right')}</button>` : '<span></span>'}
       </div>`; };
 
   /* Capabilities in detail: an accordion, grouped by stage. One item is open at a time; each opens in place. */

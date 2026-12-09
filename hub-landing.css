@@ -4433,3 +4433,87 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 @media (max-width: 760px) { .hl-svc-saturn { width: 180px !important; top: -50px !important; right: -70px !important; } }
 /* more room between the three table columns */
 .hl-svc-colh, .hl-svc-row { column-gap: clamp(40px, 4.5vw, 72px) !important; }
+/* ===== Our services, simplified: each capability is a card that scans top to bottom (name · use it when · you get · how we work) */
+.hl-svc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hl-svc-cardx { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; border-radius: 16px; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff12; }
+.hl-svc-cardx h4 { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 17px/1.3 var(--title, Outfit, sans-serif); color: #fff; }
+.hl-svc-cardx h4::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #ff5cc0; box-shadow: 0 0 8px #ff5cc0aa; }
+.hl-svc-cardx p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #c9c2d4; }
+.hl-svc-k { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8f889b; }
+.hl-svc-k svg { width: 13px; height: 13px; color: #ff9ad8; }
+.hl-svc-get ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hl-svc-get li { padding: 4px 10px; border-radius: 999px; background: #de009022; box-shadow: inset 0 0 0 1px #ff5cc044; font-size: 12.5px; color: #ffd1ee; }
+.hl-svc-how { margin-top: auto !important; padding-top: 12px; border-top: 1px solid #ffffff10; color: #a7a1b2 !important; }
+.hl-svc-panel { margin-top: clamp(20px, 3.5vh, 32px) !important; }
+@media (max-width: 1100px) { .hl-svc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .hl-svc-cards { grid-template-columns: 1fr; } }
+/* the selected stage's objective is the title above its cards (no longer repeated under each tab) */
+.hl-svc-tabs .hl-stage-obj { display: none !important; }
+.hl-svc-title { margin: 0 0 16px; font: 700 clamp(22px, 2vw, 28px)/1.2 var(--title, Outfit, sans-serif); color: #fff; }
+/* ===== Our services, more visual: icons in the tabs; a stage hero (big outlined number, glowing icon, title, description, outcome pill); an icon on every card */
+.hl-svc-tabic { display: inline-grid; place-items: center; } .hl-svc-tabic svg { width: 17px; height: 17px; opacity: .8; }
+.hl-svc-tabs button[aria-pressed="true"] .hl-svc-tabic svg { opacity: 1; }
+.hl-svc-hero { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-bottom: 18px; padding: 18px 22px; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, #de009026, transparent 55%), linear-gradient(90deg, #ffffff0a, #ffffff03); box-shadow: inset 0 0 0 1px #ffffff12; }
+.hl-svc-num { position: absolute; right: 18px; bottom: -30px; font: 800 120px/1 var(--title, Outfit, sans-serif); color: transparent; -webkit-text-stroke: 1.5px #ffffff14; pointer-events: none; }
+.hl-svc-bigic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(145deg, #ff3fb4, #b0007a); color: #fff; box-shadow: 0 10px 28px -8px #de0090cc, inset 0 1px 0 #ffffff44; }
+.hl-svc-bigic svg { width: 26px; height: 26px; }
+.hl-svc-hero .hl-svc-title { margin: 0 0 4px !important; }
+.hl-svc-hero-t p { margin: 0; font-size: 14px; color: #c9c2d4; }
+.hl-svc-outpill { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 16px; border-radius: 14px; background: #0b0a10b3; box-shadow: inset 0 0 0 1px #ff5cc055; max-width: 300px; }
+.hl-svc-outpill svg { flex: none; width: 18px; height: 18px; color: #ff9ad8; }
+.hl-svc-outpill span { display: grid; font-size: 13.5px; line-height: 1.35; color: #fff; }
+.hl-svc-outpill small { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #ff9ad8; }
+.hl-svc-cardx { position: relative; overflow: hidden; transition: translate .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; background: linear-gradient(180deg, #ffffff0c, #ffffff04) !important; }
+.hl-svc-cardx::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, #ff5cc0, transparent 70%); opacity: .7; }
+.hl-svc-cardx:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px #ff5cc055, 0 18px 36px -18px #de009066 !important; }
+.hl-svc-capic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #de009022; color: #ff9ad8; box-shadow: inset 0 0 0 1px #ff5cc044; }
+.hl-svc-capic svg { width: 19px; height: 19px; }
+.hl-svc-cardx h4::before { display: none; }
+@media (max-width: 900px) { .hl-svc-hero { grid-template-columns: auto 1fr; } .hl-svc-outpill { grid-column: 1 / -1; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .hl-svc-cardx { transition: none; } }
+/* ===== Our services, reference pattern: underline tabs, objective title, a Service · Use it when · You get list, deliverables as soft pink tags */
+.hl-svc-utabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(20px, 3.5vh, 36px); border-bottom: 1px solid #ffffff1f; }
+.hl-svc-utabs button { display: flex; align-items: baseline; gap: 10px; padding: 0 0 16px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none;
+  font: 500 clamp(17px, 1.5vw, 21px)/1.2 Inter, system-ui, sans-serif; color: #8f889b; text-align: start; cursor: pointer; transition: color .2s, border-color .2s; }
+.hl-svc-utabs button small { font-size: 12px; color: inherit; opacity: .8; }
+.hl-svc-utabs button:hover { color: #d8d2e2; }
+.hl-svc-utabs button[aria-pressed="true"] { color: #fff; border-bottom-color: #de0090; }
+.hl-svc-utabs button:focus-visible { outline: none; color: #fff; border-bottom-color: #ffffff66; }
+.hl-svc-utabs button[aria-pressed="true"]:focus-visible { border-bottom-color: #ff3fb4; }
+.hl-svc-panel { margin-top: clamp(22px, 4vh, 40px) !important; }
+.hl-svc-title { margin: 0 0 clamp(14px, 2.5vh, 24px) !important; font: 700 clamp(26px, 2.6vw, 36px)/1.15 var(--title, Outfit, sans-serif) !important; color: #fff; }
+.hl-svc-lh, .hl-svc-lr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .85fr); column-gap: clamp(28px, 4vw, 56px); }
+.hl-svc-lh { padding-bottom: 12px; border-bottom: 1px solid #ffffff1f; font-size: 14px; color: #8f889b; }
+.hl-svc-lr { padding: clamp(14px, 2.4vh, 22px) 0; border-bottom: 1px solid #ffffff14; align-items: start; }
+.hl-svc-lr h4 { margin: 0 0 6px; font: 600 17px/1.3 Inter, system-ui, sans-serif; color: #fff; }
+.hl-svc-lr h4::before { display: none !important; }
+.hl-svc-lr div p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #8f889b; }
+.hl-svc-lwhen { margin: 0; font-size: 15px; line-height: 1.55; color: #c9c2d4; }
+.hl-svc-lget { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hl-svc-lget li { padding: 5px 12px; border-radius: 8px; background: #de00902e; color: #ffb3e2; font-size: 14px; line-height: 1.35; }
+.hl-svc-nav { border-top: 0 !important; margin-top: clamp(14px, 2.5vh, 24px) !important; padding-top: 0 !important; }
+.hl-svc-nav .hl-btn[disabled] { visibility: hidden; }
+@media (max-width: 760px) { .hl-svc-utabs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } .hl-svc-lh { display: none; } .hl-svc-lr { grid-template-columns: 1fr; row-gap: 10px; } }
+/* ===== Our services: funnel (chevron) tabs back; content centred in the fold; consistent type scale and colours; smaller chips */
+@media (min-width: 1024px) {
+  .hl-page #about.hl-section { display: flex; flex-direction: column; justify-content: center; scroll-snap-align: center; }
+  /* the panel keeps one height for every stage, so centring never shifts when switching tabs */
+  .hl-svc-panel { min-height: clamp(360px, 50vh, 470px); display: flex; flex-direction: column; }
+  .hl-svc-panel .hl-svc-nav { margin-top: auto !important; padding-top: 16px !important; }
+}
+.hl-svc-tabs { margin-top: clamp(20px, 3.5vh, 32px) !important; }
+.hl-svc-tabs .hl-stage-bar { height: 48px; font-size: 15px; }
+/* type scale: section title (h2) > stage title > service name > body > meta */
+#about .hl-head .hl-sub { font-size: 16px !important; color: #c9c2d4 !important; }
+.hl-svc-title { font-size: clamp(22px, 2vw, 28px) !important; color: #fff !important; margin-bottom: 14px !important; }
+.hl-svc-lh { font-size: 12.5px !important; font-weight: 500; letter-spacing: .02em; color: #8f889b !important; }
+.hl-svc-lr h4 { font-size: 16px !important; font-weight: 600 !important; color: #fff !important; }
+.hl-svc-lr div p { font-size: 13.5px !important; color: #9a93a6 !important; }
+.hl-svc-lwhen { font-size: 14.5px !important; line-height: 1.55 !important; color: #d0cad9 !important; }
+.hl-svc-lget { gap: 6px !important; }
+.hl-svc-lget li { padding: 3px 10px !important; border-radius: 6px !important; font-size: 12.5px !important; background: #de009026 !important; color: #ffb3e2 !important; }
+.hl-svc-lwhen { font-size: 13px !important; }
+/* Our services: less space above the heading (content starts near the top of the fold instead of centred) */
+@media (min-width: 1024px) { .hl-page #about.hl-section { justify-content: flex-start !important; padding-top: clamp(16px, 3vh, 32px) !important; } }
+.hl-sv-strip.is-end { margin: 8px 0 0 !important; }

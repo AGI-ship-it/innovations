@@ -70,7 +70,7 @@
     'Want to work with the Hub?': 'هل تريد العمل مع المركز؟', 'Contact us': 'تواصل معنا',
     'Capabilities in detail': 'القدرات بالتفصيل', '11 capabilities': '11 قدرة', 'When to engage': 'متى تتواصل معنا', 'Deliverables': 'المخرجات', 'Approach': 'المنهجية',
     'You sense change in your market but can’t yet name the opportunity.': 'تشعر بتغيّر في سوقك لكنك لم تحدّد الفرصة بعد.',
-    'Opportunity map': 'خريطة الفرص', 'We scan 17 technology domains and map them to your business priorities.': 'نرصد 17 مجالًا تقنيًا ونربطها بأولويات أعمالك.',
+    'Opportunity map': 'خريطة الفرص', 'We scan trending technology domains and map them to your business priorities.': 'نرصد المجالات التقنية الرائجة ونربطها بأولويات أعمالك.',
     'You need evidence on customers, vendors or competitors before deciding.': 'تحتاج أدلة عن العملاء أو الموردين أو المنافسين قبل اتخاذ القرار.',
     'Research report': 'تقرير بحثي', 'Vendor landscape': 'خريطة الموردين', 'Desk research and interviews, summarised into decisions you can act on.': 'بحث مكتبي ومقابلات تُلخَّص في قرارات قابلة للتنفيذ.',
     'A pain point is clear, but the problem behind it isn’t.': 'نقطة الألم واضحة، لكن المشكلة وراءها غير واضحة.',
