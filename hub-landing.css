@@ -4583,3 +4583,4 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 #hl-evd-p-score .hl-evd-stack { position: relative; }
 .hl-evd-try.is-left { position: absolute !important; top: 14px; right: 14px; z-index: 2; margin: 0 !important; width: auto !important; align-self: auto !important; white-space: nowrap; }
 .hl-evd-try.is-left { top: 26px !important; right: 22px !important; }
+.hl-eval-outcomes .is-ideation, .hl-evd .hl-evd-ocards .is-ideation { --o: #f5c26b; }

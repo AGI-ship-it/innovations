@@ -677,11 +677,11 @@
   const VALUE_DRIVERS = ['Revenue & new value streams', 'Cost & operational efficiency', 'Resilience & strategic agility', 'Workforce capability & culture', 'Digital, data & AI'];
   const FEASIBILITY = ['Strategic alignment', 'Adoption viability', 'Technical complexity', 'Technology maturity', 'Data readiness'];
   const TRIAGE = ['Opportunities evaluated', 'Opportunity register', 'Intake', 'Prototype', 'Scaling'];
-  const OUTCOMES = [
-    ['bau', 'wrench', 'BAU delivery', 'Goes to the IT business partner or the digital factory to deliver.'],
-    ['discovery', 'search', 'Discovery & problem framing', 'A discovery session with a sponsor to frame the problem.'],
-    ['prototype', 'flask-conical', 'Co-creation & prototyping', 'Ideation or co-creation with the business, then a concept prototype.'],
-    ['later', 'archive', 'Kept for later', 'Stays on the opportunity register and can be picked up as priorities change.'],
+  const OUTCOMES = [  // wording from the reviewed content document (9 Dec 2026)
+    ['discovery', 'search', 'Discovery session', 'Moves to a discovery session with a sponsor for problem or opportunity framing.'],
+    ['bau', 'wrench', 'Process Reengineering / Factory / IT', 'Moves to business-as-usual development or delivery, because the problem and solution are known and development is straightforward.'],
+    ['ideation', 'lightbulb', 'Ideation', 'Moves to ideation because, while the problem or opportunity is clear, the solution is unknown and needs proper ideation on options.'],
+    ['prototype', 'flask-conical', 'Prototype', 'Moves to the prototyping stage, where the problem and solution are clear but not straightforward, and so need testing.'],
   ];
   const evalBody = () => `
     <p class="hl-evd-intro">Every idea follows the same path and is scored the same way, so you know where it stands and what happens next.</p>
