@@ -726,11 +726,11 @@
   // cut-off (2.5) and the quadrant-to-outcome mapping follow the prioritisation sheet loosely and need confirming.
   // Sources: op model triage (opportunities evaluated → register → intake → prototype → scaling) and Humza's notes, 4 Dec 2026.
   const STAGES_INFO = [
-    ['filter', 'Intake', 'The intake gate: top-down idea generation and exploration build a long list of ideas.'],
+    ['filter', 'Intake', 'The intake gate: top-down idea generation & exploration build a long list of ideas.'],
     ['list-checks', 'Opportunity register', 'Ideas that pass intake are recorded in the opportunity register.'],
-    ['search', 'Evaluation', 'Each opportunity is evaluated and scored on business value and feasibility.'],
+    ['search', 'Evaluation', 'Each opportunity is evaluated & scored on business value & feasibility.'],
     ['flask-conical', 'Prototype', 'The Hub builds a concept prototype fast. The pod then builds a system prototype on the target system, in about 2–3 weeks.'],
-    ['rocket', 'Scaling', 'The backlog of epics and features is tested and refined, the pod builds an MVP in about 2 months, and it moves to production.'],
+    ['rocket', 'Scaling', 'The backlog of epics & features is tested & refined, the pod builds an MVP in about 2 months, & it moves to production.'],
   ];
   const stageCard = k => `<span class="hl-evd-detail-ic" aria-hidden="true">${ic(STAGES_INFO[k][0])}</span><span><small>Stage ${k + 1} of 5</small><strong>${STAGES_INFO[k][1]}</strong><p>${STAGES_INFO[k][2]}</p></span>
     <span class="hl-evd-stepnav"><button type="button" data-evd-step="-1"${k === 0 ? ' disabled' : ''}>${ic('chevron-left')} ${k ? STAGES_INFO[k - 1][1] : 'Previous'}</button>
@@ -786,19 +786,24 @@
     <div class="hl-sv-main">
       <div class="hl-sv-scroll">
         <h2 id="hl-evd-title">What happens to your idea</h2>
-        <p class="hl-sv-sub">Every idea is scored on business value and feasibility. Follow its path, see how it’s scored, and where it could go next.</p>
+        <p class="hl-sv-sub">Every idea is scored on business value & feasibility. Follow its path, see how it’s scored & where it could go next.</p>
     <div class="hl-evd-panels">
       <section class="hl-evd-panel" id="hl-evd-p-path" aria-labelledby="hl-evd-h-path"><h3 class="hl-sv-h" id="hl-evd-h-path"><span>The path</span></h3>
         <div class="hl-evd-pathbar"><p class="hl-evd-hint">Select a stage, or play the whole journey.</p>
           <button type="button" class="hl-evd-play" data-evd-play aria-pressed="false">${ic('play')}<span>Play journey</span></button></div>
-        <ol class="hl-evd-steps">${STAGES_INFO.map(([icon, name], k) => `<li><button type="button" data-evd-stage="${k}" aria-pressed="${k === 0}"${k === 0 ? ' class="is-here"' : ''}>
-          <span class="hl-evd-step-ic" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span>${k === 0 ? '<small>Your idea starts here</small>' : ''}</button></li>`).join('')}</ol>
-        <div class="hl-evd-detail" aria-live="polite">${stageCard(0)}</div>
-        <details class="hl-eval-more hl-evd-intake-p"><summary>Seven perspectives used at intake</summary>
-          <p class="hl-evd-hint">To be merged with the intake questions.</p>
+        <div class="hl-evd-flow">
+          <button type="button" class="hl-evd-gatecard" data-evd-stage="0" aria-pressed="true">
+            <svg class="hl-gf" viewBox="0 0 300 230" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs><linearGradient id="hl-gf-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#de0090" stop-opacity=".30"/><stop offset=".8" stop-color="#de0090" stop-opacity=".12"/><stop offset="1" stop-color="#ff5cc0" stop-opacity=".5"/></linearGradient><linearGradient id="hl-gf-shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="hl-gf-body" d="M20 12 C20 140 136 140 142 168 L158 168 C164 140 280 140 280 12 Z"/><path class="hl-gf-shine" d="M32 24 C34 118 110 136 138 158"/><rect class="hl-gf-spout" x="140" y="166" width="20" height="30" rx="4"/><ellipse class="hl-gf-rim" cx="150" cy="12" rx="130" ry="8"/><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="0.0s" repeatCount="indefinite" path="M40 -15 C40 0 95 60 112 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="0.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="0.8s" repeatCount="indefinite" path="M260 -14 C260 0 205 60 188 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="0.8s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="1.6s" repeatCount="indefinite" path="M90 -17 C90 0 120 60 129 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="1.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="2.4s" repeatCount="indefinite" path="M210 -16 C210 0 180 60 171 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="2.4s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="3.2s" repeatCount="indefinite" path="M60 -14 C60 0 105 60 118 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="3.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="4.0s" repeatCount="indefinite" path="M240 -17 C240 0 195 60 182 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="4.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="4.8s" repeatCount="indefinite" path="M130 -15 C130 0 140 60 143 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="4.8s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="5.6s" repeatCount="indefinite" path="M175 -16 C175 0 162 60 159 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="5.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><rect class="hl-gf-mouth" x="136" y="194" width="28" height="6" rx="3"/></svg>
+            <span class="hl-evd-gate-t"><span class="hl-evd-gate-ic" aria-hidden="true">${ic(STAGES_INFO[0][0])}</span><span class="hl-evd-step-l">${STAGES_INFO[0][1]}</span><small>Your idea<br>starts here</small></span><span class="hl-evd-step-d hl-evd-gate-d">${STAGES_INFO[0][2]}</span>
+          </button>
+          <ol class="hl-evd-pipe">${STAGES_INFO.slice(1).map(([icon, name, text], j) => `<li><button type="button" data-evd-stage="${j + 1}" aria-pressed="false">
+            <span class="hl-evd-node" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span><span class="hl-evd-step-d">${text}</span></button></li>`).join('')}</ol>
+        <div class="hl-evd-intake-p"><p class="hl-evd-persp-h">Seven perspectives used at intake<span>To be merged with the intake questions</span></p>
           <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
             <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
-          </ul></details>
+          </ul></div>
+        </div>
+        <div class="hl-evd-detail" aria-live="polite">${stageCard(0)}</div>
       </section>
       <section class="hl-evd-panel" id="hl-evd-p-score" aria-labelledby="hl-evd-h-score" hidden><h3 class="hl-sv-h" id="hl-evd-h-score"><span>How it’s scored <button type="button" class="hl-sc-info hl-evd-h-info" data-evd-ex aria-label="Each line is scored 1 (low) to 4 (very high) and averaged. Example: ${EXAMPLES[0][3]}. Click the blocks to try your own." data-tip="Each line is scored 1 (low) to 4 (very high) and averaged. Example: ${EXAMPLES[0][3]}. Click the blocks to try your own.">${ic('info')}</button></span></h3>
         <div class="hl-evd-scores">
@@ -1329,7 +1334,7 @@
     function setStage(k) {
       evdStage = k;
       evd.querySelectorAll('[data-evd-stage]').forEach((b, i) => { b.setAttribute('aria-pressed', i === k); b.classList.toggle('is-done', i < k); });
-      evd.querySelector('.hl-evd-steps').style.setProperty('--prog', `${k / 4 * 80}%`);
+      evd.querySelector('.hl-evd-steps')?.style.setProperty('--prog', `${k / 4 * 80}%`);
       const d = evd.querySelector('.hl-evd-detail'); d.innerHTML = stageCard(k); paintIcons(d);
     }
     function stopJourney() {
@@ -1343,11 +1348,52 @@
       setStage(0);
       journeyTimer = setInterval(() => { if (evdStage >= 4) { stopJourney(); return; } setStage(evdStage + 1); }, reduced() ? 3200 : 2400);
     }
+    const drawFunnelLinks = () => {
+      const flow = evd.querySelector('.hl-evd-flow'); if (!flow) return;
+      flow.querySelector('.hl-ul-links')?.remove();
+      const out = flow.querySelector('.hl-gf-mouth'), nodes = [...flow.querySelectorAll('.hl-evd-node')];
+      if (!out || !nodes.length || !flow.offsetParent || innerWidth <= 900) return;
+      const NS = 'http://www.w3.org/2000/svg', fb = flow.getBoundingClientRect(), ob = out.getBoundingClientRect();
+      const make = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+      const ox = ob.left + ob.width / 2 - fb.left, oy = ob.bottom - fb.top + 2;
+      const svg = make('svg', { class: 'hl-ul-links hl-evd-links', 'aria-hidden': 'true' });
+      // the stream leaves the spout, swoops down and back up, then runs straight through every stage; "ideas" travel along it
+      const nbs = nodes.map(n => n.getBoundingClientRect());
+      const ny = nbs[0].top + nbs[0].height / 2 - fb.top, x1 = nbs[0].left - fb.left - 34, xe = nbs[nbs.length - 1].left + nbs[nbs.length - 1].width / 2 - fb.left;
+      const low = oy + 46, my = (low + ny) / 2;
+      const sd = `M${ox} ${oy} C${ox} ${low} ${ox + 40} ${low} ${(ox + x1) / 2} ${my} S${x1 - 10} ${ny} ${x1 + 30} ${ny} H${xe}`;
+      const sg = make('g', {}); sg.style.setProperty('--c', '#ff7ccf'); sg.style.setProperty('--k', 1);
+      sg.append(make('path', { class: 'hl-evd-dots is-stream', d: sd, id: 'hl-evd-stream' }));
+      // one idea at a time: it travels the whole stream (85% of the cycle), then a short pause before the next sets off
+      [0].forEach(b => { const orb = make('circle', { class: 'hl-evd-orb', r: 5 });
+        const am = make('animateMotion', { dur: '10s', begin: `${b}s`, repeatCount: 'indefinite', keyPoints: '0;1;1', keyTimes: '0;.85;1', calcMode: 'linear' });
+        const mp = make('mpath', { href: '#hl-evd-stream' }); am.append(mp); orb.append(am);
+        const fade = make('animate', { attributeName: 'opacity', dur: '10s', begin: `${b}s`, repeatCount: 'indefinite', values: '0;1;1;0;0', keyTimes: '0;.05;.8;.85;1' }); orb.append(fade);
+        sg.append(orb); });
+      svg.append(sg); flow.prepend(svg);
+      // light up each stage icon as an idea orb passes it
+      const stream = sg.querySelector('#hl-evd-stream'), L = stream.getTotalLength();
+      const fracs = nbs.map(nb => { const cx = nb.left + nb.width / 2 - fb.left; let lo = 0, hi = L;
+        for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; (stream.getPointAtLength(m).x < cx || stream.getPointAtLength(m).y > ny + 2 ? lo = m : hi = m); } return hi / L; });
+      const DUR = 10, BEGINS = [0], TRAVEL = .85;
+      const tick = () => {
+        if (!svg.isConnected || !evd.open) return;
+        const t = svg.getCurrentTime();
+        nodes.forEach((n, k) => { const lit = BEGINS.some(b => { if (t < b) return false; const ph = ((t - b) % DUR) / DUR; return ph < TRAVEL && Math.abs(ph / TRAVEL - fracs[k]) < .03; });
+          n.classList.toggle('is-lit', lit); });
+        requestAnimationFrame(tick);
+      };
+      if (!evdMotion || evdMotion()) requestAnimationFrame(tick);
+      svg.append(make('circle', { class: 'hl-ul-origin', cx: ox, cy: oy, r: 5 }));
+      requestAnimationFrame(() => svg.classList.add('is-live'));
+    };
     const evdShowTab = id => {
       if (id !== 'path') stopJourney();
       evdTab = id;
       evd.querySelectorAll('[data-evd-tab]').forEach(t => { const on = t.dataset.evdTab === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
       evd.querySelectorAll('.hl-evd-panel').forEach(p => { p.hidden = p.id !== `hl-evd-p-${id}`; });
+      if (id === 'path') requestAnimationFrame(drawFunnelLinks);
+      const fn = evd.querySelector('.hl-evd-footnote'); if (fn) fn.hidden = id === 'path';
       // How it's scored plays in order: value, ×, feasibility, then the four places an idea can land
       const sp = evd.querySelector('#hl-evd-p-score');
       if (id === 'score' && sp) { sp.classList.remove('is-playing'); void sp.offsetWidth; sp.classList.add('is-playing'); }
@@ -1429,7 +1475,7 @@
     };
     function openEval(from) {
       evdFrom = from; evdAnim?.cancel(); stopJourney(); evdShowTab('path'); setStage(0); evd.showModal(); evd.scrollTop = 0;
-      setTimeout(() => drawCurveIn(evd), evdMotion() ? 560 : 0);
+      setTimeout(() => { drawCurveIn(evd); drawFunnelLinks(); }, evdMotion() ? 560 : 0);
       if (!evdMotion()) return;
       evdAnim = evd.animate([{ clipPath: evdFold(), opacity: .5 }, { clipPath: 'inset(0 0 0 0 round 22px)', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
       try { evd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, pseudoElement: '::backdrop' }); } catch { /* no ::backdrop animation */ }
@@ -1487,7 +1533,7 @@
       dlg.append(link);
       void link.getBoundingClientRect(); link.classList.add('is-live');
     }
-    addEventListener('resize', () => { if (story.open) drawStoryCurve(); if (evd?.open) drawCurveIn(evd); });
+    addEventListener('resize', () => { if (story.open) drawStoryCurve(); if (evd?.open) { drawCurveIn(evd); drawFunnelLinks(); } });
     const showStory = i => { storyAt = (i + STORIES.length) % STORIES.length; story.innerHTML = storyPage(STORIES[storyAt], storyAt); story.classList.toggle('is-discovery', STORIES[storyAt].status === 'In discovery'); paintIcons(story); requestAnimationFrame(drawStoryCurve); };
     // The planet flies between its row in the list and the story, like a use case in the radar.
     const rowPlanet = () => page.querySelector(`.hl-ul-row[data-story="${STORIES[storyAt].id}"] .hl-pl`);

@@ -4584,3 +4584,241 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-evd-try.is-left { position: absolute !important; top: 14px; right: 14px; z-index: 2; margin: 0 !important; width: auto !important; align-self: auto !important; white-space: nowrap; }
 .hl-evd-try.is-left { top: 26px !important; right: 22px !important; }
 .hl-eval-outcomes .is-ideation, .hl-evd .hl-evd-ocards .is-ideation { --o: #f5c26b; }
+/* ===== The path as a readable timeline: every stage shows its description under its name; the selected / playing stage is highlighted.
+   The separate stage card (with Previous / Next) is no longer needed. */
+.hl-evd .hl-evd-detail { display: none !important; }
+.hl-evd .hl-evd-steps { align-items: start; }
+.hl-evd .hl-evd-steps li { display: flex; }
+.hl-evd .hl-evd-steps button { align-content: start; height: 100%; padding: 0 10px 16px !important; border-radius: 16px; transition: background .25s, box-shadow .25s; }
+.hl-evd .hl-evd-step-d { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: #8f889b; transition: color .25s; }
+.hl-evd .hl-evd-steps button[aria-pressed="true"] { background: linear-gradient(180deg, transparent 22px, #de009014 22px); box-shadow: inset 0 -2px 0 #ff5cc0; }
+.hl-evd .hl-evd-steps button[aria-pressed="true"] .hl-evd-step-d { color: #e9e4f1; }
+.hl-evd .hl-evd-steps button:hover .hl-evd-step-d { color: #c9c2d4; }
+@media (max-width: 760px) {
+  .hl-evd .hl-evd-steps button { grid-template-columns: 46px 1fr; padding: 8px 10px !important; }
+  .hl-evd .hl-evd-step-d { grid-column: 2; }
+  .hl-evd .hl-evd-steps button[aria-pressed="true"] { background: #de009014; box-shadow: inset 2px 0 0 #ff5cc0; }
+}
+/* the whole path is visible, so no "Play journey" bar; more room between and inside the stages */
+.hl-evd .hl-evd-pathbar { display: none !important; }
+.hl-evd .hl-evd-steps { column-gap: 18px !important; margin-top: 8px !important; }
+.hl-evd .hl-evd-steps button { padding: 0 16px 20px !important; gap: 10px !important; }
+.hl-evd .hl-evd-step-d { margin-top: 6px !important; line-height: 1.55 !important; }
+.hl-evd .hl-evd-steps small { margin-top: -2px; }
+/* ===== Intake as a gate: a curly bracket closes the Intake stage; from its tip a dotted line flows out to the other stages */
+.hl-evd .hl-evd-steps li { position: relative; }
+.hl-evd-gate { position: absolute; z-index: 2; right: -14px; top: -37px; width: 22px; height: 120px; overflow: visible; pointer-events: none; }
+.hl-evd-gate path { fill: none; stroke: #ff5cc0; stroke-width: 2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px #ff5cc0aa); }
+/* the track: a moving dotted line from the gate's tip to the last stage (replaces the solid line and its fill) */
+.hl-evd .hl-evd-steps::after { display: none !important; }
+.hl-evd .hl-evd-steps::before { left: calc(20% + 8px) !important; right: 10% !important; top: 22px !important; height: 2px !important; background: none !important;
+  background-image: radial-gradient(circle, #ff7ccf 1.2px, transparent 1.6px) !important; background-size: 10px 2px !important; background-repeat: repeat-x !important;
+  opacity: .85; animation: hl-evd-flow 1.2s linear infinite; }
+@keyframes hl-evd-flow { to { background-position: 10px 0; } }
+@media (max-width: 760px) { .hl-evd-gate { display: none; } .hl-evd .hl-evd-steps::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hl-evd .hl-evd-steps::before { animation: none; } }
+
+/* ===== The path, redesigned: Intake is a gate (ideas drift into a funnel and leave through a glowing gate);
+   a moving dotted pipeline then carries them through the four stages, each a node with its text beneath. */
+.hl-evd-flow { display: grid; grid-template-columns: minmax(230px, 1.2fr) minmax(0, 4fr); align-items: stretch; margin-top: 10px; }
+.hl-evd-gatecard { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 0 20px 20px 0; border: 0; border-radius: 18px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.hl-gf { display: block; width: 100%; height: 80px; overflow: visible; }
+.hl-gf-wall { fill: none; stroke: #ff5cc0; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .75; }
+.hl-gf-gate { stroke: #fff; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px #ff5cc0) drop-shadow(0 0 12px #ff5cc0); }
+.hl-gf-p { fill: #ffb3e2; }
+.hl-evd-gate-t { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.hl-evd-gate-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #de009033; color: #ff9ad8; box-shadow: inset 0 0 0 1px #ff5cc066; }
+.hl-evd-gate-ic svg { width: 17px; height: 17px; }
+.hl-evd-gatecard .hl-evd-step-l { font: 600 16px/1.2 Inter, system-ui, sans-serif; color: #fff; }
+.hl-evd-gatecard small { flex-basis: 100%; font-size: 12px; font-weight: 500; color: #ff9ad8; }
+.hl-evd-flow .hl-evd-step-d { display: block; font-size: 12.5px; line-height: 1.55; color: #8f889b; transition: color .25s; }
+/* pipeline */
+.hl-evd-pipe { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; }
+.hl-evd-pipe::before { content: ''; position: absolute; left: -16px; right: 12.5%; top: 39px; height: 2px; pointer-events: none;
+  background-image: radial-gradient(circle, #ff7ccf 1.3px, transparent 1.7px); background-size: 10px 2px; background-repeat: repeat-x; animation: hl-evd-flow 1.1s linear infinite; }
+.hl-evd-pipe li { display: flex; }
+.hl-evd-pipe button { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; width: 100%; padding: 17px 12px 18px; border: 0; border-radius: 16px; background: none;
+  color: #c9c2d4; font: inherit; text-align: center; cursor: pointer; transition: background .25s, box-shadow .25s; }
+.hl-evd-node { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #16131d; color: #ff9ad8; box-shadow: inset 0 0 0 1.5px #ff5cc066, 0 0 0 6px #0b0a10; transition: background .25s, box-shadow .25s, color .25s; }
+.hl-evd-node svg { width: 19px; height: 19px; }
+.hl-evd-pipe .hl-evd-step-l { font: 600 14.5px/1.3 Inter, system-ui, sans-serif; color: #e9e4f1; }
+/* selected stage (gate or a node) */
+.hl-evd-gatecard[aria-pressed="true"], .hl-evd-pipe button[aria-pressed="true"] { background: linear-gradient(180deg, #de00901a, #de009008); box-shadow: inset 0 -2px 0 #ff5cc0; }
+.hl-evd-gatecard[aria-pressed="true"] .hl-evd-step-d, .hl-evd-pipe button[aria-pressed="true"] .hl-evd-step-d { color: #e9e4f1; }
+.hl-evd-pipe button[aria-pressed="true"] .hl-evd-node { background: #de0090; color: #fff; box-shadow: 0 0 0 6px #0b0a10, 0 0 18px #de0090aa; }
+.hl-evd-pipe button:hover .hl-evd-node { box-shadow: inset 0 0 0 1.5px #ff5cc0, 0 0 0 6px #0b0a10; }
+.hl-evd-gatecard:focus-visible, .hl-evd-pipe button:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px #ff9ad8; }
+.hl-evd-gatecard[aria-pressed="true"] { padding-left: 14px; }
+@media (max-width: 900px) {
+  .hl-evd-flow { grid-template-columns: 1fr; gap: 10px; }
+  .hl-evd-pipe { grid-template-columns: 1fr; row-gap: 6px; } .hl-evd-pipe::before { display: none; }
+  .hl-evd-pipe button { grid-template-columns: 46px 1fr; justify-items: start; text-align: start; padding: 10px; column-gap: 12px; }
+  .hl-evd-pipe .hl-evd-step-d { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .hl-evd-pipe::before { animation: none; } .hl-gf-p { display: none; } }
+/* Intake name and "Your idea starts here" sit inside the funnel, between its two walls */
+.hl-evd-gatecard { --gf-h: 120px; }
+.hl-gf { height: var(--gf-h) !important; }
+.hl-evd-gate-t { position: absolute; left: 16%; top: calc(var(--gf-h) / 2); translate: 0 -50%; z-index: 1; max-width: 64%; gap: 4px 8px !important; pointer-events: none; }
+.hl-evd-gate-ic { width: 28px !important; height: 28px !important; border-radius: 8px !important; background: #0b0a10cc !important; }
+.hl-evd-gate-ic svg { width: 15px !important; height: 15px !important; }
+.hl-evd-gatecard .hl-evd-gate-t .hl-evd-step-l { font-size: 15px !important; text-shadow: 0 0 8px #0b0a10; }
+.hl-evd-gatecard .hl-evd-gate-t small { font-size: 11.5px !important; text-shadow: 0 0 6px #0b0a10; }
+.hl-gf-p { opacity: .7; }
+/* the pipeline's line and nodes line up with the taller funnel's gate */
+.hl-evd-pipe::before { top: 59px !important; }
+.hl-evd-pipe button { padding-top: 37px !important; }
+/* pipeline stages: name above the icon, description below; the icon stays on the line, level with the gate */
+.hl-evd-pipe .hl-evd-step-l { order: -1; min-height: 19px; line-height: 19px !important; white-space: nowrap; }
+.hl-evd-pipe button { padding-top: 9px !important; }
+@media (max-width: 900px) { .hl-evd-pipe .hl-evd-step-l { order: 0; white-space: normal; } .hl-evd-pipe button { padding-top: 10px !important; } }
+/* all of Intake's text sits between the funnel's two walls; the funnel is taller to hold it */
+.hl-evd-gatecard { --gf-h: 190px; padding-bottom: 12px !important; }
+.hl-evd-gate-t { left: 14% !important; max-width: 60% !important; }
+.hl-evd-gate-t .hl-evd-step-d { flex-basis: 100%; margin-top: 4px; font-size: 12px !important; line-height: 1.45 !important; color: #b9b2c6 !important; text-shadow: 0 0 8px #0b0a10; }
+.hl-evd-gatecard[aria-pressed="true"] .hl-evd-gate-t .hl-evd-step-d { color: #e9e4f1 !important; }
+.hl-evd-pipe::before { top: 94px !important; }
+.hl-evd-pipe button { padding-top: 44px !important; }
+@media (max-width: 900px) { .hl-evd-pipe button { padding-top: 10px !important; } }
+/* more breathing room: between the gate and the pipeline, between stages, and between the lines of text */
+.hl-evd-flow { column-gap: 28px !important; margin-top: 18px !important; }
+.hl-evd-pipe { column-gap: 22px !important; }
+.hl-evd-pipe::before { left: -30px !important; }
+.hl-evd-pipe button { gap: 12px !important; padding-inline: 14px !important; padding-bottom: 22px !important; }
+.hl-evd-gate-t { gap: 6px 10px !important; }
+.hl-evd-gate-t .hl-evd-step-d { margin-top: 8px !important; }
+.hl-evd-pipe button { padding-top: 40px !important; }
+@media (max-width: 900px) { .hl-evd-pipe button { padding-top: 10px !important; } }
+/* ===== The gate as a real funnel: a rimmed mouth, a tapering translucent cone, a narrow spout and a glowing outlet; Intake text inside the cone */
+@media (min-width: 901px) { .hl-evd-flow { grid-template-columns: 440px minmax(0, 1fr) !important; column-gap: 0 !important; } }
+.hl-evd-gatecard { --gf-h: 200px; padding: 0 0 12px !important; background: none !important; box-shadow: none !important; }
+.hl-gf { width: 440px !important; max-width: 100%; height: 200px !important; }
+.hl-gf-wall, .hl-gf-gate { display: none; }
+.hl-gf-body { fill: url(#hl-gf-body); stroke: #ff5cc0; stroke-width: 1.5; }
+.hl-gf-shine { fill: none; stroke: url(#hl-gf-shine); stroke-width: 6; stroke-linecap: round; }
+.hl-gf-spout { fill: #de009066; stroke: #ff5cc0; stroke-width: 1.5; }
+.hl-gf-rim { fill: #0b0a10; fill-opacity: .55; stroke: #ff9ad8; stroke-width: 2; }
+.hl-gf-mouth { fill: #fff; filter: drop-shadow(0 0 6px #ff5cc0) drop-shadow(0 0 14px #ff5cc0); }
+.hl-gf-p { fill: #ffd1ee; opacity: 1 !important; }
+.hl-evd-gate-t { left: 76px !important; top: 100px !important; max-width: 190px !important; }
+.hl-evd-gate-t .hl-evd-step-d { font-size: 11.5px !important; }
+.hl-evd-gatecard[aria-pressed="true"] .hl-gf-body { stroke-width: 2; filter: drop-shadow(0 0 10px #de009066); }
+/* the pipeline's dotted line comes straight out of the outlet (gate centre at 100px) */
+.hl-evd-pipe::before { left: -26px !important; top: 99px !important; }
+.hl-evd-pipe button { padding-top: 46px !important; }
+@media (max-width: 900px) { .hl-gf { width: 100% !important; } .hl-evd-pipe button { padding-top: 10px !important; } }
+/* ===== Funnel from the top: a wide rimmed mouth, the cone narrowing down to a spout; the dotted line drops out of the spout and turns right into the stages */
+.hl-evd-gatecard { --gf-h: 170px; }
+.hl-gf { width: 440px !important; height: 170px !important; }
+.hl-gf-rim { fill: #0b0a10; fill-opacity: .5; stroke: #ff9ad8; stroke-width: 2; }
+.hl-gf-out { fill: none; stroke: #ff7ccf; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 9; animation: hl-gf-out 1.1s linear infinite; }
+@keyframes hl-gf-out { to { stroke-dashoffset: -9.1; } }
+.hl-evd-gate-t { left: 70px !important; right: auto; top: 26px !important; translate: none !important; width: 300px; max-width: none !important; justify-content: center; text-align: center; }
+.hl-evd-gate-t .hl-evd-step-d { font-size: 11.5px !important; }
+.hl-evd-gate-ic { display: none !important; }
+/* the pipeline line sits at the level where the spout's line turns right (y = 158) */
+.hl-evd-pipe::before { left: 0 !important; top: 157px !important; }
+.hl-evd-pipe .hl-evd-step-l { order: 0 !important; }
+.hl-evd-pipe button { padding-top: 135px !important; }
+@media (max-width: 900px) { .hl-gf { width: 100% !important; height: auto !important; } .hl-evd-gate-t { left: 16% !important; width: 68%; } .hl-gf-out { display: none; } .hl-evd-pipe button { padding-top: 10px !important; } }
+@media (prefers-reduced-motion: reduce) { .hl-gf-out { animation: none; } }
+
+/* ===== Funnel centred on top; branching lines (as in Use case highlights) run from its outlet down to the four stages */
+.hl-evd-flow { position: relative; grid-template-columns: 1fr !important; justify-items: stretch; row-gap: 70px !important; }
+.hl-evd-gatecard { justify-self: center; width: 440px; max-width: 100%; }
+.hl-evd-links { z-index: 0; }
+.hl-evd-pipe { position: relative; z-index: 1; }
+.hl-evd-pipe::before { display: none !important; }
+.hl-evd-pipe button { padding-top: 12px !important; }
+@media (max-width: 900px) { .hl-evd-flow { row-gap: 14px !important; } }
+/* The path: no section title (more room for the funnel) */
+#hl-evd-h-path { display: none !important; }
+#hl-evd-p-path .hl-evd-flow { margin-top: 0 !important; }
+/* funnel: only "Intake" and "Your idea starts here" inside (in its wide mouth, clear of the walls);
+   the description sits beside the funnel; ideas start below the text */
+.hl-evd-gate-t { top: 24px !important; left: 120px !important; width: 200px !important; }
+.hl-evd-gatecard .hl-evd-gate-t .hl-evd-step-l { font-size: 15px !important; }
+.hl-evd-gate-d { position: absolute; left: calc(100% + 28px); top: 30px; width: 240px; text-align: start; font-size: 13px !important; line-height: 1.55 !important; color: #c9c2d4 !important; }
+.hl-evd-gate-d::before { content: ''; position: absolute; left: -18px; top: 9px; width: 10px; height: 1px; background: #ff5cc0; }
+@media (max-width: 1100px) { .hl-evd-gate-d { position: static; width: auto; margin-top: 8px; text-align: center; } .hl-evd-gate-d::before { display: none; } }
+/* smaller funnel (about 73% of before) */
+.hl-evd-gatecard { width: 320px !important; }
+.hl-gf { width: 320px !important; height: 124px !important; }
+.hl-evd-gate-t { top: 16px !important; left: 85px !important; width: 150px !important; gap: 2px 6px !important; }
+.hl-evd-gatecard .hl-evd-gate-t .hl-evd-step-l { font-size: 13.5px !important; }
+.hl-evd-gatecard .hl-evd-gate-t small { font-size: 10.5px !important; }
+.hl-evd-gate-d { top: 18px !important; }
+.hl-evd-flow { row-gap: 56px !important; }
+/* narrower funnel (same height) */
+.hl-evd-gatecard { width: 220px !important; }
+.hl-gf { width: 220px !important; height: 124px !important; }
+.hl-evd-gate-t { left: 25px !important; width: 170px !important; top: 15px !important; }
+/* funnel: no explanation beside it; larger "Intake" and "Your idea starts here" */
+.hl-evd-gate-d { display: none !important; }
+.hl-evd-gatecard .hl-evd-gate-t .hl-evd-step-l { font-size: 17px !important; }
+.hl-evd-gatecard .hl-evd-gate-t small { font-size: 12.5px !important; }
+.hl-evd-gate-t { top: 13px !important; gap: 3px 6px !important; }
+/* step by step: the funnel sits above the first stage; lines run stage to stage, each drawing in after the last */
+@media (min-width: 901px) { .hl-evd-gatecard { justify-self: start !important; margin-left: calc((100% - 66px) / 8 - 110px) !important; } }
+.hl-evd-arrowhead { fill: none !important; stroke: var(--c, #ff7ccf); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hl-evd-links.is-live .hl-ul-line:not(.is-stem) { animation-delay: calc(.2s + (var(--k) - 1) * .45s) !important; }
+.hl-evd-links.is-live .hl-ul-pulse { animation-delay: calc(.9s + (var(--k) - 1) * .45s) !important; }
+.hl-evd-links.is-live .hl-ul-node { animation-delay: calc(.7s + (var(--k) - 1) * .45s) !important; }
+/* taller funnel; "Your idea / starts here" on two lines; dotted, curved, moving connectors */
+.hl-gf { height: 169px !important; }
+.hl-evd-gate-t { top: 16px !important; }
+.hl-evd-gatecard .hl-evd-gate-t small { line-height: 1.3; }
+.hl-evd-dots { fill: none; stroke: var(--c, #ff7ccf); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.1 9; opacity: 0; filter: drop-shadow(0 0 4px #ff5cc0aa);
+  animation: hl-evd-dots-in .4s ease-out calc(.2s + (var(--k) - 1) * .35s) forwards, hl-evd-dots-run 1s linear infinite; }
+@keyframes hl-evd-dots-in { to { opacity: 1; } }
+@keyframes hl-evd-dots-run { to { stroke-dashoffset: -9.1; } }
+.hl-evd-links .hl-ul-node { opacity: 0; animation: hl-evd-dots-in .4s ease-out calc(.45s + (var(--k) - 1) * .35s) forwards !important; }
+@media (prefers-reduced-motion: reduce) { .hl-evd-dots { animation: hl-evd-dots-in .01s forwards; } }
+/* funnel text centred in the funnel; ideas fall in from outside, above the rim */
+.hl-evd-gate-t { left: 0 !important; width: 220px !important; top: 34px !important; display: flex !important; flex-direction: column; align-items: center; text-align: center; }
+.hl-evd-gatecard .hl-evd-gate-t small { flex-basis: auto !important; }
+.hl-evd-gatecard, .hl-gf { overflow: visible !important; }
+.hl-evd-flow { padding-top: 50px; }
+.hl-evd-flow { padding-top: 16px !important; }
+.hl-evd-dots.is-stream { stroke-width: 2.8; }
+/* ===== Compact path: the funnel sits beside the stages; the stream swoops out of the spout and runs straight through every stage icon */
+@media (min-width: 901px) {
+  .hl-evd-flow { grid-template-columns: 220px minmax(0, 1fr) !important; column-gap: 48px !important; row-gap: 0 !important; align-items: start; padding-top: 16px !important; }
+  .hl-evd-gatecard { justify-self: start !important; margin-left: 0 !important; }
+  .hl-evd-pipe button { padding-top: 62px !important; }
+}
+.hl-evd-orb { fill: #fff; filter: drop-shadow(0 0 6px #ff5cc0) drop-shadow(0 0 12px #ff5cc0); opacity: 0; }
+.hl-evd-pipe .hl-evd-node { box-shadow: inset 0 0 0 1.5px #ff5cc066, 0 0 0 7px #0b0a10 !important; }
+.hl-evd-links .hl-ul-node { display: none; }
+@media (prefers-reduced-motion: reduce) { .hl-evd-orb { display: none; } }
+/* slower dotted flow */
+.hl-evd-dots { animation-duration: .4s, 2.4s !important; }
+/* a stage icon lights up while an idea orb passes through it */
+.hl-evd-pipe .hl-evd-node { transition: background .35s, color .35s, box-shadow .35s, scale .35s; }
+.hl-evd-pipe .hl-evd-node.is-lit { background: #de0090; color: #fff; scale: 1.1; box-shadow: 0 0 0 7px #0b0a10, 0 0 22px #ff5cc0, 0 0 40px #de009088 !important; }
+/* passing light: the icon brightens (lighter ring and glow), not a pink fill */
+.hl-evd-pipe .hl-evd-node.is-lit { background: #2a2433 !important; color: #fff !important; scale: 1.06; box-shadow: inset 0 0 0 1.5px #ffffffcc, 0 0 0 7px #0b0a10, 0 0 18px #ffffff55 !important; }
+@media (min-width: 901px) { .hl-evd-flow { column-gap: 0 !important; } .hl-evd-pipe { margin-left: -24px; } }
+/* seven perspectives sit under the funnel, in the left column (higher up, beside the stages) */
+@media (min-width: 901px) {
+  .hl-evd-flow > .hl-evd-pipe { grid-column: 2; grid-row: 1 / span 2; }
+  .hl-evd-flow > .hl-evd-intake-p { grid-column: 1; grid-row: 2; margin-top: 18px !important; align-self: start; }
+}
+/* seven perspectives back below the path at full width (original formatting), just with less space above */
+@media (min-width: 901px) {
+  .hl-evd-flow > .hl-evd-pipe { grid-row: 1 !important; }
+  .hl-evd-flow > .hl-evd-intake-p { grid-column: 1 / -1 !important; grid-row: 2 !important; margin-top: 4px !important; }
+}
+.hl-evd-footnote[hidden] { display: none !important; }
+/* seven perspectives: always open, as a tidy aligned band (heading + note, then compact cards in a 4-column grid) */
+.hl-evd-intake-p { margin-top: 8px !important; padding-top: 20px; border-top: 1px solid #ffffff12; }
+.hl-evd-persp-h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font: 600 15px/1.3 Inter, system-ui, sans-serif; color: #fff; }
+.hl-evd-persp-h span { font-size: 12.5px; font-weight: 400; color: #8f889b; }
+.hl-evd-intake-p .hl-evd-people { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; margin: 0; padding: 0; list-style: none; }
+.hl-evd-intake-p .hl-evd-people li { display: flex; align-items: center; gap: 12px; padding: 12px 14px !important; border-radius: 12px; background: #ffffff07; }
+.hl-evd-intake-p .hl-eval-icon { flex: none; width: 34px !important; height: 34px !important; border-radius: 10px; }
+.hl-evd-intake-p .hl-eval-icon svg { width: 16px; height: 16px; }
+.hl-evd-intake-p .hl-evd-people strong { display: block; font-size: 13.5px !important; color: #fff; }
+.hl-evd-intake-p .hl-evd-people li > span:last-child > span { display: block; font-size: 12px !important; line-height: 1.4; color: #9a93a6; }
+@media (max-width: 1100px) { .hl-evd-intake-p .hl-evd-people { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 560px) { .hl-evd-intake-p .hl-evd-people { grid-template-columns: 1fr !important; } .hl-evd-persp-h { flex-direction: column; gap: 2px; } }
