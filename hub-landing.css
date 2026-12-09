@@ -4517,3 +4517,69 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 /* Our services: less space above the heading (content starts near the top of the fold instead of centred) */
 @media (min-width: 1024px) { .hl-page #about.hl-section { justify-content: flex-start !important; padding-top: clamp(16px, 3vh, 32px) !important; } }
 .hl-sv-strip.is-end { margin: 8px 0 0 !important; }
+
+/* ===== Evaluation review (9 Dec): bigger grid with classic axes, a larger dot, blur while it moves, no bullets, an interaction hint */
+@media (min-width: 901px) { #hl-evd-p-score .hl-evd-scores { grid-template-columns: minmax(290px, .8fr) 40px minmax(0, 2fr) !important; } }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat strong::before { display: none !important; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat p, .hl-evd-rule { margin-left: 0 !important; }
+.hl-evd-lands .hl-evd-quad .hl-evd-cat { min-height: 170px !important; }
+.hl-evd .hl-evd-lands > .hl-evd-quad { margin: 6px 0 44px 34px !important; overflow: visible; }
+/* midlines (the cut-offs) and ticks: 1 at the origin, the cut-off in the middle, 4 at the end */
+.hl-evd-quad::before, .hl-evd-quad::after { content: ''; position: absolute; z-index: 1; pointer-events: none; }
+.hl-evd-quad::before { left: 50%; top: -8px; bottom: -8px; border-left: 1.5px dashed #ff5cc099; }
+.hl-evd-quad::after { top: 50%; left: -8px; right: -8px; border-top: 1.5px dashed #ff5cc099; }
+.hl-evd-tk { position: absolute; z-index: 1; font: 600 11.5px var(--mono, ui-monospace, monospace); color: #8f889b; }
+.hl-evd-tk.is-mid { color: #ff9ad8; }
+.hl-evd-tk.is-y { left: -30px; width: 24px; text-align: right; translate: 0 -50%; }
+.hl-evd-tk.is-y:not(.is-mid):not(.is-b) { top: 6px; } .hl-evd-tk.is-y.is-mid { top: 50%; } .hl-evd-tk.is-y.is-b { bottom: -6px; translate: 0 0; }
+.hl-evd-tk.is-x { bottom: -22px; translate: -50% 0; } .hl-evd-tk.is-x.is-l { left: 6px; } .hl-evd-tk.is-x.is-mid { left: 50%; } .hl-evd-tk.is-x.is-r { left: calc(100% - 6px); }
+.hl-evd-quad-ax.is-y { bottom: -42px !important; left: 0 !important; } .hl-evd-quad-ax.is-x { bottom: -42px !important; right: 0 !important; }
+/* the dot: bigger, purple-pink */
+.hl-evd-qdot { width: 24px !important; height: 24px !important; margin: 0 0 -12px -12px !important; z-index: 3 !important;
+  background: radial-gradient(circle at 35% 35%, #fff, #e9d5ff 40%, #c084fc) !important; box-shadow: 0 0 0 6px #a855f740, 0 0 22px #c084fccc !important; transition: left .6s cubic-bezier(.22,1,.36,1), bottom .6s cubic-bezier(.22,1,.36,1) !important; }
+/* while the dot moves, the other squares soften and blur */
+.hl-evd-quad .hl-evd-cat { transition: filter .3s, opacity .3s, box-shadow .3s, background .3s; }
+.hl-evd-quad.is-moving .hl-evd-cat:not(.is-example) { filter: blur(2.5px); opacity: .45; }
+/* interaction hint beside "Where it lands" */
+.hl-evd-lands .hl-evd-card-h { flex-wrap: wrap; }
+.hl-evd-try { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #a855f71f; box-shadow: inset 0 0 0 1px #c084fc55;
+  font: 500 12px/1.2 Inter, system-ui, sans-serif; color: #e9d5ff; }
+.hl-evd-try svg { width: 14px; height: 14px; animation: hl-evd-tap 1.8s ease-in-out infinite; }
+@keyframes hl-evd-tap { 0%, 60%, 100% { translate: 0 0; scale: 1; } 30% { translate: 0 2px; scale: .88; } }
+/* the meters themselves show they can be clicked */
+.hl-evd .hl-evd-meter { cursor: pointer; }
+.hl-evd-intake-p { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .hl-evd-try svg { animation: none; } .hl-evd-quad.is-moving .hl-evd-cat:not(.is-example) { filter: none; } }
+/* "Kept for later": a calm neutral tone (not red), so it does not read as a rejection; four outcome cards per row */
+.hl-eval-outcomes .is-later, .hl-evd .hl-evd-ocards .is-later { --o: #b9b2c6; }
+.hl-evd .hl-evd-ocards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+@media (max-width: 900px) { .hl-evd .hl-evd-ocards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* classic X / Y axes: an L-shaped axis on the left and bottom with arrowheads, named axes, ticks along them */
+.hl-evd .hl-evd-lands > .hl-evd-quad { margin: 14px 8px 52px 62px !important; }
+.hl-evd-quad-ax { display: none !important; }
+.hl-evd-axis { position: absolute; z-index: 1; pointer-events: none; background: #d8d2e2; }
+.hl-evd-axis.is-y { left: -12px; top: -14px; bottom: -12px; width: 2px; }
+.hl-evd-axis.is-x { left: -12px; right: -14px; bottom: -12px; height: 2px; }
+.hl-evd-axis::after { content: ''; position: absolute; border: 6px solid transparent; }
+.hl-evd-axis.is-y::after { top: -10px; left: -5px; border-bottom: 10px solid #d8d2e2; border-top: 0; }
+.hl-evd-axis.is-x::after { right: -10px; top: -5px; border-left: 10px solid #d8d2e2; border-right: 0; }
+.hl-evd-tk.is-y { left: -46px !important; width: 28px; }
+.hl-evd-tk.is-x { bottom: -34px !important; }
+.hl-evd-axl { position: absolute; z-index: 1; font: 600 12.5px Inter, system-ui, sans-serif; color: #fff; white-space: nowrap; }
+.hl-evd-axl.is-y { left: -58px; top: 50%; translate: -50% -50%; rotate: -90deg; }
+.hl-evd-axl.is-x { left: 50%; bottom: -54px; translate: -50% 0; }
+.hl-evd-try.is-left { margin: 0 0 10px; align-self: flex-start; }
+/* no dashed midlines; thinner axes and arrowheads */
+.hl-evd-quad::before, .hl-evd-quad::after { display: none !important; }
+.hl-evd-axis.is-y { width: 1px !important; }
+.hl-evd-axis.is-x { height: 1px !important; }
+.hl-evd-axis.is-y::after { top: -7px !important; left: -3.5px !important; border-width: 0 4px 7px !important; border-style: solid !important; border-color: transparent transparent #d8d2e2 !important; }
+.hl-evd-axis.is-x::after { right: -7px !important; top: -3.5px !important; border-width: 4px 0 4px 7px !important; border-style: solid !important; border-color: transparent transparent transparent #d8d2e2 !important; }
+/* compact hint */
+.hl-evd-try { gap: 5px !important; padding: 2px 8px !important; font-size: 11px !important; }
+.hl-evd-try svg { width: 12px !important; height: 12px !important; }
+.hl-evd-try.is-left { margin-bottom: 6px !important; }
+/* hint as a small chip in the top-right corner of the Business value card (no full-width bar) */
+#hl-evd-p-score .hl-evd-stack { position: relative; }
+.hl-evd-try.is-left { position: absolute !important; top: 14px; right: 14px; z-index: 2; margin: 0 !important; width: auto !important; align-self: auto !important; white-space: nowrap; }
+.hl-evd-try.is-left { top: 26px !important; right: 22px !important; }

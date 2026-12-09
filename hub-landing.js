@@ -678,11 +678,10 @@
   const FEASIBILITY = ['Strategic alignment', 'Adoption viability', 'Technical complexity', 'Technology maturity', 'Data readiness'];
   const TRIAGE = ['Opportunities evaluated', 'Opportunity register', 'Intake', 'Prototype', 'Scaling'];
   const OUTCOMES = [
-    ['discovery', 'users-round', 'Discovery session', 'Moves to a discovery session with a sponsor.'],
-    ['bau', 'wrench', 'BAU delivery', 'Built through business-as-usual development or delivery.'],
-    ['prototype', 'flask-conical', 'Prototype', 'The Hub builds a concept prototype.'],
-    ['pilot', 'rocket', 'Pilot', 'A pilot to test the idea in practice.'],
-    ['stop', 'circle-slash', 'Not prioritised', 'Not prioritised, not validated, or does not qualify for intake.'],
+    ['bau', 'wrench', 'BAU delivery', 'Goes to the IT business partner or the digital factory to deliver.'],
+    ['discovery', 'search', 'Discovery & problem framing', 'A discovery session with a sponsor to frame the problem.'],
+    ['prototype', 'flask-conical', 'Co-creation & prototyping', 'Ideation or co-creation with the business, then a concept prototype.'],
+    ['later', 'archive', 'Kept for later', 'Stays on the opportunity register and can be picked up as priorities change.'],
   ];
   const evalBody = () => `
     <p class="hl-evd-intro">Every idea follows the same path and is scored the same way, so you know where it stands and what happens next.</p>
@@ -727,9 +726,9 @@
   // cut-off (2.5) and the quadrant-to-outcome mapping follow the prioritisation sheet loosely and need confirming.
   // Sources: op model triage (opportunities evaluated → register → intake → prototype → scaling) and Humza's notes, 4 Dec 2026.
   const STAGES_INFO = [
-    ['search', 'Opportunities evaluated', 'Opportunities across the business are evaluated.'],
-    ['list-checks', 'Opportunity register', 'Evaluated opportunities are recorded in the opportunity register.'],
-    ['filter', 'Intake', 'The intake gate: top-down idea generation and exploration build a long list of ideas. Each idea is scored on business value and feasibility.'],
+    ['filter', 'Intake', 'The intake gate: top-down idea generation and exploration build a long list of ideas.'],
+    ['list-checks', 'Opportunity register', 'Ideas that pass intake are recorded in the opportunity register.'],
+    ['search', 'Evaluation', 'Each opportunity is evaluated and scored on business value and feasibility.'],
     ['flask-conical', 'Prototype', 'The Hub builds a concept prototype fast. The pod then builds a system prototype on the target system, in about 2–3 weeks.'],
     ['rocket', 'Scaling', 'The backlog of epics and features is tested and refined, the pod builds an MVP in about 2 months, and it moves to production.'],
   ];
@@ -792,13 +791,19 @@
       <section class="hl-evd-panel" id="hl-evd-p-path" aria-labelledby="hl-evd-h-path"><h3 class="hl-sv-h" id="hl-evd-h-path"><span>The path</span></h3>
         <div class="hl-evd-pathbar"><p class="hl-evd-hint">Select a stage, or play the whole journey.</p>
           <button type="button" class="hl-evd-play" data-evd-play aria-pressed="false">${ic('play')}<span>Play journey</span></button></div>
-        <ol class="hl-evd-steps">${STAGES_INFO.map(([icon, name], k) => `<li><button type="button" data-evd-stage="${k}" aria-pressed="${k === 2}"${k === 2 ? ' class="is-here"' : ''}>
-          <span class="hl-evd-step-ic" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span>${k === 2 ? '<small>Your idea starts here</small>' : ''}</button></li>`).join('')}</ol>
-        <div class="hl-evd-detail" aria-live="polite">${stageCard(2)}</div>
+        <ol class="hl-evd-steps">${STAGES_INFO.map(([icon, name], k) => `<li><button type="button" data-evd-stage="${k}" aria-pressed="${k === 0}"${k === 0 ? ' class="is-here"' : ''}>
+          <span class="hl-evd-step-ic" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span>${k === 0 ? '<small>Your idea starts here</small>' : ''}</button></li>`).join('')}</ol>
+        <div class="hl-evd-detail" aria-live="polite">${stageCard(0)}</div>
+        <details class="hl-eval-more hl-evd-intake-p"><summary>Seven perspectives used at intake</summary>
+          <p class="hl-evd-hint">To be merged with the intake questions.</p>
+          <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
+            <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
+          </ul></details>
       </section>
       <section class="hl-evd-panel" id="hl-evd-p-score" aria-labelledby="hl-evd-h-score" hidden><h3 class="hl-sv-h" id="hl-evd-h-score"><span>How it’s scored <button type="button" class="hl-sc-info hl-evd-h-info" data-evd-ex aria-label="Each line is scored 1 (low) to 4 (very high) and averaged. Example: ${EXAMPLES[0][3]}. Click the blocks to try your own." data-tip="Each line is scored 1 (low) to 4 (very high) and averaged. Example: ${EXAMPLES[0][3]}. Click the blocks to try your own.">${ic('info')}</button></span></h3>
         <div class="hl-evd-scores">
           <div class="hl-evd-stack">
+          <span class="hl-evd-try is-left">${ic('mouse-pointer-click')} Click the bars</span>
           <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('trending-up')}<span><b>Business value</b><small>4 value drivers · each scored 1 to 4</small></span></p>
             <ul>${VALUE_SETS.internal.map(([n, h], i) => `<li><span class="hl-evd-tipname" tabindex="0" data-tip="${h}">${n}</span>${meter('v', i, EXAMPLES[0][1][i], n)}</li>`).join('')}</ul>
             <p class="hl-evd-cut">Average <b data-avg="v">${fmt(avgOf(EXAMPLES[0][1]))}</b> · high from 2.5 <em data-tag="v"></em></p></div>
@@ -812,18 +817,18 @@
             <div class="hl-evd-quad">${[['Long-term invest', 'On the 12–24 month roadmap', '≥ 2.5', '< 2.6'], ['Quick win', 'Start in the next 0–6 months', '≥ 2.5', '≥ 2.6'], ['Deprioritise', 'Revisit at the annual review', '< 2.5', '< 2.6'], ['Consider for pilot', 'A small, time-boxed pilot', '< 2.5', '≥ 2.6']]
               .map(([c, next, v, f]) => `<div class="hl-evd-cat is-${c.split(' ')[0].toLowerCase()}" data-cat="${c}"><span class="hl-evd-here">Lands here</span><strong>${c}</strong><p>${next}</p><span class="hl-evd-rule"><em>Value ${v}</em><em>Feasibility ${f}</em></span></div>`).join('')}
               <span class="hl-evd-quad-ax is-y">Value ↑ <b>high from 2.5</b></span><span class="hl-evd-quad-ax is-x">Feasibility → <b>high from 2.6</b></span>
+              <span class="hl-evd-axis is-y" aria-hidden="true"></span><span class="hl-evd-axis is-x" aria-hidden="true"></span>
+              <span class="hl-evd-axl is-y">Business value</span><span class="hl-evd-axl is-x">Feasibility</span>
+              <span class="hl-evd-tk is-y">4</span><span class="hl-evd-tk is-y is-mid">${CUT_V}</span><span class="hl-evd-tk is-y is-b">1</span>
+              <span class="hl-evd-tk is-x is-l">1</span><span class="hl-evd-tk is-x is-mid">${CUT_F}</span><span class="hl-evd-tk is-x is-r">4</span>
               <span class="hl-evd-qdot" data-qdot aria-hidden="true"></span></div></div>
         </div>
       </section>
       <section class="hl-evd-panel" id="hl-evd-p-out" aria-labelledby="hl-evd-h-out" hidden><h3 class="hl-sv-h" id="hl-evd-h-out"><span>Outcomes</span></h3>
-        <p class="hl-evd-hint">After triage, the Hub team decides one of these outcomes for each idea.</p>
-        <ul class="hl-eval-outcomes hl-evd-ocards">${['Discovery session', 'BAU delivery', 'Prototype', 'Pilot', 'Not prioritised'].map(name => { const [cls, icon, , text] = OUTCOMES.find(o => o[2] === name);
-          return `<li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong></span><p>${text}</p></li>`; }).join('')}
+        <p class="hl-evd-hint">After evaluation, the Hub team agrees one of these next steps for each idea.</p>
+        <ul class="hl-eval-outcomes hl-evd-ocards">${OUTCOMES.map(([cls, icon, name, text]) =>
+          `<li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong></span><p>${text}</p></li>`).join('')}
         </ul>
-        <details class="hl-eval-more"><summary>Seven perspectives we use to review each idea</summary>
-          <ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
-            <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
-          </ul></details>
       </section>
     </div>
         <p class="hl-evd-footnote">${ic('info')}<span>The scores suggest an outcome. The Hub team makes the final decision and tells you in Teams.</span></p>
@@ -1371,6 +1376,9 @@
       evd.querySelectorAll('[data-cat]').forEach(c => c.classList.toggle('is-example', c.dataset.cat === cat));
       const x = f < CUT_F ? (f - 1) / (CUT_F - 1) * 50 : 50 + (f - CUT_F) / (4 - CUT_F) * 50, y = v < CUT_V ? (v - 1) / (CUT_V - 1) * 50 : 50 + (v - CUT_V) / (4 - CUT_V) * 50;
       const dot = evd.querySelector('[data-qdot]'); if (dot) { dot.style.left = `${Math.min(96, Math.max(4, x))}%`; dot.style.bottom = `${Math.min(96, Math.max(4, y))}%`; }
+      const quad = evd.querySelector('.hl-evd-quad');
+      if (quad && updateEval.ready) { quad.classList.add('is-moving'); clearTimeout(updateEval.t); updateEval.t = setTimeout(() => quad.classList.remove('is-moving'), 900); }
+      updateEval.ready = true;
     };
     updateEval();
     // which real use case the scores come from (cleared once someone changes a score)
@@ -1420,7 +1428,7 @@
       return `inset(${ct(b.top - r.top)}px ${cl(r.right - b.right)}px ${ct(r.bottom - b.bottom)}px ${cl(b.left - r.left)}px round 12px)`;
     };
     function openEval(from) {
-      evdFrom = from; evdAnim?.cancel(); stopJourney(); evdShowTab('path'); setStage(2); evd.showModal(); evd.scrollTop = 0;
+      evdFrom = from; evdAnim?.cancel(); stopJourney(); evdShowTab('path'); setStage(0); evd.showModal(); evd.scrollTop = 0;
       setTimeout(() => drawCurveIn(evd), evdMotion() ? 560 : 0);
       if (!evdMotion()) return;
       evdAnim = evd.animate([{ clipPath: evdFold(), opacity: .5 }, { clipPath: 'inset(0 0 0 0 round 22px)', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
