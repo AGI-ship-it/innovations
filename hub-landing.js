@@ -253,13 +253,11 @@
         <div class="hl-ul-head">
           <h2 id="hl-stories-title" class="hl-h2">Use case highlights</h2>
           <p class="hl-sub">Short stories from our work: what each use case is, what we did and the value we expect.</p>
-          <p class="hl-mono hl-ul-count">${STORIES.length} use cases · ${STORIES.filter(st => st.status === 'Concept prototype').length} prototyped</p>
         </div>
         <ul class="hl-ul-list">${STORIES.map(st => `
           <li><button type="button" class="hl-ul-row${st.status === 'In discovery' ? ' is-discovery' : ''}" data-act="story" data-story="${st.id}" aria-label="${st.title}: read the story, 2 minutes">
             <span class="hl-ul-planet" aria-hidden="true"><span class="hl-pl is-${st.planet}"></span></span>
             <span class="hl-ul-body">
-              <span class="hl-ul-status">${st.status}</span>
               <strong>${st.title}</strong>
               <span class="hl-ul-text" data-full="${st.teaser}"><span>${st.teaser}</span></span>
             </span>
