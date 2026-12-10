@@ -54,15 +54,15 @@
       capabilities: ['Business requirements definition', 'Delivery readiness review'], outcome: 'Concept prototype, handover pack and filled demand template' },
   ];
   const CAPABILITIES = [
-    ['Foresight & trend scanning', 'Discovery', 'You sense change in your market but can’t yet name the opportunity.', ['Trend brief', 'Opportunity map'], 'We scan trending technology domains and map them to your business priorities.'],
+    ['Foresight & trend scanning', 'Discovery', 'You sense the change in the industry/market but need to map it to business priorities.', ['Trend brief', 'Opportunity map'], 'We scan trending technology domains and map them to your business priorities.'],
     ['Market research', 'Discovery', 'You need evidence on customers, vendors or competitors before deciding.', ['Research report', 'Vendor landscape'], 'Desk research and interviews, summarised into decisions you can act on.'],
     ['Problem & opportunity framing', 'Discovery', 'A pain point is clear but the problem behind it isn’t, or the pain points and their root causes still need to be found.', ['Problem statement', 'Opportunity canvas'], 'Short working sessions that turn symptoms into a problem worth solving.'],
     ['Idea design', 'Validation', 'You have a problem and want strong options to solve it.', ['Idea cards', 'Concept sketches'], 'Structured ideation with your team through co-creation workshops, to define the future state or solution.'],
-    ['Idea validation & feasibility', 'Validation', 'An idea looks promising and you need to know if it will pay off.', ['Feasibility assessment', 'Business case outline'], 'We test value, viability and technical fit before any build.'],
-    ['Concept & service design', 'Prototyping', 'The idea is validated and needs a clear shape.', ['Service blueprint', 'User journeys'], 'We design the target end-to-end experience with business users in the room.'],
-    ['Rapid prototyping', 'Prototyping', 'You want to see it working before committing budget.', ['Working prototype', 'Test findings'], 'Short build cycles, tested with users each week.'],
-    ['Implementation assessment', 'Prototyping', 'The prototype works and you need to know what scaling involves.', ['Implementation options', 'Risk register'], 'We review integration, data and operating-model needs with IT.'],
-    ['Business requirements', 'Handover', 'The decision to scale is made and delivery needs a clear brief.', ['Concept prototype', 'Handover pack', 'Filled demand template'], 'We translate prototype learnings into requirements the business signs off.'],
+    ['Idea validation & feasibility', 'Validation', 'You feel that an idea is promising but need to know whether it will pay off.', ['Feasibility assessment', 'Business case outline'], 'We test value, viability and technical fit before any build.'],
+    ['Concept & service design', 'Prototyping', 'You need to define visual concept for clarity on user journeys for an idea.', ['Service blueprint', 'User journeys'], 'We design the target end-to-end experience with business users in the room.'],
+    ['Rapid prototyping', 'Prototyping', 'You want to see it working on a small scale before committing budget.', ['Working prototype', 'Test findings'], 'Short build cycles, tested with users each week.'],
+    ['Implementation assessment', 'Prototyping', 'You see that the prototype works and you need to know what scaling involves.', ['Implementation options', 'Risk register'], 'We review integration, data and operating-model needs with IT.'],
+    ['Business requirements', 'Handover', 'You have decided to scale and need a clear brief for solution delivery on a larger scale.', ['Prototype', 'Handover pack', 'Filled demand template'], 'We translate prototype learnings into requirements the business signs off.'],
   ];
   // Type of value: AGI's five value drivers (from the operating model rubric, 1 Dec 2026)
   const BENEFITS = [
@@ -528,7 +528,7 @@
       <div class="hl-wrap">
         <div class="hl-head">
           <h2 id="hl-about-title" class="hl-h2">Our services</h2>
-          <p class="hl-sub">A structured, four-stage process takes every idea from insight to a high value prototype, ready for implementation.</p>
+          <p class="hl-sub">A structured, four-stage process takes every problem or opportunity from idea to a high value prototype, ready for implementation.</p>
         </div>
         ${compact ? `<ol class="hl-stages hl-svc-tabs" role="tablist" aria-label="Our four stages">${STAGES.map((st, k) => `<li><button type="button" role="tab" id="hl-svc-t-${k}" aria-controls="hl-svc-panel" data-svc-stage="${k}" aria-selected="${k === svcStage}" aria-pressed="${k === svcStage}">
             <span class="hl-stage-bar" data-arrow="${k === 0 ? 'first' : k === STAGES.length - 1 ? 'last' : 'mid'}"><span class="hl-mono hl-dim">${st.n}</span><strong>${st.name}</strong></span></button></li>`).join('')}</ol>
@@ -553,7 +553,7 @@
         <div class="hl-svc-lh" role="row"><span role="columnheader">Service</span><span role="columnheader">Use it when</span><span role="columnheader">You get</span></div>
         ${CAPABILITIES.filter(c => c[1] === st.name).map(c => `
         <div class="hl-svc-lr" role="row">
-          <div role="cell"><h4>${c[0]}</h4><p>${c[4]}</p></div>
+          <div role="cell"><h4>${c[0]}</h4></div>
           <p role="cell" class="hl-svc-lwhen">${c[2]}</p>
           <ul role="cell" class="hl-svc-lget">${c[3].map(d => `<li>${d}</li>`).join('')}</ul>
         </div>`).join('')}

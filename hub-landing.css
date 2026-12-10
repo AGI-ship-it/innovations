@@ -4873,3 +4873,4 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-evd-persp { position: relative !important; top: auto !important; right: auto !important; flex: none; }
 .hl-evd-persp[hidden] { display: none !important; }
 @media (max-width: 760px) { .hl-evd-subrow { flex-direction: column; align-items: flex-start; } }
+.hl-svc-lr h4 { margin: 0 !important; }
