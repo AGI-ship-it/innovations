@@ -4822,3 +4822,54 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-evd-intake-p .hl-evd-people li > span:last-child > span { display: block; font-size: 12px !important; line-height: 1.4; color: #9a93a6; }
 @media (max-width: 1100px) { .hl-evd-intake-p .hl-evd-people { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media (max-width: 560px) { .hl-evd-intake-p .hl-evd-people { grid-template-columns: 1fr !important; } .hl-evd-persp-h { flex-direction: column; gap: 2px; } }
+/* ===== Seven perspectives as a small chip in the top-right corner of The path; hovering (or focusing) it shows the list.
+   The funnel sits in the vertical middle beside the stages. */
+#hl-evd-p-path { position: relative; }
+.hl-evd-persp { position: absolute; top: 0; right: 0; z-index: 5; }
+.hl-evd-persp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 0; border-radius: 999px; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1f;
+  font: 500 12px/1.2 Inter, system-ui, sans-serif; color: #d8d2e2; cursor: default; }
+.hl-evd-persp-chip svg { width: 14px; height: 14px; color: #ff9ad8; }
+.hl-evd-persp:hover .hl-evd-persp-chip, .hl-evd-persp-chip:focus-visible { background: #ffffff17; color: #fff; outline: none; }
+.hl-evd-persp-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; padding: 14px; border-radius: 14px; background: #15121bf5; box-shadow: 0 0 0 1px #ffffff1a, 0 18px 40px #000c;
+  opacity: 0; translate: 0 -4px; pointer-events: none; transition: opacity .18s, translate .18s; }
+.hl-evd-persp:hover .hl-evd-persp-pop, .hl-evd-persp:focus-within .hl-evd-persp-pop { opacity: 1; translate: 0 0; pointer-events: auto; }
+.hl-evd-persp-pop .hl-evd-persp-h { flex-direction: column; gap: 2px; margin-bottom: 10px; font-size: 13.5px; }
+.hl-evd-persp-pop .hl-evd-people { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.hl-evd-persp-pop .hl-evd-people li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; background: none; }
+.hl-evd-persp-pop .hl-evd-people li:hover { background: #ffffff08; }
+.hl-evd-persp-pop .hl-eval-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; }
+.hl-evd-persp-pop .hl-eval-icon svg { width: 14px; height: 14px; }
+.hl-evd-persp-pop strong { display: block; font-size: 13px; color: #fff; }
+.hl-evd-persp-pop .hl-evd-people li > span:last-child > span { display: block; font-size: 12px; line-height: 1.35; color: #9a93a6; }
+@media (min-width: 901px) { .hl-evd-gatecard { align-self: center !important; } .hl-evd-flow { padding-top: 34px !important; } }
+/* The path fills the free height and sits low in the view, just above the pager (the chip stays top right) */
+@media (min-width: 901px) { #hl-evd-p-path:not([hidden]) { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 330px); padding-bottom: 12px; } }
+/* funnel sits higher, beside the top of the stages */
+@media (min-width: 901px) { .hl-evd-gatecard { align-self: start !important; margin-top: -14px !important; } }
+/* Intake text sits above the funnel (outside it); the funnel sits a little higher; the chip stays top right */
+.hl-evd-gate-t { top: -58px !important; left: 0 !important; width: 220px !important; }
+.hl-evd-gatecard .hl-evd-gate-t small br { display: none; }
+.hl-evd-gatecard .hl-evd-gate-t small { white-space: nowrap; }
+@media (min-width: 901px) { .hl-evd-gatecard { margin-top: 30px !important; } .hl-evd-flow { padding-top: 0 !important; } }
+.hl-evd-persp { top: 0 !important; right: 0 !important; }
+@media (min-width: 901px) { .hl-evd-gatecard { margin-top: -30px !important; } }
+@media (min-width: 901px) { .hl-evd-gatecard { margin-top: -60px !important; } }
+/* bigger funnel (grows up and to the right from its spout corner); the 7 perspectives chip moves up to the top right, beside the intro */
+@media (min-width: 901px) {
+  .hl-evd-gatecard { transform-origin: 0 100%; scale: 1.45; }
+  .hl-evd.is-story .hl-sv-scroll { position: relative; }
+  #hl-evd-p-path { position: static !important; }
+  .hl-evd-persp { top: 74px !important; right: clamp(24px, 5vw, 80px) !important; }
+}
+/* chip at the very top right of the view, level with the title; funnel higher */
+@media (min-width: 901px) {
+  .hl-evd-persp { top: 70px !important; right: clamp(24px, 5vw, 80px) !important; }
+  .hl-evd-gatecard { margin-top: -130px !important; }
+}
+@media (min-width: 901px) { .hl-evd-persp { position: fixed !important; top: 34px !important; right: 96px !important; } }
+/* the perspectives chip sits on the same line as the intro description, at the right */
+.hl-evd-subrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hl-evd-subrow .hl-sv-sub { margin: 0; }
+.hl-evd-persp { position: relative !important; top: auto !important; right: auto !important; flex: none; }
+.hl-evd-persp[hidden] { display: none !important; }
+@media (max-width: 760px) { .hl-evd-subrow { flex-direction: column; align-items: flex-start; } }
