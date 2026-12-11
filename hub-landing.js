@@ -727,7 +727,7 @@
     ['search', 'Opportunities evaluated', 'Opportunities across the business are evaluated.'],
     ['filter', 'Intake', 'The intake gate: top-down idea generation & exploration build a long list of ideas. Each idea is scored on business value & feasibility.'],
     ['list-checks', 'Opportunity register', 'Evaluated opportunities are recorded in the opportunity register.'],
-    ['pencil-ruler', 'Prototype', 'The Hub builds a prototype fast.'],
+    ['pencil-ruler', 'Prototype', 'The Hub<br>builds a prototype<br>fast.'],
     ['package-check', 'Handover', 'The prototype is then developed into an MVP based on a prioritised set of epics & features.'],
   ];
   const stageCard = k => `<span class="hl-evd-detail-ic" aria-hidden="true">${ic(STAGES_INFO[k][0])}</span><span><small>Stage ${k + 1} of 5</small><strong>${STAGES_INFO[k][1]}</strong><p>${STAGES_INFO[k][2]}</p></span>

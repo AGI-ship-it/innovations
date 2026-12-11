@@ -5072,3 +5072,5 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-evd-pipe button[aria-pressed="true"] .hl-evd-step-d { box-shadow: none !important; color: #e9e4f1 !important; }
 /* every stage description takes the same three-line block, so the stages line up */
 .hl-evd-pipe .hl-evd-step-d { min-height: calc(3 * 1.55em); max-width: 200px !important; line-height: 1.55 !important; }
+/* Prototype text wraps to three lines like the others */
+.hl-evd-pipe li:nth-child(2) .hl-evd-step-d { max-width: 200px !important; }
