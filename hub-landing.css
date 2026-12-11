@@ -4874,3 +4874,201 @@ html:not([lang="ar"]) .hl-fb .hl-fb-in :is(.hl-fb-h, .hl-fb-cover h2, .hl-fb-cov
 .hl-evd-persp[hidden] { display: none !important; }
 @media (max-width: 760px) { .hl-evd-subrow { flex-direction: column; align-items: flex-start; } }
 .hl-svc-lr h4 { margin: 0 !important; }
+/* ===== The path, fixed layout (no negative offsets or scaling, so nothing can run into the title on any screen):
+   Intake text above the funnel in the normal flow; a bigger funnel drawn at its real size; the stages lower, beside it */
+@media (min-width: 901px) {
+  #hl-evd-p-path:not([hidden]) { display: block !important; min-height: 0 !important; padding-bottom: 0 !important; }
+  .hl-evd-flow { grid-template-columns: 280px minmax(0, 1fr) !important; column-gap: 8px !important; align-items: start !important; padding-top: 28px !important; }
+  .hl-evd-gatecard { width: 280px !important; margin: 0 !important; scale: none !important; transform: none !important; align-self: start !important; padding: 0 !important; }
+  .hl-evd-pipe { margin-left: 0 !important; }
+  .hl-evd-pipe button { padding-top: 250px !important; }
+}
+.hl-evd-gatecard { display: flex !important; flex-direction: column; align-items: center; }
+.hl-evd-gate-t { position: static !important; translate: none !important; width: auto !important; order: -1; margin-bottom: 10px; }
+.hl-gf { width: 260px !important; height: 199px !important; }
+/* stages use the full width under the funnel; the funnel sits above the first stage so the stream drops straight into it */
+@media (min-width: 901px) {
+  .hl-evd-flow { grid-template-columns: 1fr !important; row-gap: 46px !important; }
+  .hl-evd-gatecard { justify-self: start !important; margin-left: max(0px, calc((100% - 66px) / 8 - 140px)) !important; }
+  .hl-evd-flow > .hl-evd-pipe { grid-column: 1 !important; grid-row: 2 !important; }
+  .hl-evd-pipe button { padding-top: 12px !important; }
+}
+/* ===== Seven perspectives as a second, smaller funnel feeding into Intake (replaces the chip); hover shows the list */
+.hl-evd-persp { display: none !important; }
+.hl-evd-perspcard { position: relative; display: flex; flex-direction: column; align-items: center; outline: none; cursor: help; }
+.hl-gf.is-sm { width: 180px !important; height: 138px !important; }
+.hl-gf-body.is-sm { fill: url(#hl-gf-body2); stroke: #c4b5fd; }
+.hl-evd-perspcard .hl-gf-rim { stroke: #ddd6fe; }
+.hl-evd-perspcard .hl-gf-spout { fill: #7c3aed55; stroke: #c4b5fd; }
+.hl-evd-perspcard .hl-gf-mouth { filter: drop-shadow(0 0 6px #a78bfa) drop-shadow(0 0 12px #a78bfa); }
+.hl-evd-perspcard .hl-gf-p { fill: #ede9fe; }
+.hl-evd-gate-t.is-persp .hl-evd-step-l { font-size: 15px !important; }
+.hl-evd-gate-t.is-persp small { color: #c4b5fd !important; font-size: 11.5px !important; }
+.hl-evd-perspcard .hl-evd-persp-pop { top: 0; left: calc(100% + 16px); right: auto; }
+.hl-evd-perspcard:hover .hl-evd-persp-pop, .hl-evd-perspcard:focus-visible .hl-evd-persp-pop { opacity: 1; translate: 0 0; pointer-events: auto; }
+.hl-evd-dots.is-feed { stroke-width: 2.2; filter: drop-shadow(0 0 4px #a78bfaaa); }
+@media (min-width: 901px) {
+  .hl-evd-flow > .hl-evd-gatecard, .hl-evd-flow > .hl-evd-perspcard { grid-row: 1; grid-column: 1; }
+  .hl-evd-flow > .hl-evd-perspcard { justify-self: start; margin-left: calc((100% - 66px) / 8 * 3 + 22px); margin-top: -10px; }
+}
+@media (max-width: 900px) { .hl-evd-perspcard .hl-evd-persp-pop { left: 50%; top: calc(100% + 8px); translate: -50% 0; } }
+/* ===== One centred funnel; its stream curves down to Opportunity register; "7 perspectives" sits on that line as a stop (hover shows the list) */
+@media (min-width: 901px) { .hl-evd-gatecard { justify-self: center !important; margin-left: 0 !important; } }
+.hl-evd-pmark { position: absolute; z-index: 4; translate: -50% -50%; outline: none; cursor: help; }
+.hl-evd-pmark-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a1322; box-shadow: inset 0 0 0 1.5px #ff7ccf, 0 0 0 5px #0b0a10, 0 0 16px #de009055;
+  font: 600 12.5px/1.2 Inter, system-ui, sans-serif; color: #fff; white-space: nowrap; transition: background .2s; }
+.hl-evd-pmark-chip svg { width: 14px; height: 14px; color: #ff9ad8; }
+.hl-evd-pmark:hover .hl-evd-pmark-chip, .hl-evd-pmark:focus-visible .hl-evd-pmark-chip { background: #2a1830; }
+.hl-evd-pmark .hl-evd-persp-pop { top: calc(100% + 10px); left: 50%; right: auto; translate: -50% -4px; }
+.hl-evd-pmark:hover .hl-evd-persp-pop, .hl-evd-pmark:focus-visible .hl-evd-persp-pop { opacity: 1; translate: -50% 0; pointer-events: auto; }
+@media (max-width: 900px) { .hl-evd-pmark { position: static; translate: none; justify-self: center; } }
+/* as the idea reaches a stop: it brightens, pops slightly and sends out a soft ring */
+.hl-evd-pipe .hl-evd-node { position: relative; }
+.hl-evd-pipe .hl-evd-node::after, .hl-evd-pmark-chip::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 0 2px #ffffffcc; opacity: 0; pointer-events: none; }
+.hl-evd-pmark-chip { position: relative; transition: background .3s, box-shadow .3s, scale .3s; }
+.hl-evd-pipe .hl-evd-node.is-hit::after, .hl-evd-pmark-chip.is-hit::after { animation: hl-evd-ring .9s ease-out; }
+.hl-evd-pipe .hl-evd-node.is-hit, .hl-evd-pmark-chip.is-hit { animation: hl-evd-pop .5s cubic-bezier(.34,1.56,.64,1); }
+.hl-evd-pmark-chip.is-lit { background: #3a2442 !important; box-shadow: inset 0 0 0 1.5px #fff, 0 0 0 5px #0b0a10, 0 0 20px #ffffff55 !important; }
+@keyframes hl-evd-ring { 0% { opacity: .8; scale: 1; } 100% { opacity: 0; scale: 1.7; } }
+@keyframes hl-evd-pop { 0% { scale: 1; } 45% { scale: 1.16; } 100% { scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) { .hl-evd-pipe .hl-evd-node.is-hit, .hl-evd-pmark-chip.is-hit, .hl-evd-pipe .hl-evd-node.is-hit::after, .hl-evd-pmark-chip.is-hit::after { animation: none; } }
+/* "idea" in pink across the What happens to your idea view */
+.hl-evd .hl-idea-w { color: #ff7ccf; }
+/* mild: no pop or ripple; while the idea is at a stage, a small light travels round the edge of its circle */
+.hl-evd-pipe .hl-evd-node.is-hit, .hl-evd-pmark-chip.is-hit { animation: none !important; }
+.hl-evd-pipe .hl-evd-node.is-lit { scale: 1 !important; }
+.hl-evd-pipe .hl-evd-node::after { inset: auto !important; top: -4px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff, 0 0 10px #ff9ad8 !important;
+  transform-origin: 3px 27px; opacity: 0; transition: opacity .35s; animation: hl-evd-orbit 1.6s linear infinite !important; }
+.hl-evd-pipe .hl-evd-node.is-lit::after { opacity: 1; }
+@keyframes hl-evd-orbit { to { rotate: 360deg; } }
+/* the 7 perspectives pill: a soft light glides across it while the idea passes */
+.hl-evd-pmark-chip { overflow: hidden; }
+.hl-evd-pmark-chip.is-hit::after { animation: none !important; }
+.hl-evd-pmark-chip::after { inset: 0 !important; box-shadow: none !important; background: linear-gradient(100deg, transparent 30%, #ffffff40 50%, transparent 70%); translate: -100% 0; opacity: 0; transition: opacity .3s; }
+.hl-evd-pmark-chip.is-lit::after { opacity: 1; animation: hl-evd-gloss 1.4s ease-in-out infinite !important; }
+@keyframes hl-evd-gloss { to { translate: 100% 0; } }
+.hl-evd-pmark-chip.is-lit { scale: 1 !important; }
+@media (prefers-reduced-motion: reduce) { .hl-evd-pipe .hl-evd-node::after, .hl-evd-pmark-chip.is-lit::after { animation: none !important; } }
+/* stage descriptions: the same three lines for every stage ("…" if longer); hovering the stage shows the full text */
+.hl-evd-pipe .hl-evd-step-d { position: relative; width: 100%; }
+.hl-evd-pipe .hl-evd-step-d > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-wrap: balance; }
+.hl-evd-pipe .hl-evd-step-d::after { content: attr(data-full); position: absolute; z-index: 6; left: -8px; right: -8px; top: -8px; padding: 8px; border-radius: 10px; background: #15121bf5; box-shadow: 0 0 0 1px #ffffff1a, 0 14px 30px #000c;
+  color: #e9e4f1; font: inherit; line-height: inherit; text-align: center; opacity: 0; pointer-events: none; transition: opacity .18s; }
+.hl-evd-pipe button:hover .hl-evd-step-d::after, .hl-evd-pipe button:focus-visible .hl-evd-step-d::after { opacity: 1; }
+@media (hover: none) { .hl-evd-pipe .hl-evd-step-d > span { -webkit-line-clamp: unset; line-clamp: none; } .hl-evd-pipe .hl-evd-step-d::after { display: none; } }
+/* stage descriptions in boxes of equal height with the full text (no clamping, no hover panel) */
+.hl-evd-pipe .hl-evd-step-d > span { -webkit-line-clamp: unset !important; line-clamp: none !important; display: block !important; overflow: visible !important; }
+.hl-evd-pipe .hl-evd-step-d::after { display: none !important; }
+.hl-evd-pipe { align-items: stretch !important; }
+.hl-evd-pipe li { display: flex; }
+.hl-evd-pipe button { display: flex !important; flex-direction: column; align-items: center; }
+.hl-evd-pipe .hl-evd-step-d { flex: 1 1 auto; box-sizing: border-box; margin-top: 4px !important; padding: 12px 14px; border-radius: 12px; background: #15121bcc; box-shadow: inset 0 0 0 1px #ffffff14; color: #c9c2d4 !important; }
+.hl-evd-pipe button[aria-pressed="true"] .hl-evd-step-d { box-shadow: inset 0 0 0 1px #ff5cc055; }
+@media (max-width: 900px) { .hl-evd-pipe button { display: grid !important; } }
+
+/* ===== Path (11 Dec): "Opportunities evaluated" above the funnel, Intake as the funnel, then three stages */
+.hl-evd-src { display: flex; align-items: center; gap: 12px; max-width: 420px; margin: 0 auto 6px; padding: 10px 16px; border: 0; border-radius: 14px; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff14;
+  color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.hl-evd-src-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #16131d; color: #ff9ad8; box-shadow: inset 0 0 0 1.5px #ff5cc066; }
+.hl-evd-src-ic svg { width: 16px; height: 16px; }
+.hl-evd-src strong { display: block; font: 600 14px/1.3 Inter, system-ui, sans-serif; color: #fff; }
+.hl-evd-src strong + span { display: block; font-size: 12.5px; line-height: 1.45; color: #9a93a6; }
+.hl-evd-src[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #ff5cc0; background: #de009014; }
+@media (min-width: 901px) {
+  .hl-evd-flow > .hl-evd-src { grid-row: 1 !important; grid-column: 1 !important; justify-self: center; }
+  .hl-evd-flow > .hl-evd-gatecard { grid-row: 2 !important; }
+  .hl-evd-flow > .hl-evd-pipe { grid-row: 3 !important; }
+  .hl-evd-flow { row-gap: 18px !important; }
+  .hl-evd-flow > .hl-evd-pipe { margin-top: 36px; }
+}
+.hl-evd-pipe { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 900px) { .hl-evd-pipe { grid-template-columns: 1fr !important; } }
+.hl-evd-src { display: none !important; }
+/* the "scores suggest an outcome" note is removed (11 Dec review) */
+.hl-evd-footnote { display: none !important; }
+/* ===== Outcomes, visual: a glowing Triage planet sends a light line across four pedestals; each outcome's icon floats above its pedestal */
+@media (min-width: 901px) { #hl-evd-p-out:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100svh - 330px); } #hl-evd-p-out .hl-oc-stage { flex: 1; } }
+.hl-oc-stage { position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 0 12px; margin-top: 28px; }
+.hl-oc-orb { position: relative; display: grid; place-items: center; height: 220px; }
+.hl-oc-planet { width: 140px; height: 140px; border-radius: 50%; background: url('assets/planets/solar/2k_neptune.jpg') 0 0 / 200% 100% repeat-x;
+  box-shadow: inset -28px -14px 40px #000d, inset 10px 8px 22px #c4b5fd55, 0 0 50px #7c3aed66, 0 0 90px #de009033; animation: hl-pl-turn 30s linear infinite; filter: saturate(1.1) hue-rotate(10deg); }
+.hl-oc-ring { position: absolute; left: 50%; top: 50%; width: 210px; height: 64px; margin: -32px 0 0 -105px; border-radius: 50%; border: 1px solid #c4b5fd55; rotate: -14deg; pointer-events: none; }
+.hl-oc-ring.is-2 { width: 250px; height: 84px; margin: -42px 0 0 -125px; border-color: #ff7ccf33; rotate: 10deg; animation: hl-oc-spin 18s linear infinite; border-style: dashed; }
+@keyframes hl-oc-spin { to { rotate: 370deg; } }
+.hl-oc-orb-l { position: absolute; bottom: 0; font: 600 13px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #ddd6fe; }
+.hl-oc-row { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+/* the light line: from the planet across all four pedestals, with dots flowing */
+.hl-oc-row::before { content: ''; position: absolute; left: -150px; right: 4%; top: 101px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #c4b5fd00, #c4b5fdcc 18%, #ff7ccf 60%, #ff7ccf66); box-shadow: 0 0 10px #c084fc88; }
+.hl-oc-row::after { content: ''; position: absolute; left: -150px; right: 4%; top: 101px; height: 2px; background-image: radial-gradient(circle, #fff 1.4px, transparent 1.8px); background-size: 26px 2px; opacity: .7; animation: hl-evd-flow 2.6s linear infinite; }
+.hl-oc-row li { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; --o: #c4b5fd; }
+.hl-oc-row li.is-discovery { --o: #6fc6ff; } .hl-oc-row li.is-bau { --o: #a78bfa; } .hl-oc-row li.is-ideation { --o: #f5c26b; } .hl-oc-row li.is-prototype { --o: #4ade80; }
+.hl-oc-ped { position: relative; display: grid; justify-items: center; width: 100%; height: 120px; }
+.hl-oc-gem { position: relative; z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; margin-top: 8px; border-radius: 18px; rotate: 45deg;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--o) 45%, #ffffff10), color-mix(in srgb, var(--o) 10%, #0b0a10)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--o) 70%, transparent), 0 10px 30px -6px var(--o), 0 0 24px color-mix(in srgb, var(--o) 40%, transparent);
+  animation: hl-oc-bob 4s ease-in-out infinite; }
+.hl-oc-row li:nth-child(2) .hl-oc-gem { animation-delay: -1s; } .hl-oc-row li:nth-child(3) .hl-oc-gem { animation-delay: -2s; } .hl-oc-row li:nth-child(4) .hl-oc-gem { animation-delay: -3s; }
+.hl-oc-gem svg { width: 24px; height: 24px; rotate: -45deg; color: #fff; filter: drop-shadow(0 0 6px var(--o)); }
+@keyframes hl-oc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.hl-oc-disc { position: absolute; left: 50%; top: 92px; width: 132px; height: 20px; margin-left: -66px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--o) 55%, transparent), transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--o) 55%, transparent), 0 0 0 9px color-mix(in srgb, var(--o) 10%, transparent), 0 0 24px color-mix(in srgb, var(--o) 50%, transparent); }
+.hl-oc-disc::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--o), 0 0 18px var(--o); }
+.hl-oc-row strong { font: 600 16px/1.3 Inter, system-ui, sans-serif; color: #fff; }
+.hl-oc-row p { margin: 0; max-width: 260px; font-size: 13px; line-height: 1.55; color: #b9b2c6; }
+@media (max-width: 900px) {
+  .hl-oc-stage { grid-template-columns: 1fr; } .hl-oc-orb { height: 180px; } .hl-oc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hl-oc-row::before, .hl-oc-row::after { display: none; }
+}
+@media (max-width: 520px) { .hl-oc-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .hl-oc-gem, .hl-oc-ring.is-2, .hl-oc-planet, .hl-oc-row::after { animation: none; } }
+.hl-oc-orb { z-index: 2; } .hl-oc-row { z-index: 1; }
+/* ===== Outcomes uses the whole page: centred vertically, larger planet and gems, descriptions in equal-height boxes; warm tones (no purple) */
+@media (min-width: 901px) {
+  #hl-evd-p-out:not([hidden]) { min-height: calc(100svh - 300px) !important; justify-content: center; }
+  #hl-evd-p-out .hl-oc-stage { flex: 0 0 auto !important; margin-top: 0; }
+}
+.hl-oc-stage { grid-template-columns: 260px minmax(0, 1fr) !important; gap: 0 20px !important; }
+.hl-oc-orb { height: 270px !important; }
+.hl-oc-planet { width: 180px !important; height: 180px !important; background-image: url('assets/planets/solar/2k_jupiter.jpg') !important; filter: saturate(1.05) !important;
+  box-shadow: inset -34px -16px 48px #000d, inset 12px 10px 26px #ffe4b555, 0 0 60px #de009055, 0 0 110px #f5c26b33 !important; }
+.hl-oc-ring { width: 260px !important; height: 80px !important; margin: -40px 0 0 -130px !important; border-color: #f5c26b66 !important; }
+.hl-oc-ring.is-2 { width: 300px !important; height: 100px !important; margin: -50px 0 0 -150px !important; border-color: #ff7ccf40 !important; }
+.hl-oc-orb-l { font-size: 14px !important; color: #fde68a !important; }
+.hl-oc-row { gap: 24px !important; }
+.hl-oc-row::before { top: 133px !important; left: -170px !important; background: linear-gradient(90deg, #f5c26b00, #f5c26bcc 16%, #ff7ccf 60%, #ff7ccf66) !important; box-shadow: 0 0 10px #ff5cc088 !important; }
+.hl-oc-row::after { top: 133px !important; left: -170px !important; }
+.hl-oc-ped { height: 158px !important; }
+.hl-oc-gem { width: 78px !important; height: 78px !important; border-radius: 22px !important; margin-top: 14px !important; }
+.hl-oc-gem svg { width: 30px !important; height: 30px !important; }
+.hl-oc-disc { top: 122px !important; width: 170px !important; height: 24px !important; margin-left: -85px !important; }
+.hl-oc-row li { gap: 10px !important; }
+.hl-oc-row li { display: flex !important; flex-direction: column; align-items: center; }
+.hl-oc-row strong { font-size: 18px !important; }
+.hl-oc-row p { flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: none !important; padding: 14px 16px; border-radius: 14px; background: #15121bcc; box-shadow: inset 0 0 0 1px #ffffff14;
+  font-size: 14px !important; color: #c9c2d4 !important; }
+.hl-oc-row { align-items: stretch !important; }
+/* outcome pedestals: no ellipse rings, just the glowing point on the line */
+.hl-oc-row .hl-oc-disc { background: none !important; box-shadow: none !important; }
+/* ===== Space behind the whole "What happens to your idea" view: two star layers, soft pink and gold nebulae, a distant planet, a small moon, an occasional comet */
+.hl-evd-space { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hl-sp-stars { position: absolute; inset: -10%; opacity: .55;
+  background-image: radial-gradient(1px 1px at 12px 30px, #fff, transparent), radial-gradient(1px 1px at 80px 120px, #ffffffb3, transparent), radial-gradient(1.4px 1.4px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 190px, #ffffff99, transparent), radial-gradient(1px 1px at 40px 210px, #ffffffcc, transparent), radial-gradient(1.2px 1.2px at 200px 10px, #fde68a, transparent),
+    radial-gradient(1px 1px at 120px 250px, #ffd1ee, transparent);
+  background-size: 260px 270px; animation: hl-sp-drift 160s linear infinite; }
+.hl-sp-stars.is-2 { opacity: .35; background-size: 410px 380px; animation-duration: 240s; animation-direction: reverse; }
+@keyframes hl-sp-drift { to { translate: -260px -270px; } }
+.hl-sp-nebula { position: absolute; right: -10%; top: -15%; width: 60vw; height: 55vh; border-radius: 50%; filter: blur(40px);
+  background: radial-gradient(50% 50% at 50% 50%, #de009022, transparent 70%); animation: hl-sp-breathe 18s ease-in-out infinite alternate; }
+.hl-sp-nebula.is-2 { left: -15%; right: auto; top: auto; bottom: -20%; width: 55vw; height: 50vh; background: radial-gradient(50% 50% at 50% 50%, #f5c26b1a, transparent 70%); animation-delay: -9s; }
+@keyframes hl-sp-breathe { from { opacity: .7; scale: 1; } to { opacity: 1; scale: 1.08; } }
+.hl-sp-planet { position: absolute; right: 6%; bottom: 10%; width: clamp(70px, 7vw, 110px); aspect-ratio: 1; border-radius: 50%; opacity: .55;
+  background: url('assets/planets/solar/2k_mars.jpg') 0 0 / 200% 100% repeat-x; box-shadow: inset -20px -10px 30px #000e, inset 6px 5px 14px #ffd1ee33, 0 0 30px #de009033; animation: hl-pl-turn 60s linear infinite; }
+.hl-sp-moon { position: absolute; left: 5%; top: 30%; width: 14px; height: 14px; border-radius: 50%; opacity: .6; background: radial-gradient(circle at 35% 35%, #fff7e6, #a08560 70%); box-shadow: 0 0 10px #f5c26b55; }
+.hl-sp-comet { position: absolute; top: 18%; left: 30%; width: 140px; height: 1.5px; border-radius: 2px; rotate: -20deg; opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffffffb0 85%, #fff); box-shadow: 0 0 8px #ffffff80; animation: hl-svc-comet 16s ease-in 4s infinite; }
+@media (prefers-reduced-motion: reduce) { .hl-sp-stars, .hl-sp-nebula, .hl-sp-planet, .hl-sp-comet { animation: none; } }
+/* The path: stage text without a box, in a narrow centred column (about three lines) */
+.hl-evd-pipe .hl-evd-step-d { background: none !important; box-shadow: none !important; padding: 0 !important; max-width: 230px; margin: 2px auto 0 !important; flex: 0 0 auto !important; text-wrap: balance; color: #b9b2c6 !important; }
+.hl-evd-pipe button[aria-pressed="true"] .hl-evd-step-d { box-shadow: none !important; color: #e9e4f1 !important; }
+/* every stage description takes the same three-line block, so the stages line up */
+.hl-evd-pipe .hl-evd-step-d { min-height: calc(3 * 1.55em); max-width: 200px !important; line-height: 1.55 !important; }

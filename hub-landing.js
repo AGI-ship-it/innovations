@@ -723,18 +723,18 @@
   // see it on a value × feasibility grid), Outcomes. PROTOTYPE: the outcome suggested by the grid is an illustration; the
   // cut-off (2.5) and the quadrant-to-outcome mapping follow the prioritisation sheet loosely and need confirming.
   // Sources: op model triage (opportunities evaluated → register → intake → prototype → scaling) and Humza's notes, 4 Dec 2026.
-  const STAGES_INFO = [
-    ['filter', 'Intake', 'The intake gate: top-down idea generation & exploration build a long list of ideas.'],
-    ['list-checks', 'Opportunity register', 'Ideas that pass intake are recorded in the opportunity register.'],
-    ['search', 'Evaluation', 'Each opportunity is evaluated & scored on business value & feasibility.'],
-    ['flask-conical', 'Prototype', 'The Hub builds a concept prototype fast. The pod then builds a system prototype on the target system, in about 2–3 weeks.'],
-    ['rocket', 'Scaling', 'The backlog of epics & features is tested & refined, the pod builds an MVP in about 2 months, & it moves to production.'],
+  const STAGES_INFO = [  // wording from the reviewed content document (11 Dec 2026)
+    ['search', 'Opportunities evaluated', 'Opportunities across the business are evaluated.'],
+    ['filter', 'Intake', 'The intake gate: top-down idea generation & exploration build a long list of ideas. Each idea is scored on business value & feasibility.'],
+    ['list-checks', 'Opportunity register', 'Evaluated opportunities are recorded in the opportunity register.'],
+    ['pencil-ruler', 'Prototype', 'The Hub builds a prototype fast.'],
+    ['package-check', 'Handover', 'The prototype is then developed into an MVP based on a prioritised set of epics & features.'],
   ];
   const stageCard = k => `<span class="hl-evd-detail-ic" aria-hidden="true">${ic(STAGES_INFO[k][0])}</span><span><small>Stage ${k + 1} of 5</small><strong>${STAGES_INFO[k][1]}</strong><p>${STAGES_INFO[k][2]}</p></span>
     <span class="hl-evd-stepnav"><button type="button" data-evd-step="-1"${k === 0 ? ' disabled' : ''}>${ic('chevron-left')} ${k ? STAGES_INFO[k - 1][1] : 'Previous'}</button>
       <button type="button" data-evd-step="1"${k === 4 ? ' disabled' : ''}>${k < 4 ? STAGES_INFO[k + 1][1] : 'Next'} ${ic('chevron-right')}</button></span>`;
   // Scoring, from the AGFS prioritisation sheet (v0.2): four value drivers per set, five feasibility parameters, each 1–4,
-  // equal-weight averages, cut-offs 2.5 (value) and 2.6 (feasibility), four categories. Hints are the rubric's "what it evaluates".
+  // equal-weight averages, cut-offs 2.5 (value) and 2.5 (feasibility, changed from 2.6 in the 11 Dec review), four categories. Hints are the rubric's "what it evaluates".
   const VALUE_SETS = {
     internal: [['Cost & efficiency', 'Operational efficiency and cost reduction for AGFS teams or clients'], ['Resilience & agility', 'Less operational, safety, compliance and penalty risk; faster, better-informed decisions'],
       ['Workforce', 'Experience, skills, safety and engagement of AGFS staff, especially the frontline'], ['Digital, data & AI', 'Moves AGFS up the digital maturity scale; reusable data, platforms or AI']],
@@ -750,7 +750,7 @@
     'Consider for pilot': 'Easy to do but value unproven or narrow; run a small, time-boxed pilot on one site or team.',
     'Deprioritise': 'Low value and hard to build today; park and revisit at the next annual review.',
   };
-  const CUT_V = 2.5, CUT_F = 2.6;
+  const CUT_V = 2.5, CUT_F = 2.5;
   const LEVELS = ['Low', 'Moderate', 'High', 'Very high'];
   // Examples are real internal use cases from the prioritisation sheet (data.js): the top-ranked one in each category,
   // with its actual scores. [category, value scores, feasibility scores, title, rank]
@@ -774,6 +774,7 @@
   const avgOf = a => a.reduce((x, y) => x + y, 0) / a.length;
   const fmt = n => (Math.round(n * 100) / 100).toString();
   const evalDialog = () => `
+    <div class="hl-evd-space" aria-hidden="true"><i class="hl-sp-stars"></i><i class="hl-sp-stars is-2"></i><i class="hl-sp-nebula"></i><i class="hl-sp-nebula is-2"></i><span class="hl-sp-planet"></span><i class="hl-sp-moon"></i><i class="hl-sp-comet"></i></div>
     <button type="button" class="hl-sv-close" data-evd-close aria-label="Close">${ic('x')}</button>
     <aside class="hl-sv-side" aria-hidden="true">
       <span class="hl-sv-ring"><span class="hl-pl is-veins hl-evd-planet"></span><i></i><i></i><i></i><span class="hl-sv-node"></span></span>
@@ -784,20 +785,22 @@
     <div class="hl-sv-main">
       <div class="hl-sv-scroll">
         <h2 id="hl-evd-title">What happens to your idea</h2>
-        <div class="hl-evd-subrow"><p class="hl-sv-sub">Every idea is scored on business value & feasibility. Follow its path, see how it’s scored & where it could go next.</p><div class="hl-evd-persp"><button type="button" class="hl-evd-persp-chip" aria-describedby="hl-evd-persp-pop">${ic('users-round')} 7 perspectives at intake</button><div class="hl-evd-persp-pop" id="hl-evd-persp-pop" role="tooltip"><p class="hl-evd-persp-h">Seven perspectives used at intake<span>To be merged with the intake questions</span></p><ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
-            <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
-          </ul></div></div></div>
+        <div class="hl-evd-subrow"><p class="hl-sv-sub">Every idea is scored on business value & feasibility. Follow its path, see how it’s scored & where it could go next.</p></div>
     <div class="hl-evd-panels">
       <section class="hl-evd-panel" id="hl-evd-p-path" aria-labelledby="hl-evd-h-path"><h3 class="hl-sv-h" id="hl-evd-h-path"><span>The path</span></h3>
         <div class="hl-evd-pathbar"><p class="hl-evd-hint">Select a stage, or play the whole journey.</p>
           <button type="button" class="hl-evd-play" data-evd-play aria-pressed="false">${ic('play')}<span>Play journey</span></button></div>
         <div class="hl-evd-flow">
-          <button type="button" class="hl-evd-gatecard" data-evd-stage="0" aria-pressed="true">
+          <button type="button" class="hl-evd-src" data-evd-stage="0" aria-pressed="false"><span class="hl-evd-src-ic" aria-hidden="true">${ic(STAGES_INFO[0][0])}</span><span><strong>${STAGES_INFO[0][1]}</strong><span>${STAGES_INFO[0][2]}</span></span></button>
+          <button type="button" class="hl-evd-gatecard" data-evd-stage="1" aria-pressed="true">
             <svg class="hl-gf" viewBox="0 0 300 230" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs><linearGradient id="hl-gf-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#de0090" stop-opacity=".30"/><stop offset=".8" stop-color="#de0090" stop-opacity=".12"/><stop offset="1" stop-color="#ff5cc0" stop-opacity=".5"/></linearGradient><linearGradient id="hl-gf-shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="hl-gf-body" d="M20 12 C20 140 136 140 142 168 L158 168 C164 140 280 140 280 12 Z"/><path class="hl-gf-shine" d="M32 24 C34 118 110 136 138 158"/><rect class="hl-gf-spout" x="140" y="166" width="20" height="30" rx="4"/><ellipse class="hl-gf-rim" cx="150" cy="12" rx="130" ry="8"/><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="0.0s" repeatCount="indefinite" path="M40 -8 C40 0 95 60 112 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="0.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="0.41s" repeatCount="indefinite" path="M260 -15 C260 0 205 60 188 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="0.41s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="0.81s" repeatCount="indefinite" path="M90 -11 C90 0 120 60 129 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="0.81s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="1.22s" repeatCount="indefinite" path="M210 -18 C210 0 180 60 171 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="1.22s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="1.62s" repeatCount="indefinite" path="M60 -14 C60 0 105 60 118 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="1.62s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="2.03s" repeatCount="indefinite" path="M240 -10 C240 0 195 60 182 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="2.03s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="2.44s" repeatCount="indefinite" path="M130 -17 C130 0 140 60 143 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="2.44s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="2.84s" repeatCount="indefinite" path="M175 -13 C175 0 162 60 159 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="2.84s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="3.25s" repeatCount="indefinite" path="M110 -9 C110 0 130 60 136 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="3.25s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="3.66s" repeatCount="indefinite" path="M195 -16 C195 0 172 60 166 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="3.66s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="4.06s" repeatCount="indefinite" path="M75 -12 C75 0 112 60 124 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="4.06s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="4.47s" repeatCount="indefinite" path="M225 -8 C225 0 188 60 176 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="4.47s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="4.88s" repeatCount="indefinite" path="M150 -15 C150 0 150 60 150 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="4.88s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="5.28s" repeatCount="indefinite" path="M55 -11 C55 0 102 60 117 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="5.28s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.2" class="hl-gf-p"><animateMotion dur="6.5s" begin="5.69s" repeatCount="indefinite" path="M250 -18 C250 0 200 60 185 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="5.69s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><circle r="2.8" class="hl-gf-p"><animateMotion dur="6.5s" begin="6.09s" repeatCount="indefinite" path="M160 -14 C160 0 155 60 154 110 S150 150 150 198"/><animate attributeName="opacity" dur="6.5s" begin="6.09s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></circle><rect class="hl-gf-mouth" x="136" y="194" width="28" height="6" rx="3"/></svg>
-            <span class="hl-evd-gate-t"><span class="hl-evd-gate-ic" aria-hidden="true">${ic(STAGES_INFO[0][0])}</span><span class="hl-evd-step-l">${STAGES_INFO[0][1]}</span><small>Your idea starts here</small></span><span class="hl-evd-step-d hl-evd-gate-d">${STAGES_INFO[0][2]}</span>
+            <span class="hl-evd-gate-t"><span class="hl-evd-gate-ic" aria-hidden="true">${ic(STAGES_INFO[1][0])}</span><span class="hl-evd-step-l">${STAGES_INFO[1][1]}</span><small>Your idea starts here</small></span><span class="hl-evd-step-d hl-evd-gate-d">${STAGES_INFO[1][2]}</span>
           </button>
-          <ol class="hl-evd-pipe">${STAGES_INFO.slice(1).map(([icon, name, text], j) => `<li><button type="button" data-evd-stage="${j + 1}" aria-pressed="false">
-            <span class="hl-evd-node" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span><span class="hl-evd-step-d">${text}</span></button></li>`).join('')}</ol>
+          <div class="hl-evd-pmark" tabindex="0" aria-describedby="hl-evd-persp-pop"><span class="hl-evd-pmark-chip">${ic('users-round')} 7 perspectives</span><div class="hl-evd-persp-pop" id="hl-evd-persp-pop" role="tooltip"><p class="hl-evd-persp-h">Seven perspectives used at intake<span>To be merged with the intake questions</span></p><ul class="hl-evd-people">${PERSPECTIVES.map(([icon, name, role]) => `
+            <li><span class="hl-eval-icon" aria-hidden="true">${ic(icon)}</span><span><strong>${name}</strong><span>${role}</span></span></li>`).join('')}
+          </ul></div></div>
+          <ol class="hl-evd-pipe">${STAGES_INFO.slice(2).map(([icon, name, text], j) => `<li><button type="button" data-evd-stage="${j + 2}" aria-pressed="false">
+            <span class="hl-evd-node" aria-hidden="true">${ic(icon)}</span><span class="hl-evd-step-l">${name}</span><span class="hl-evd-step-d" data-full="${text}"><span>${text}</span></span></button></li>`).join('')}</ol>
         
         </div>
         <div class="hl-evd-detail" aria-live="polite">${stageCard(0)}</div>
@@ -812,13 +815,13 @@
           <span class="hl-evd-x" aria-hidden="true">×</span>
           <div class="hl-evd-card"><p class="hl-evd-card-h">${ic('wrench')}<span><b>Feasibility</b><small>5 parameters · each scored 1 to 4</small></span></p>
             <ul>${FEAS_PARAMS.map(([n, h], i) => `<li><span class="hl-evd-tipname" tabindex="0" data-tip="${h}">${n}</span>${meter('f', i, EXAMPLES[0][2][i], n)}</li>`).join('')}</ul>
-            <p class="hl-evd-cut">Average <b data-avg="f">${fmt(avgOf(EXAMPLES[0][2]))}</b> · high from 2.6 <em data-tag="f"></em></p></div>
+            <p class="hl-evd-cut">Average <b data-avg="f">${fmt(avgOf(EXAMPLES[0][2]))}</b> · high from 2.5 <em data-tag="f"></em></p></div>
           </div>
           <span class="hl-evd-x is-arrow" aria-hidden="true">${ic('arrow-right')}</span>
           <div class="hl-evd-lands"><p class="hl-evd-card-h">${ic('layout-grid')}<span><b>Where it lands</b><small>4 categories</small></span></p>
-            <div class="hl-evd-quad">${[['Long-term invest', 'On the 12–24 month roadmap', '≥ 2.5', '< 2.6'], ['Quick win', 'Start in the next 0–6 months', '≥ 2.5', '≥ 2.6'], ['Deprioritise', 'Revisit at the annual review', '< 2.5', '< 2.6'], ['Consider for pilot', 'A small, time-boxed pilot', '< 2.5', '≥ 2.6']]
+            <div class="hl-evd-quad">${[['Long-term invest', 'On the 12–24 month roadmap', '≥ 2.5', '< 2.5'], ['Quick win', 'Start in the next 0–6 months', '≥ 2.5', '≥ 2.5'], ['Deprioritise', 'Revisit at the annual review', '< 2.5', '< 2.5'], ['Consider for pilot', 'A small, time-boxed pilot', '< 2.5', '≥ 2.5']]
               .map(([c, next, v, f]) => `<div class="hl-evd-cat is-${c.split(' ')[0].toLowerCase()}" data-cat="${c}"><span class="hl-evd-here">Lands here</span><strong>${c}</strong><p>${next}</p><span class="hl-evd-rule"><em>Value ${v}</em><em>Feasibility ${f}</em></span></div>`).join('')}
-              <span class="hl-evd-quad-ax is-y">Value ↑ <b>high from 2.5</b></span><span class="hl-evd-quad-ax is-x">Feasibility → <b>high from 2.6</b></span>
+              <span class="hl-evd-quad-ax is-y">Value ↑ <b>high from 2.5</b></span><span class="hl-evd-quad-ax is-x">Feasibility → <b>high from 2.5</b></span>
               <span class="hl-evd-axis is-y" aria-hidden="true"></span><span class="hl-evd-axis is-x" aria-hidden="true"></span>
               <span class="hl-evd-axl is-y">Business value</span><span class="hl-evd-axl is-x">Feasibility</span>
               <span class="hl-evd-tk is-y">4</span><span class="hl-evd-tk is-y is-mid">${CUT_V}</span><span class="hl-evd-tk is-y is-b">1</span>
@@ -827,10 +830,12 @@
         </div>
       </section>
       <section class="hl-evd-panel" id="hl-evd-p-out" aria-labelledby="hl-evd-h-out" hidden><h3 class="hl-sv-h" id="hl-evd-h-out"><span>Outcomes</span></h3>
-        <p class="hl-evd-hint">After evaluation, the Hub team agrees one of these next steps for each idea.</p>
-        <ul class="hl-eval-outcomes hl-evd-ocards">${OUTCOMES.map(([cls, icon, name, text]) =>
-          `<li class="is-${cls}"><span class="hl-eval-o-head">${ic(icon)}<strong>${name}</strong></span><p>${text}</p></li>`).join('')}
-        </ul>
+        <p class="hl-evd-hint">After triage, the Hub team decides one of these outcomes for each idea.</p>
+        <div class="hl-oc-stage">
+          <div class="hl-oc-orb" aria-hidden="true"><span class="hl-oc-planet"></span><i class="hl-oc-ring"></i><i class="hl-oc-ring is-2"></i><span class="hl-oc-orb-l">Triage</span></div>
+          <ol class="hl-oc-row">${OUTCOMES.map(([cls, icon, name, text], k) =>
+            `<li class="is-${cls}"><span class="hl-oc-ped" aria-hidden="true"><span class="hl-oc-gem">${ic(icon)}</span><i class="hl-oc-disc"></i></span><strong>${name}</strong><p>${text}</p></li>`).join('')}</ol>
+        </div>
       </section>
     </div>
         <p class="hl-evd-footnote">${ic('info')}<span>The scores suggest an outcome. The Hub team makes the final decision and tells you in Teams.</span></p>
@@ -1325,6 +1330,13 @@
     const evd = document.createElement('dialog');
     evd.className = 'hl-evd hl-sv is-story'; evd.setAttribute('aria-labelledby', 'hl-evd-title');
     evd.innerHTML = evalDialog(); document.body.append(evd); paintIcons(evd);
+    // the word "idea" (and "ideas") in pink across this view
+    { const walker = document.createTreeWalker(evd, NodeFilter.SHOW_TEXT, { acceptNode: n => /\bideas?\b/i.test(n.nodeValue) && !n.parentElement.closest('svg, script, style, .hl-idea-w, button[data-evd-step]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+      const hits = []; while (walker.nextNode()) hits.push(walker.currentNode);
+      hits.forEach(tn => { const frag = document.createDocumentFragment();
+        tn.nodeValue.split(/(\bideas?\b)/i).forEach(part => { if (!part) return;
+          if (/^ideas?$/i.test(part)) { const sp = document.createElement('span'); sp.className = 'hl-idea-w'; sp.textContent = part; frag.append(sp); } else frag.append(part); });
+        tn.replaceWith(frag); }); }
     const EVD_TABS = ['path', 'score', 'out'], EVD_NEXT = { path: 'Next: How it’s scored', score: 'Next: Outcomes', out: 'Got it' };
     let evdTab = 'path', evdStage = 2, journeyTimer = null;
     // The path: one stage at a time; stages already passed are marked, and the line fills up to the current one
@@ -1358,7 +1370,11 @@
       const nbs = nodes.map(n => n.getBoundingClientRect());
       const ny = nbs[0].top + nbs[0].height / 2 - fb.top, x1 = nbs[0].left - fb.left - 34, xe = nbs[nbs.length - 1].left + nbs[nbs.length - 1].width / 2 - fb.left;
       const low = oy + 46, my = (low + ny) / 2;
-      const sd = `M${ox} ${oy} C${ox} ${low} ${ox + 40} ${low} ${(ox + x1) / 2} ${my} S${x1 - 10} ${ny} ${x1 + 30} ${ny} H${xe}`;
+      const cx0 = nbs[0].left + nbs[0].width / 2 - fb.left;
+      // first stage right under the spout: the stream drops into it and turns right; otherwise it swoops across
+      const feed = cx0 > ox + 80 ? `M${ox} ${oy} C${ox} ${ny + 18} ${ox + 70} ${ny} ${Math.min(cx0 - 60, ox + 150)} ${ny} L${cx0 - 30} ${ny}`
+        : `M${ox} ${oy} C${ox} ${oy + 90} ${cx0} ${ny - 140} ${cx0} ${ny - 30}`;
+      const sd = `${feed} L${cx0} ${ny} H${xe}`;
       const sg = make('g', {}); sg.style.setProperty('--c', '#ff7ccf'); sg.style.setProperty('--k', 1);
       sg.append(make('path', { class: 'hl-evd-dots is-stream', d: sd, id: 'hl-evd-stream' }));
       // one idea at a time: it travels the whole stream (85% of the cycle), then a short pause before the next sets off
@@ -1368,15 +1384,44 @@
         const fade = make('animate', { attributeName: 'opacity', dur: '10s', begin: `${b}s`, repeatCount: 'indefinite', values: '0;1;1;0;0', keyTimes: '0;.05;.8;.85;1' }); orb.append(fade);
         sg.append(orb); });
       svg.append(sg); flow.prepend(svg);
+      const sat = evd.querySelector('.hl-evd-saturn.is-p1 .hl-sat-globe');
+      if (sat && sat.offsetParent) {
+        const sb = sat.getBoundingClientRect(), tx = sb.left + sb.width * .2 - fb.left, ty = sb.top + sb.height * .62 - fb.top, sx = cx0 + 70;
+        const rd = `M${sx} ${ny} C${sx + 70} ${ny} ${sx + 10} ${ty + 150} ${sx + 120} ${ty + 70} S${tx - 60} ${ty} ${tx} ${ty}`;
+        const rg = make('g', { class: 'hl-evd-rocketg' });
+        rg.append(make('path', { class: 'hl-evd-trail', d: rd, id: 'hl-evd-trail' }));
+        const rocket = make('g', { class: 'hl-evd-rocket' });
+        rocket.append(make('ellipse', { class: 'hl-evd-flame', cx: -11, cy: 0, rx: 6, ry: 2.6 }),
+          make('path', { class: 'hl-evd-hull', d: 'M10 0 C5 -4.5 -4 -4.5 -7 -3.2 L-7 3.2 C-4 4.5 5 4.5 10 0 Z' }),
+          make('path', { class: 'hl-evd-fin', d: 'M-5 -3 L-9 -7 L-2 -3.6 Z M-5 3 L-9 7 L-2 3.6 Z' }),
+          make('circle', { class: 'hl-evd-window', cx: 3, cy: 0, r: 1.6 }));
+        const am = make('animateMotion', { dur: '7s', repeatCount: 'indefinite', rotate: 'auto', keyPoints: '0;1;1', keyTimes: '0;.75;1', calcMode: 'linear' });
+        am.append(make('mpath', { href: '#hl-evd-trail' })); rocket.append(am);
+        rocket.append(make('animate', { attributeName: 'opacity', dur: '7s', repeatCount: 'indefinite', values: '0;1;1;0;0', keyTimes: '0;.08;.7;.76;1' }));
+        rg.append(rocket); svg.append(rg);
+      }
+      const mk = flow.querySelector('.hl-evd-pmark');
+      if (mk) { const tmp = make('path', { d: feed }); svg.append(tmp); const pt = tmp.getPointAtLength(tmp.getTotalLength() * .62); tmp.remove();
+        mk.style.setProperty('left', `${pt.x}px`); mk.style.setProperty('top', `${pt.y}px`); }
+      const pm = null, ig = null;
+      if (pm && ig) { const pb = pm.getBoundingClientRect(), gb = ig.getBoundingClientRect();
+        const px = pb.left + pb.width / 2 - fb.left, py = pb.bottom - fb.top + 2, tx = gb.left + gb.width * .8 - fb.left, ty = gb.top + gb.height * .42 - fb.top;
+        const pg = make('g', {}); pg.style.setProperty('--c', '#c4b5fd'); pg.style.setProperty('--k', 1);
+        pg.append(make('path', { class: 'hl-evd-dots is-feed', d: `M${px} ${py} C${px} ${py + 60} ${tx + 90} ${ty + 10} ${tx} ${ty}` }));
+        svg.append(pg); }
       // light up each stage icon as an idea orb passes it
       const stream = sg.querySelector('#hl-evd-stream'), L = stream.getTotalLength();
       const fracs = nbs.map(nb => { const cx = nb.left + nb.width / 2 - fb.left; let lo = 0, hi = L;
-        for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; (stream.getPointAtLength(m).x < cx || stream.getPointAtLength(m).y > ny + 2 ? lo = m : hi = m); } return hi / L; });
+        for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; { const pt = stream.getPointAtLength(m); (Math.abs(pt.y - ny) > 2 || pt.x < cx - 1 ? lo = m : hi = m); } } return hi / L; });
       const DUR = 10, BEGINS = [0], TRAVEL = .85;
+      const mkEl = flow.querySelector('.hl-evd-pmark'), targets = nodes.map((n, k) => [n, fracs[k]]);
+      if (mkEl && mkEl.offsetParent) { const tmp = make('path', { d: feed }); svg.append(tmp); const fl = tmp.getTotalLength(); tmp.remove(); targets.unshift([mkEl.querySelector('.hl-evd-pmark-chip'), fl * .62 / L]); }
       const tick = () => {
         if (!svg.isConnected || !evd.open) return;
         const t = svg.getCurrentTime();
-        nodes.forEach((n, k) => { const lit = BEGINS.some(b => { if (t < b) return false; const ph = ((t - b) % DUR) / DUR; return ph < TRAVEL && Math.abs(ph / TRAVEL - fracs[k]) < .03; });
+        // each stop (the 7 perspectives pill, then every stage) lights up and pulses as the idea reaches it
+        targets.forEach(([n, f]) => { const lit = BEGINS.some(b => { if (t < b) return false; const ph = ((t - b) % DUR) / DUR; return ph < TRAVEL && Math.abs(ph / TRAVEL - f) < .035; });
+          if (lit && !n.classList.contains('is-lit')) { n.classList.remove('is-hit'); void n.offsetWidth; n.classList.add('is-hit'); }
           n.classList.toggle('is-lit', lit); });
         requestAnimationFrame(tick);
       };
@@ -1472,7 +1517,7 @@
       return `inset(${ct(b.top - r.top)}px ${cl(r.right - b.right)}px ${ct(r.bottom - b.bottom)}px ${cl(b.left - r.left)}px round 12px)`;
     };
     function openEval(from) {
-      evdFrom = from; evdAnim?.cancel(); stopJourney(); evdShowTab('path'); setStage(0); evd.showModal(); evd.scrollTop = 0;
+      evdFrom = from; evdAnim?.cancel(); stopJourney(); evdShowTab('path'); setStage(1); evd.showModal(); evd.scrollTop = 0;
       setTimeout(() => { drawCurveIn(evd); drawFunnelLinks(); }, evdMotion() ? 560 : 0);
       if (!evdMotion()) return;
       evdAnim = evd.animate([{ clipPath: evdFold(), opacity: .5 }, { clipPath: 'inset(0 0 0 0 round 22px)', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
